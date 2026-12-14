@@ -9,7 +9,7 @@ st.set_page_config(page_title="CALIBRATEUR UNIVERSEL", page_icon="🛠️", layo
 
 def clean_txt(t):
     t = str(t)
-    for e in ["🌡️","🔵","💧","📏","📊","🔄","📈","🛠️","✅","❌","⚠️","ℹ️","🔍","📅","🕐","📍","➕","📄","📥","🗑️","🇫🇷","🇬🇧","🇪🇸","🇵🇹"]:
+    for e in ["🌡️","🔵","💧","📏","📊","🔄","📈","🛠️","✅","❌","⚠️","ℹ️","🔍","📅","🕐","📍","➕","📄","📥","🗑️","🇫🇷","🇬🇧","🇪🇸","🇵🇹","📸","⚡"]:
         t = t.replace(e, "")
     t = t.replace("°", "deg ").replace("³", "3").replace("²", "2").replace("√", "sqrt ")
     t = t.encode("latin-1", errors="ignore").decode("latin-1")
@@ -17,36 +17,36 @@ def clean_txt(t):
 
 if "historique" not in st.session_state:
     st.session_state.historique = []
+if "photo_plaque" not in st.session_state:
+    st.session_state.photo_plaque = None
 
-# ============ 🌍 CHOIX DE LA LANGUE ============
 langue = st.selectbox("🌍 Langue / Language / Idioma / Lingua", ["🇫🇷 Français", "🇬🇧 English", "🇪🇸 Español", "🇵🇹 Português"])
 
 if "English" in langue:
-    L = {"titre": "UNIVERSAL CALIBRATOR V7.5", "choisis": "Choose your transmitter", "tech": "Technician", "tag": "TAG", "install": "Installation", "test": "Field Test", "applique": "Applied Value", "lu": "Current READ on Druck (mA)", "theo": "THEORETICAL mA", "lu2": "READ mA (Druck)", "ajouter": "Add this test to History", "rapport": "PDF + Excel Reports", "pdf": "Download PDF Report", "excel": "Download Excel File (.xlsx)", "hist": "History", "effacer": "Clear History", "aucun": "No test yet.", "ajoute_dabord": "Add 1 test first.", "form_lin": "Linear Formula : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Flow = K x sqrt(DP)", "croit": "With", "croit2": "mA read, transmitter thinks value is", "au_lieu": "instead of", "bon": "GOOD", "surv": "TO WATCH", "retal": "RE-CALIBRATE", "conv_p": "Pressure Converter", "conv_t": "Temperature Converter", "courbe": "Curve", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Max Flow", "val_mbar": "Value in mbar", "val_c": "Value in C", "kfact": "Auto K-Factor"}
+    L = {"titre": "UNIVERSAL CALIBRATOR V7.6", "choisis": "Choose your transmitter", "tech": "Technician", "tag": "TAG", "install": "Installation", "test": "Field Test", "applique": "Applied Value", "lu": "Current READ on Druck (mA)", "theo": "THEORETICAL mA", "lu2": "READ mA (Druck)", "ajouter": "Add this test to History", "rapport": "PDF + Excel Reports", "pdf": "Download PDF Report", "excel": "Download Excel File (.xlsx)", "hist": "History", "effacer": "Clear History", "aucun": "No test yet.", "ajoute_dabord": "Add 1 test first.", "form_lin": "Linear Formula : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Flow = K x sqrt(DP)", "croit": "With", "croit2": "mA read, transmitter thinks value is", "au_lieu": "instead of", "bon": "GOOD", "surv": "TO WATCH", "retal": "RE-CALIBRATE", "conv_p": "Pressure Converter", "conv_t": "Temperature Converter", "courbe": "Curve", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Max Flow", "val_mbar": "Value in mbar", "val_c": "Value in C", "kfact": "Auto K-Factor", "photo": "Photo of Transmitter Nameplate", "photo_btn": "Take / Choose a photo of the plate", "photo_ok": "Photo saved ! It will be in the report.", "photo_del": "Delete photo", "cinq": "5-Point Auto Calibration (0-25-50-75-100%)", "cinq_info": "Enter only the 5 mA READ. Everything else is auto-calculated.", "cinq_btn": "Add the 5 points to History", "point": "Point", "pourcent": "%"}
     jours = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
     mois = ["January","February","March","April","May","June","July","August","September","October","November","December"]
     type_temp, type_press, type_debit, type_niv = "Temperature", "Pressure", "Flow by DP (Square Root)", "Level"
     unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 elif "Español" in langue:
-    L = {"titre": "CALIBRADOR UNIVERSAL V7.5", "choisis": "Elige tu transmisor", "tech": "Técnico", "tag": "TAG", "install": "Instalación", "test": "Prueba en Campo", "applique": "Valor Aplicado", "lu": "Corriente LEIDA en Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LEIDO (Druck)", "ajouter": "Añadir esta prueba al Historial", "rapport": "Informes PDF + Excel", "pdf": "Descargar Informe PDF", "excel": "Descargar Archivo Excel (.xlsx)", "hist": "Historial", "effacer": "Borrar Historial", "aucun": "Sin prueba.", "ajoute_dabord": "Añade primero 1 prueba.", "form_lin": "Formula Lineal : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Caudal = K x raiz(DP)", "croit": "Con", "croit2": "mA leido, el transmisor cree que el valor es", "au_lieu": "en vez de", "bon": "BUENO", "surv": "A VIGILAR", "retal": "RE-CALIBRAR", "conv_p": "Convertidor de Presion", "conv_t": "Convertidor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Caudal Max", "val_mbar": "Valor en mbar", "val_c": "Valor en C", "kfact": "Factor K auto"}
+    L = {"titre": "CALIBRADOR UNIVERSAL V7.6", "choisis": "Elige tu transmisor", "tech": "Técnico", "tag": "TAG", "install": "Instalación", "test": "Prueba en Campo", "applique": "Valor Aplicado", "lu": "Corriente LEIDA en Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LEIDO (Druck)", "ajouter": "Añadir esta prueba al Historial", "rapport": "Informes PDF + Excel", "pdf": "Descargar Informe PDF", "excel": "Descargar Archivo Excel (.xlsx)", "hist": "Historial", "effacer": "Borrar Historial", "aucun": "Sin prueba.", "ajoute_dabord": "Añade primero 1 prueba.", "form_lin": "Formula Lineal : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Caudal = K x raiz(DP)", "croit": "Con", "croit2": "mA leido, el transmisor cree que el valor es", "au_lieu": "en vez de", "bon": "BUENO", "surv": "A VIGILAR", "retal": "RE-CALIBRAR", "conv_p": "Convertidor de Presion", "conv_t": "Convertidor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Caudal Max", "val_mbar": "Valor en mbar", "val_c": "Valor en C", "kfact": "Factor K auto", "photo": "Foto de la Placa del Transmisor", "photo_btn": "Tomar / Elegir foto de la placa", "photo_ok": "Foto guardada ! Estara en el informe.", "photo_del": "Borrar foto", "cinq": "Calibracion Auto 5 Puntos (0-25-50-75-100%)", "cinq_info": "Escribe solo los 5 mA LEIDOS. Todo lo demas es automatico.", "cinq_btn": "Añadir los 5 puntos al Historial", "point": "Punto", "pourcent": "%"}
     jours = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"]
     mois = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]
     type_temp, type_press, type_debit, type_niv = "Temperatura", "Presion", "Caudal por DP (Raiz Cuadrada)", "Nivel"
     unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 elif "Português" in langue:
-    L = {"titre": "CALIBRADOR UNIVERSAL V7.5", "choisis": "Escolha seu transmissor", "tech": "Técnico", "tag": "TAG", "install": "Instalação", "test": "Teste em Campo", "applique": "Valor Aplicado", "lu": "Corrente LIDA no Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LIDO (Druck)", "ajouter": "Adicionar este teste ao Histórico", "rapport": "Relatórios PDF + Excel", "pdf": "Baixar Relatório PDF", "excel": "Baixar Arquivo Excel (.xlsx)", "hist": "Histórico", "effacer": "Limpar Histórico", "aucun": "Nenhum teste.", "ajoute_dabord": "Adicione primeiro 1 teste.", "form_lin": "Formula Linear : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Vazao = K x raiz(DP)", "croit": "Com", "croit2": "mA lido, o transmissor pensa que o valor e", "au_lieu": "em vez de", "bon": "BOM", "surv": "A OBSERVAR", "retal": "RE-CALIBRAR", "conv_p": "Conversor de Pressao", "conv_t": "Conversor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Vazao Max", "val_mbar": "Valor em mbar", "val_c": "Valor em C", "kfact": "Fator K auto"}
+    L = {"titre": "CALIBRADOR UNIVERSAL V7.6", "choisis": "Escolha seu transmissor", "tech": "Técnico", "tag": "TAG", "install": "Instalação", "test": "Teste em Campo", "applique": "Valor Aplicado", "lu": "Corrente LIDA no Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LIDO (Druck)", "ajouter": "Adicionar este teste ao Histórico", "rapport": "Relatórios PDF + Excel", "pdf": "Baixar Relatório PDF", "excel": "Baixar Arquivo Excel (.xlsx)", "hist": "Histórico", "effacer": "Limpar Histórico", "aucun": "Nenhum teste.", "ajoute_dabord": "Adicione primeiro 1 teste.", "form_lin": "Formula Linear : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Vazao = K x raiz(DP)", "croit": "Com", "croit2": "mA lido, o transmissor pensa que o valor e", "au_lieu": "em vez de", "bon": "BOM", "surv": "A OBSERVAR", "retal": "RE-CALIBRAR", "conv_p": "Conversor de Pressao", "conv_t": "Conversor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Vazao Max", "val_mbar": "Valor em mbar", "val_c": "Valor em C", "kfact": "Fator K auto", "photo": "Foto da Placa do Transmissor", "photo_btn": "Tirar / Escolher foto da placa", "photo_ok": "Foto salva ! Vai estar no relatorio.", "photo_del": "Apagar foto", "cinq": "Calibracao Auto 5 Pontos (0-25-50-75-100%)", "cinq_info": "Digite so os 5 mA LIDOS. O resto e automatico.", "cinq_btn": "Adicionar os 5 pontos ao Historico", "point": "Ponto", "pourcent": "%"}
     jours = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"]
     mois = ["Janeiro","Fevereiro","Marco","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"]
     type_temp, type_press, type_debit, type_niv = "Temperatura", "Pressao", "Vazao por DP (Raiz Quadrada)", "Nivel"
     unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 else:
-    L = {"titre": "CALIBRATEUR UNIVERSEL V7.5", "choisis": "Choisis ton transmetteur", "tech": "Technicien", "tag": "TAG", "install": "Installation", "test": "Test Terrain", "applique": "Valeur Appliquée", "lu": "Courant LU sur Druck (mA)", "theo": "mA THÉORIQUE", "lu2": "mA LU (Druck)", "ajouter": "Ajouter ce test à l'Historique", "rapport": "Rapports PDF + Excel", "pdf": "Télécharger le Rapport PDF", "excel": "Télécharger le Fichier Excel (.xlsx)", "hist": "Historique", "effacer": "Effacer Historique", "aucun": "Aucun test.", "ajoute_dabord": "Ajoute d'abord 1 test à l'historique.", "form_lin": "Formule Linéaire : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Débit = K x racine(DP)", "croit": "Avec", "croit2": "mA lu, le transmetteur croit que la valeur est", "au_lieu": "au lieu de", "bon": "BON", "surv": "A SURVEILLER", "retal": "A RE-ETALONNER", "conv_p": "Convertisseur Pression", "conv_t": "Convertisseur Température", "courbe": "Courbe", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Débit Max", "val_mbar": "Valeur en mbar", "val_c": "Valeur en °C", "kfact": "K-Facteur auto"}
+    L = {"titre": "CALIBRATEUR UNIVERSEL V7.6", "choisis": "Choisis ton transmetteur", "tech": "Technicien", "tag": "TAG", "install": "Installation", "test": "Test Terrain", "applique": "Valeur Appliquée", "lu": "Courant LU sur Druck (mA)", "theo": "mA THÉORIQUE", "lu2": "mA LU (Druck)", "ajouter": "Ajouter ce test à l'Historique", "rapport": "Rapports PDF + Excel", "pdf": "Télécharger le Rapport PDF", "excel": "Télécharger le Fichier Excel (.xlsx)", "hist": "Historique", "effacer": "Effacer Historique", "aucun": "Aucun test.", "ajoute_dabord": "Ajoute d'abord 1 test à l'historique.", "form_lin": "Formule Linéaire : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Débit = K x racine(DP)", "croit": "Avec", "croit2": "mA lu, le transmetteur croit que la valeur est", "au_lieu": "au lieu de", "bon": "BON", "surv": "A SURVEILLER", "retal": "A RE-ETALONNER", "conv_p": "Convertisseur Pression", "conv_t": "Convertisseur Température", "courbe": "Courbe", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Débit Max", "val_mbar": "Valeur en mbar", "val_c": "Valeur en °C", "kfact": "K-Facteur auto", "photo": "Photo de la Plaque du Transmetteur", "photo_btn": "Prendre / Choisir une photo de la plaque", "photo_ok": "Photo enregistrée ! Elle sera dans le rapport.", "photo_del": "Supprimer la photo", "cinq": "Calibration Auto 5 Points (0-25-50-75-100%)", "cinq_info": "Tu rentres SEULEMENT les 5 mA LUS. Tout le reste est calculé tout seul.", "cinq_btn": "Ajouter les 5 points à l'Historique", "point": "Point", "pourcent": "%"}
     jours = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
     mois = ["Janvier","Fevrier","Mars","Avril","Mai","Juin","Juillet","Aout","Septembre","Octobre","Novembre","Decembre"]
     type_temp, type_press, type_debit, type_niv = "Température", "Pression", "Débit par DP (Racine Carrée)", "Niveau"
     unite_debit_list = ["m³/h", "L/s", "kg/h", "T/h"]
 
-# ============ CHOIX TRANSMETTEUR ============
 st.title(f"🛠️ {L['titre']}")
 st.caption("André Mavil Njikeu - Température | Pression | Débit DP | Niveau")
 st.subheader(f"1️⃣ {L['choisis']}")
@@ -106,6 +106,20 @@ with c0: technicien = st.text_input(L['tech'], value="André Mavil Njikeu")
 with c1: tag = st.text_input(L['tag'], value=tag_def)
 with c2: unite_debit = st.selectbox("Unité Débit", unite_debit_list)
 
+# ============ 📸 PHOTO PLAQUE ============
+st.markdown("---")
+st.subheader(f"📸 {L['photo']}")
+photo = st.camera_input(L['photo_btn'])
+if photo is not None:
+    st.session_state.photo_plaque = photo.getvalue()
+    st.image(photo, caption=f"Plaque - {tag}", width=300)
+    st.success(L['photo_ok'])
+elif st.session_state.photo_plaque is not None:
+    st.image(st.session_state.photo_plaque, caption=f"Plaque - {tag}", width=300)
+    if st.button(f"🗑️ {L['photo_del']}"):
+        st.session_state.photo_plaque = None
+        st.rerun()
+
 tab1, tab2, tab3 = st.tabs(["📊 Calibration", "🔄 Convertisseur", "📈 Courbe & Historique"])
 
 def generer_excel():
@@ -121,21 +135,62 @@ def generer_excel():
 with tab1:
     st.subheader(f"2️⃣ {L['install']} - {emoji} {type_tx}")
     col1, col2 = st.columns(2)
-    with col1: pv_min = st.number_input(f"{L['pvmin']} ({unite_pv})", value=pv_min_def)
-    with col2: pv_max = st.number_input(f"{L['pvmax']} ({unite_pv})", value=pv_max_def)
+    with col1: pv_min = st.number_input(f"{L['pvmin']} ({unite_pv})", value=pv_min_def, key="pvmin1")
+    with col2: pv_max = st.number_input(f"{L['pvmax']} ({unite_pv})", value=pv_max_def, key="pvmax1")
     if is_dp:
-        debit_max = st.number_input(f"{L['debitmax']} (m³/h)", value=2683.28)
+        debit_max = st.number_input(f"{L['debitmax']} (m³/h)", value=2683.28, key="dmax")
         k = debit_max / math.sqrt(pv_max) if pv_max > 0 else 0
         st.info(f"{L['kfact']} : {k:.2f} | {L['form_dp']}")
     else:
         debit_max = 0
         k = 0
         st.info(L['form_lin'])
+
+    # ============ ⚡ CALIBRATION 5 POINTS ============
     st.markdown("---")
-    st.subheader(f"3️⃣ {L['test']}")
+    st.subheader(f"⚡ {L['cinq']}")
+    st.info(L['cinq_info'])
+    pourcents = [0, 25, 50, 75, 100]
+    ma_lus_5 = []
+    lignes_5 = []
+    for i, pct in enumerate(pourcents):
+        if is_dp:
+            pv_point = (pct / 100) * pv_max
+            pv_theo_point = k * math.sqrt(pv_point) if pv_point >= 0 else 0
+            ma_theo_point = 4 + (pv_point / pv_max * 16) if pv_max > 0 else 4
+        else:
+            pv_point = pv_min + (pct / 100) * (pv_max - pv_min)
+            pv_theo_point = pv_point
+            ma_theo_point = 4 + (pct / 100) * 16
+        cA, cB, cC, cD = st.columns([1, 1, 1, 1])
+        with cA: st.write(f"**{pct}%**")
+        with cB: st.write(f"{pv_point:.1f} {unite_pv}")
+        with cC: st.write(f"{ma_theo_point:.2f} mA")
+        with cD: ma_lu_point = st.number_input(f"mA lu {pct}%", value=float(round(ma_theo_point, 2)), min_value=0.0, max_value=25.0, key=f"ma5_{pct}", label_visibility="collapsed")
+        ma_lus_5.append(ma_lu_point)
+        err_pct = (ma_lu_point - ma_theo_point) / 16 * 100
+        stat = L['bon'] if abs(err_pct) <= 0.5 else (L['surv'] if abs(err_pct) <= 1.0 else L['retal'])
+        lignes_5.append({"Heure": datetime.now().strftime("%H:%M:%S"), "Type": type_clean, "TAG": tag, "PV": round(pv_point, 2), "PV Theo": round(pv_theo_point, 2), "mA Theo": round(ma_theo_point, 2), "mA Lu": ma_lu_point, "Erreur %": round(err_pct, 2), "Statut": stat, "Point": f"{pct}%"})
+    if lignes_5:
+        df5 = pd.DataFrame(lignes_5)
+        st.dataframe(df5[["Point", "PV", "mA Theo", "mA Lu", "Erreur %", "Statut"]], use_container_width=True, hide_index=True)
+        max_err = max([abs(x["Erreur %"]) for x in lignes_5])
+        if max_err <= 0.5:
+            st.success(f"✅ {L['bon']} - Erreur Max : {max_err:.2f}%")
+        elif max_err <= 1.0:
+            st.warning(f"⚠️ {L['surv']} - Erreur Max : {max_err:.2f}%")
+        else:
+            st.error(f"❌ {L['retal']} - Erreur Max : {max_err:.2f}%")
+        if st.button(f"➕ {L['cinq_btn']}", use_container_width=True):
+            for lig in lignes_5:
+                st.session_state.historique.append(lig)
+            st.success(f"✅ 5 points ajoutés ! Total : {len(st.session_state.historique)} tests")
+
+    st.markdown("---")
+    st.subheader(f"3️⃣ {L['test']} - 1 Point")
     a, b = st.columns(2)
-    with a: pv_mesure = st.number_input(f"{label_pv} ({unite_pv})", value=pv_app_def)
-    with b: ma_lu = st.number_input(L['lu'], value=12.00, min_value=0.0, max_value=25.0)
+    with a: pv_mesure = st.number_input(f"{label_pv} ({unite_pv})", value=pv_app_def, key="pv1pt")
+    with b: ma_lu = st.number_input(L['lu'], value=12.00, min_value=0.0, max_value=25.0, key="malu1pt")
     if is_dp:
         pv_theo = k * math.sqrt(pv_mesure) if pv_mesure >= 0 else 0
         label_theo = "DÉBIT THÉORIQUE"
@@ -169,10 +224,10 @@ with tab1:
         st.warning(f"⚠️ {L['surv']} - Erreur : {erreur_pct:+.2f}%")
     else:
         st.error(f"❌ {L['retal']} - Erreur : {erreur_pct:+.2f}%")
-    st.markdown("---")
     if st.button(f"➕ {L['ajouter']}", use_container_width=True):
-        st.session_state.historique.append({"Heure": datetime.now().strftime("%H:%M:%S"), "Type": type_clean, "TAG": tag, "PV": pv_mesure, "PV Theo": round(pv_theo, 2), "mA Theo": round(ma_theo, 2), "mA Lu": ma_lu, "Erreur %": round(erreur_pct, 2), "Statut": statut})
+        st.session_state.historique.append({"Heure": datetime.now().strftime("%H:%M:%S"), "Type": type_clean, "TAG": tag, "PV": pv_mesure, "PV Theo": round(pv_theo, 2), "mA Theo": round(ma_theo, 2), "mA Lu": ma_lu, "Erreur %": round(erreur_pct, 2), "Statut": statut, "Point": "1pt"})
         st.success("✅ Test ajouté !")
+
     st.markdown("---")
     st.subheader(f"📄 {L['rapport']}")
     if st.session_state.historique:
@@ -187,29 +242,33 @@ with tab1:
             pdf.cell(0, 8, clean_txt(f"TAG : {tag} | Type : {type_clean}"), ln=1)
             pdf.cell(0, 8, clean_txt(f"Date : {datetime.now().strftime('%d/%m/%Y %H:%M')}"), ln=1)
             pdf.cell(0, 8, clean_txt(f"PV Min {pv_min} {unite_pv} | PV Max {pv_max} {unite_pv}"), ln=1)
+            if st.session_state.photo_plaque is not None:
+                pdf.cell(0, 8, clean_txt("Photo de la plaque : voir fichier image joint (photo sauvegardee dans l'app)"), ln=1)
             pdf.ln(5)
             pdf.set_font("Arial", "B", 9)
-            pdf.cell(27, 8, "Heure", border=1)
-            pdf.cell(27, 8, "Type", border=1)
-            pdf.cell(27, 8, "PV", border=1)
-            pdf.cell(27, 8, "mA Theo", border=1)
-            pdf.cell(27, 8, "mA Lu", border=1)
-            pdf.cell(27, 8, "Erreur %", border=1)
-            pdf.cell(28, 8, "Statut", border=1, ln=1)
+            pdf.cell(22, 8, "Point", border=1)
+            pdf.cell(22, 8, "PV", border=1)
+            pdf.cell(22, 8, "PV Theo", border=1)
+            pdf.cell(25, 8, "mA Theo", border=1)
+            pdf.cell(25, 8, "mA Lu", border=1)
+            pdf.cell(25, 8, "Erreur %", border=1)
+            pdf.cell(49, 8, "Statut", border=1, ln=1)
             pdf.set_font("Arial", "", 9)
             for r in st.session_state.historique:
-                pdf.cell(27, 8, clean_txt(str(r["Heure"])), border=1)
-                pdf.cell(27, 8, clean_txt(str(r["Type"])[:12]), border=1)
-                pdf.cell(27, 8, clean_txt(str(r["PV"])), border=1)
-                pdf.cell(27, 8, clean_txt(str(r["mA Theo"])), border=1)
-                pdf.cell(27, 8, clean_txt(str(r["mA Lu"])), border=1)
-                pdf.cell(27, 8, clean_txt(str(r["Erreur %"])), border=1)
-                pdf.cell(28, 8, clean_txt(str(r["Statut"])), border=1, ln=1)
+                pdf.cell(22, 8, clean_txt(str(r.get("Point", ""))), border=1)
+                pdf.cell(22, 8, clean_txt(str(r["PV"])), border=1)
+                pdf.cell(22, 8, clean_txt(str(r["PV Theo"])), border=1)
+                pdf.cell(25, 8, clean_txt(str(r["mA Theo"])), border=1)
+                pdf.cell(25, 8, clean_txt(str(r["mA Lu"])), border=1)
+                pdf.cell(25, 8, clean_txt(str(r["Erreur %"])), border=1)
+                pdf.cell(49, 8, clean_txt(str(r["Statut"])), border=1, ln=1)
             pdf.ln(10)
             pdf.cell(0, 8, clean_txt(f"Conclusion : {len(st.session_state.historique)} points testes."), ln=1)
             pdf.cell(0, 8, clean_txt(f"Signe : {technicien}"), ln=1)
             pdf_bytes = bytes(pdf.output())
             st.download_button(f"📥 {L['pdf']}", data=pdf_bytes, file_name=f"Rapport_{tag}.pdf", mime="application/pdf", use_container_width=True)
+            if st.session_state.photo_plaque is not None:
+                st.download_button("📸 Télécharger la Photo de la Plaque (JPG)", data=st.session_state.photo_plaque, file_name=f"Plaque_{tag}.jpg", mime="image/jpeg", use_container_width=True)
         except Exception as e:
             st.warning(f"PDF en maintenance, utilise Excel. Erreur : {e}")
         excel_data = generer_excel()
@@ -260,4 +319,4 @@ with tab3:
         st.info(L['aucun'])
 
 st.markdown("---")
-st.caption("V7.5 Universelle - André Mavil Njikeu | Température - Pression - Débit DP - Niveau")
+st.caption("V7.6 Universelle - André Mavil Njikeu | Photo Plaque + 5 Points Auto | Température - Pression - Débit DP - Niveau")
