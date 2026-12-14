@@ -15,27 +15,17 @@ def clean_txt(t):
     t = t.encode("latin-1", errors="ignore").decode("latin-1")
     return t.strip()
 
-maintenant = datetime.now()
-jours = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
-mois = ["Janvier","Fevrier","Mars","Avril","Mai","Juin","Juillet","Aout","Septembre","Octobre","Novembre","Decembre"]
-date_texte = f"{jours[maintenant.weekday()]} {maintenant.day} {mois[maintenant.month-1]} {maintenant.year}"
-heure_texte = maintenant.strftime("%H:%M:%S")
-
-st.markdown(f"""
-<div style="background: linear-gradient(90deg, #FF4B4B, #FF8C00); padding: 12px 18px; border-radius: 12px; color: white; text-align: center; font-size: 17px; font-weight: bold; margin-bottom: 10px;">
-📅 {date_texte} | 🕐 {heure_texte} | 📍 Douala, Cameroun
-</div>
-""", unsafe_allow_html=True)
-
-st.title("🛠️ CALIBRATEUR UNIVERSEL V7.3")
-st.caption("André Mavil Njikeu - Température | Pression | Débit DP | Niveau | PDF + Excel")
-
 if "historique" not in st.session_state:
     st.session_state.historique = []
 
-st.subheader("1️⃣ Choisis ton transmetteur")
-type_tx = st.selectbox("Quel transmetteur tu calibres ?", ["🌡️ Température", "🔵 Pression", "💧 Débit par DP (Racine Carrée)", "📏 Niveau"])
+# ============ 1. CHOIX DU TRANSMETTEUR D'ABORD ============
+st.title("🛠️ CALIBRATEUR UNIVERSEL V7.4")
+st.caption("André Mavil Njikeu - Température | Pression | Débit DP | Niveau")
 
+st.subheader("1️⃣ Choisis ton transmetteur")
+type_tx = st.selectbox("Quel transmetteur tu calibres ?", ["🌡️ Température", "🔵 Pression", "💧 Débit par DP (Racine Carrée)", "📏 Niveau"], label_visibility="collapsed")
+
+# ============ 2. COULEUR SELON LE CHOIX ============
 if "Température" in type_tx:
     type_clean = "Temperature"
     unite_pv = "°C"
@@ -44,6 +34,8 @@ if "Température" in type_tx:
     emoji = "🌡️"
     is_dp = False
     tag_def = "TT-1001"
+    couleur1, couleur2 = "#FF4B4B", "#FF8C00"
+    nom_couleur = "Rouge / Orange - Chaud"
 elif "Pression" in type_tx:
     type_clean = "Pression"
     unite_pv = "bar"
@@ -52,6 +44,8 @@ elif "Pression" in type_tx:
     emoji = "🔵"
     is_dp = False
     tag_def = "PT-1001"
+    couleur1, couleur2 = "#007BFF", "#00C6FF"
+    nom_couleur = "Bleu - Air"
 elif "Débit" in type_tx:
     type_clean = "Debit DP"
     unite_pv = "mbar"
@@ -60,6 +54,8 @@ elif "Débit" in type_tx:
     emoji = "💧"
     is_dp = True
     tag_def = "FT-1001"
+    couleur1, couleur2 = "#00B894", "#00CEC9"
+    nom_couleur = "Vert / Turquoise - Eau"
 else:
     type_clean = "Niveau"
     unite_pv = "m"
@@ -68,7 +64,26 @@ else:
     emoji = "📏"
     is_dp = False
     tag_def = "LT-1001"
+    couleur1, couleur2 = "#6C5CE7", "#A29BFE"
+    nom_couleur = "Violet - Réservoir"
 
+# ============ 3. BARRE DATE + HEURE QUI CHANGE DE COULEUR ============
+maintenant = datetime.now()
+jours = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
+mois = ["Janvier","Fevrier","Mars","Avril","Mai","Juin","Juillet","Aout","Septembre","Octobre","Novembre","Decembre"]
+date_texte = f"{jours[maintenant.weekday()]} {maintenant.day} {mois[maintenant.month-1]} {maintenant.year}"
+heure_texte = maintenant.strftime("%H:%M:%S")
+
+st.markdown(f"""
+<div style="background: linear-gradient(90deg, {couleur1}, {couleur2}); padding: 14px 18px; border-radius: 12px; color: white; text-align: center; font-size: 17px; font-weight: bold; margin-bottom: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+📅 {date_texte} &nbsp; | &nbsp; 🕐 {heure_texte} &nbsp; | &nbsp; 📍 Douala
+</div>
+<div style="text-align:center; font-size:13px; color:{couleur1}; font-weight:bold; margin-bottom:10px;">
+{emoji} Mode : {type_tx} - {nom_couleur}
+</div>
+""", unsafe_allow_html=True)
+
+# ============ INFOS ============
 c0, c1, c2 = st.columns(3)
 with c0: technicien = st.text_input("Technicien", value="André Mavil Njikeu")
 with c1: tag = st.text_input("TAG", value=tag_def)
@@ -188,7 +203,7 @@ with tab1:
             pdf_bytes = bytes(pdf.output())
             st.download_button("📥 Télécharger le Rapport PDF", data=pdf_bytes, file_name=f"Rapport_{tag}.pdf", mime="application/pdf", use_container_width=True)
         except Exception as e:
-            st.warning(f"PDF en maintenance, utilise Excel pour l'instant. Erreur : {e}")
+            st.warning(f"PDF en maintenance, utilise Excel. Erreur : {e}")
         excel_data = generer_excel()
         st.download_button("📥 Télécharger le Fichier Excel (.xlsx)", data=excel_data, file_name=f"Historique_{tag}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
     else:
@@ -237,4 +252,4 @@ with tab3:
         st.info("Aucun test.")
 
 st.markdown("---")
-st.caption("V7.3 Universelle - André Mavil Njikeu | Température - Pression - Débit DP - Niveau")
+st.caption("V7.4 Universelle - André Mavil Njikeu | Température - Pression - Débit DP - Niveau")
