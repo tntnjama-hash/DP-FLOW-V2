@@ -140,13 +140,26 @@ with tab3:
         st.dataframe(df_h, use_container_width=True)
         c1, c2 = st.columns(2)
         with c1:
-            st.download_button("📥 Exporter Historique Excel (CSV)", df_h.to_csv(index=False), "historique_calibration.csv", "text/csv", use_container_width=True)
-        with c2:
-            if st.button("🗑️ Effacer Historique", use_container_width=True):
-                st.session_state.historique = []
-                st.rerun()
-    else:
-        st.info("Aucun test pour l'instant. Fais un test dans l'onglet Calibration et clique sur 'Ajouter'.")
+                  # --- VRAI FICHIER EXCEL .xlsx ---
+        import io
+        buffer = io.BytesIO()
+        with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
+            df_h.to_excel(writer, index=False, sheet_name="Calibration")
+            # On ajoute une 2ème feuille avec les infos
+            infos = pd.DataFrame({
+                "Info": ["Technicien", "TAG", "DP Max (mbar)", "Débit Max", "K-Facteur", "Date"],
+                "Valeur": [technicien if 'technicien' in locals() else "André Mavil Njikeu", tag if 'tag' in locals() else "FT-1001", dp_max, debit_max, round(k, 2), datetime.now().strftime("%d/%m/%Y %H:%M")]
+            })
+            infos.to_excel(writer, index=False, sheet_name="Infos")
+        
+        st.download_button(
+            "📥 Télécharger le VRAI Fichier Excel (.xlsx)",
+            data=buffer.getvalue(),
+            file_name=f"Historique_Calibration_{datetime.now().strftime('%Y%m%d_%H%M')}.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            use_container_width=True
+        )
+        st.success("✅ Excel prêt ! Il va s'ouvrir directement dans Excel / Sheets.")
 
 st.markdown("---")
 st.caption("V4 - André Mavil Njikeu | Fait pour les instrumentistes")
