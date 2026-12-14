@@ -1,118 +1,79 @@
 import streamlit as st
-import pandas as pd
-import io
 import math
-from datetime import datetime
 
-st.set_page_config(page_title="DP Flow Converter", page_icon="💧", layout="centered")
+st.set_page_config(page_title="DP FLOW CONVERTER", page_icon="💧", layout="centered")
 
-# --- LOGO + NOM PRO ---
-st.markdown("""
-<div style='text-align:center; padding:10px 0;'>
-    <div style='font-size:42px;'>💧</div>
-    <h1 style='margin:0; color:#0F4C81;'>DP FLOW CONVERTER</h1>
-    <p style='color:#666; margin:4px 0;'>Mesure de débit par pression différentielle</p>
-    <p style='color:#888; font-size:13px;'>Douala - Cameroun | Instrumentation & Régulation</p>
-</div>
-<hr>
-""", unsafe_allow_html=True)
+st.title("💧 DP FLOW CONVERTER")
+st.caption("André Mavil Njikeu - Calibration & Débit DP")
 
-# --- SAUVEGARDE ---
-if "historique" not in st.session_state:
-    st.session_state.historique = []
+# --- ONGLETS ---
+tab1, tab2 = st.tabs(["📊 Débit DP", "🔄 Convertisseur Pression"])
 
-# --- PARAMETRES ---
-st.subheader("⚙️ Paramètres transmetteur")
-col1, col2 = st.columns(2)
-with col1:
-    dp_max = st.number_input("DP Max (mbar)", min_value=0.1, value=500.0, step=10.0)
-with col2:
-    k_factor = st.number_input("K-factor", min_value=0.0, value=120.0, step=1.0)
+# ================= TAB 1 : DEBIT DP =================
+with tab1:
+    st.subheader("Calcul de Débit par Pression Différentielle")
+    st.write("Formule : **Débit = K x √(DP)**")
 
-mode = st.selectbox("Choisis le mode", [
-    "Mode 1 : DP mesuré -> Débit + mA",
-    "Mode 2 : Débit souhaité -> DP + mA",
-    "Mode 3 : Relevés multiples + Export Excel"
-])
+    col1, col2 = st.columns(2)
+    with col1:
+        dp_max = st.number_input("DP Max (mbar)", value=500.0, min_value=1.0)
+        k_factor = st.number_input("K-Facteur", value=120.0)
+    with col2:
+        dp_mesure = st.number_input("DP Mesurée (mbar)", value=125.0, min_value=0.0)
+        unite = st.selectbox("Unité Débit", ["m³/h", "L/s", "kg/h", "T/h"])
 
-def calc_from_dp(dp):
-    debit = k_factor * math.sqrt(max(dp,0)) if dp_max>0 else 0
-    ma = 4 + 16 * (math.sqrt(max(dp,0)/dp_max)) if dp_max>0 else 4
-    return debit, ma
+    if dp_mesure > dp_max:
+        st.warning("⚠️ Attention : DP mesurée > DP Max ! Transmetteur saturé.")
+    
+    debit = k_factor * math.sqrt(dp_mesure) if dp_mesure >= 0 else 0
+    debit_max = k_factor * math.sqrt(dp_max)
+    sortie_ma = 4 + (dp_mesure / dp_max * 16) if dp_max > 0 else 4
 
-def calc_from_debit(debit):
-    dp = (debit/k_factor)**2 if k_factor!=0 else 0
-    ma = 4 + 16 * (debit/(k_factor*math.sqrt(dp_max))) if k_factor!=0 and dp_max>0 else 4
-    return dp, ma
+    st.markdown("---")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("DÉBIT", f"{debit:.2f} {unite}")
+    c2.metric("DÉBIT MAX", f"{debit_max:.2f} {unite}")
+    c3.metric("SORTIE", f"{sortie_ma:.2f} mA")
 
-# --- MODE 1 ---
-if mode.startswith("Mode 1"):
-    st.subheader("📏 Mode 1 : DP -> Débit")
-    dp_mesure = st.number_input("DP mesuré (mbar)", min_value=0.0, value=125.0, step=5.0)
-    if st.button("Calculer", type="primary", use_container_width=True):
-        debit, ma = calc_from_dp(dp_mesure)
-        st.success(f"Débit : {debit:.2f}  |  Sortie : {ma:.2f} mA")
-        st.session_state.historique.append({
-            "Date": datetime.now().strftime("%d/%m/%Y %H:%M"),
-            "Mode": "Mode 1",
-            "DP (mbar)": dp_mesure,
-            "Débit": round(debit,2),
-            "mA": round(ma,2)
-        })
+    st.progress(min(dp_mesure / dp_max, 1.0))
+    st.info(f"À {dp_mesure} mbar, tu dois lire {sortie_ma:.2f} mA sur ton multimètre.")
 
-# --- MODE 2 ---
-elif mode.startswith("Mode 2"):
-    st.subheader("🎯 Mode 2 : Débit -> DP")
-    debit_souhaite = st.number_input("Débit souhaité", min_value=0.0, value=1341.64, step=10.0)
-    if st.button("Calculer", type="primary", use_container_width=True):
-        dp, ma = calc_from_debit(debit_souhaite)
-        st.success(f"DP nécessaire : {dp:.2f} mbar  |  Sortie : {ma:.2f} mA")
-        st.session_state.historique.append({
-            "Date": datetime.now().strftime("%d/%m/%Y %H:%M"),
-            "Mode": "Mode 2",
-            "DP (mbar)": round(dp,2),
-            "Débit": debit_souhaite,
-            "mA": round(ma,2)
-        })
+# ================= TAB 2 : CONVERTISSEUR =================
+with tab2:
+    st.subheader("Convertisseur mbar / bar / kPa / psi / mmH2O")
+    st.write("Tape une valeur dans n'importe quelle case, les autres se calculent.")
 
-# --- MODE 3 ---
-else:
-    st.subheader("📋 Mode 3 : Relevés terrain")
-    nom_site = st.text_input("Nom du site / Équipement", value="Ex: Pompe P-101")
-    dp_mesure = st.number_input("DP mesuré (mbar)", min_value=0.0, value=125.0, step=5.0)
-    if st.button("➕ Ajouter ce relevé", type="primary", use_container_width=True):
-        debit, ma = calc_from_dp(dp_mesure)
-        st.session_state.historique.append({
-            "Date": datetime.now().strftime("%d/%m/%Y %H:%M"),
-            "Site": nom_site,
-            "Mode": "Mode 3",
-            "DP (mbar)": dp_mesure,
-            "Débit": round(debit,2),
-            "mA": round(ma,2)
-        })
-        st.success(f"Ajouté ! Débit {debit:.2f} - {ma:.2f} mA")
+    # On part d'une valeur en mbar comme base
+    valeur_mbar = st.number_input("Entre ta valeur en **mbar**", value=500.0, help="Exemple : 500 mbar = DP Max de ton installation")
 
-# --- HISTORIQUE + EXPORT EXCEL ---
-if st.session_state.historique:
-    st.subheader("🗂️ Historique des relevés")
-    df = pd.DataFrame(st.session_state.historique)
-    st.dataframe(df, use_container_width=True)
+    # Conversions
+    # 1 mbar = 0.001 bar = 0.1 kPa = 0.0145038 psi = 10.1972 mmH2O
+    en_bar = valeur_mbar / 1000
+    en_kpa = valeur_mbar / 10
+    en_psi = valeur_mbar * 0.0145038
+    en_mmh2o = valeur_mbar * 10.1972
+    en_pa = valeur_mbar * 100
 
-    # Export Excel
-    output = io.BytesIO()
-    with pd.ExcelWriter(output, engine="openpyxl") as writer:
-        df.to_excel(writer, index=False, sheet_name="Releves_DP_Flow")
-    output.seek(0)
-    st.download_button(
-        label="📥 Télécharger l'export Excel",
-        data=output,
-        file_name=f"releves_dp_flow_{datetime.now().strftime('%Y%m%d_%H%M')}.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        type="primary",
-        use_container_width=True
-    )
-    if st.button("🗑️ Vider l'historique"):
-        st.session_state.historique = []
-        st.rerun()
+    st.markdown("---")
+    col_a, col_b = st.columns(2)
+    with col_a:
+        st.metric("mbar", f"{valeur_mbar:.2f} mbar")
+        st.metric("bar", f"{en_bar:.4f} bar")
+        st.metric("kPa", f"{en_kpa:.2f} kPa")
+    with col_b:
+        st.metric("Pa", f"{en_pa:.0f} Pa")
+        st.metric("psi", f"{en_psi:.4f} psi")
+        st.metric("mmH2O", f"{en_mmh2o:.1f} mmH2O")
 
-st.caption("DP Flow Converter - Développé pour le terrain")
+    st.success(f"✅ **500 mbar = 0,5 bar = 50 kPa = 7,25 psi** - C'est ton DP Max !")
+
+    st.markdown("### Tableau Rapide")
+    st.table({
+        "DP (mbar)": [0, 125, 250, 500],
+        "bar": [0, 0.125, 0.25, 0.5],
+        "kPa": [0, 12.5, 25, 50],
+        "psi": [0, 1.81, 3.63, 7.25]
+    })
+
+st.markdown("---")
+st.caption("Fait avec ❤️ pour les instrumentistes")
