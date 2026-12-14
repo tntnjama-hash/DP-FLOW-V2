@@ -4,13 +4,23 @@ import pandas as pd
 import numpy as np
 from datetime import datetime
 import io
+import re
 
 st.set_page_config(page_title="CALIBRATEUR UNIVERSEL", page_icon="🛠️", layout="centered")
 
-# ============ 🕐 DATE + HEURE EN HAUT ============
+def clean_pdf(text):
+    # Enleve emojis et caracteres speciaux que le PDF n'aime pas
+    text = str(text)
+    text = text.replace("🌡️", "").replace("🔵", "").replace("💧", "").replace("📏", "").replace("📊", "").replace("🔄", "").replace("📈", "").replace("🛠️", "")
+    text = text.replace("°", "deg ").replace("√", "sqrt ").replace("³", "3").replace("²", "2")
+    # Enleve tout ce qui n'est pas latin-1
+    text = text.encode("latin-1", errors="ignore").decode("latin-1")
+    return text.strip()
+
+# ============ DATE + HEURE ============
 maintenant = datetime.now()
 jours_fr = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
-mois_fr = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"]
+mois_fr = ["Janvier","Fevrier","Mars","Avril","Mai","Juin","Juillet","Aout","Septembre","Octobre","Novembre","Decembre"]
 date_texte = f"{jours_fr[maintenant.weekday()]} {maintenant.day} {mois_fr[maintenant.month-1]} {maintenant.year}"
 heure_texte = maintenant.strftime("%H:%M:%S")
 
@@ -28,20 +38,20 @@ st.markdown(f"""
 
 st.markdown("<style>.ok-box{background-color:#d4edda; padding:15px; border-radius:10px; color:#155724; font-weight:bold; text-align:center} .bad-box{background-color:#f8d7da; padding:15px; border-radius:10px; color:#721c24; font-weight:bold; text-align:center}</style>", unsafe_allow_html=True)
 
-st.title("🛠️ CALIBRATEUR UNIVERSEL V7")
+st.title("🛠️ CALIBRATEUR UNIVERSEL V7.1")
 st.caption("André Mavil Njikeu - Température | Pression | Débit DP | Niveau | PDF + Excel")
 
 if "historique" not in st.session_state:
     st.session_state.historique = []
 
-# ============ CHOIX DU TRANSMETTEUR ============
 st.subheader("1️⃣ Choisis ton transmetteur")
 type_tx = st.selectbox("Quel transmetteur tu calibres ?", 
     ["🌡️ Température", "🔵 Pression", "💧 Débit par DP (Racine Carrée)", "📏 Niveau"],
     key="type_tx")
 
-# Configuration par type
+# Nom propre sans emoji pour le PDF et l'Excel
 if "Température" in type_tx:
+    type_clean = "Temperature"
     unite_pv = "°C"
     pv_min_def, pv_max_def = 0.0, 200.0
     pv_applique_def = 100.0
@@ -49,6 +59,7 @@ if "Température" in type_tx:
     emoji = "🌡️"
     is_dp = False
 elif "Pression" in type_tx:
+    type_clean = "Pression"
     unite_pv = "bar"
     pv_min_def, pv_max_def = 0.0, 10.0
     pv_applique_def = 5.0
@@ -56,13 +67,15 @@ elif "Pression" in type_tx:
     emoji = "🔵"
     is_dp = False
 elif "Débit" in type_tx:
+    type_clean = "Debit DP"
     unite_pv = "mbar"
     pv_min_def, pv_max_def = 0.0, 500.0
     pv_applique_def = 125.0
     label_pv = "DP Appliquée"
     emoji = "💧"
     is_dp = True
-else: # Niveau
+else:
+    type_clean = "Niveau"
     unite_pv = "m"
     pv_min_def, pv_max_def = 0.0, 5.0
     pv_applique_def = 2.5
@@ -70,7 +83,6 @@ else: # Niveau
     emoji = "📏"
     is_dp = False
 
-# ============ INFOS GENERALES ============
 st.subheader("Infos Générales")
 c0, c1, c2 = st.columns(3)
 with c0: technicien = st.text_input("Technicien", value="André Mavil Njikeu", key="tech")
@@ -84,7 +96,7 @@ def generer_excel():
     buffer = io.BytesIO()
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
         df_h.to_excel(writer, index=False, sheet_name="Calibration")
-        infos = pd.DataFrame({"Info": ["Technicien", "TAG", "Type", "PV Min", "PV Max", "Date"], "Valeur": [technicien, tag, type_tx, pv_min, pv_max, datetime.now().strftime("%d/%m/%Y %H:%M")]})
+        infos = pd.DataFrame({"Info": ["Technicien", "TAG", "Type", "PV Min", "PV Max", "Date"], "Valeur": [technicien, tag, type_clean, pv_min, pv_max, datetime.now().strftime("%d/%m/%Y %H:%M")]})
         infos.to_excel(writer, index=False, sheet_name="Infos")
     buffer.seek(0)
     return buffer.getvalue()
@@ -98,7 +110,7 @@ with tab1:
     if is_dp:
         col3, col4 = st.columns(2)
         with col3: debit_max = st.number_input("Débit Max (m³/h)", value=2683.28, key="debit_max")
-        with col4: unite_debit_aff = unite_debit
+        with col4: st.write(f"Unité : {unite_debit}")
         k = debit_max / math.sqrt(pv_max) if pv_max > 0 else 0
         st.info(f"ℹ️ K-Facteur auto : **{k:.2f}** | Formule Débit = K x √DP")
     else:
@@ -112,25 +124,19 @@ with tab1:
     with a: pv_mesure = st.number_input(f"{label_pv} ({unite_pv})", value=pv_applique_def, key="pv_mesure")
     with b: ma_lu = st.number_input("Courant LU sur Druck (mA)", value=12.00, min_value=0.0, max_value=25.0, key="ma_lu")
 
-    # ===== CALCULS =====
     if is_dp:
-        # Débit = K * sqrt(DP)
         pv_theo = k * math.sqrt(pv_mesure) if pv_mesure >= 0 else 0
         label_pv_theo = "DÉBIT THÉORIQUE"
         unite_pv_theo = unite_debit
-        # mA théo linéaire en fonction de DP
         ma_theo = 4 + (pv_mesure / pv_max * 16) if pv_max > 0 else 4
-        # PV estimé à partir du mA lu (inverse)
         dp_estime = ((ma_lu - 4) / 16 * pv_max) if ma_lu >= 4 else 0
         pv_estime = k * math.sqrt(dp_estime) if dp_estime >= 0 else 0
     else:
-        # Linéaire : Temp, Pression, Niveau
         span = pv_max - pv_min
         ma_theo = 4 + ((pv_mesure - pv_min) / span * 16) if span != 0 else 4
-        pv_theo = pv_mesure  # Le PV théorique c'est ce qu'on applique
+        pv_theo = pv_mesure
         label_pv_theo = "VALEUR APPLIQUÉE"
         unite_pv_theo = unite_pv
-        # PV estimé à partir du mA lu
         pv_estime = pv_min + ((ma_lu - 4) / 16 * span) if ma_lu >= 4 else pv_min
 
     erreur = ma_lu - ma_theo
@@ -142,7 +148,6 @@ with tab1:
     m2.metric("mA THÉORIQUE", f"{ma_theo:.2f} mA")
     m3.metric("mA LU (Druck)", f"{ma_lu:.2f} mA")
     
-    # Barre de progression
     if is_dp:
         prog = pv_mesure / pv_max if pv_max > 0 else 0
     else:
@@ -162,7 +167,7 @@ with tab1:
     if st.button("➕ Ajouter ce test à l'Historique", use_container_width=True, key="btn_ajouter"):
         st.session_state.historique.append({
             "Heure": datetime.now().strftime("%H:%M:%S"),
-            "Type": type_tx,
+            "Type": type_clean,
             "TAG": tag,
             f"PV ({unite_pv})": pv_mesure,
             "PV Théo": round(pv_theo, 2),
@@ -179,29 +184,29 @@ with tab1:
         pdf = FPDF()
         pdf.add_page()
         pdf.set_font("Arial", "B", 16)
-        pdf.cell(0, 10, "RAPPORT DE CALIBRATION - UNIVERSEL", new_x="LMARGIN", new_y="NEXT", align="C")
+        pdf.cell(0, 10, clean_pdf("RAPPORT DE CALIBRATION - UNIVERSEL"), new_x="LMARGIN", new_y="NEXT", align="C")
         pdf.set_font("Arial", "", 11)
-        pdf.cell(0, 8, f"Technicien : {technicien}", new_x="LMARGIN", new_y="NEXT")
-        pdf.cell(0, 8, f"TAG : {tag} | Type : {type_tx}", new_x="LMARGIN", new_y="NEXT")
-        pdf.cell(0, 8, f"Date : {datetime.now().strftime('%d/%m/%Y %H:%M')}", new_x="LMARGIN", new_y="NEXT")
-        pdf.cell(0, 8, f"PV Min {pv_min} {unite_pv} | PV Max {pv_max} {unite_pv}", new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 8, clean_pdf(f"Technicien : {technicien}"), new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 8, clean_pdf(f"TAG : {tag} | Type : {type_clean}"), new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 8, clean_pdf(f"Date : {datetime.now().strftime('%d/%m/%Y %H:%M')}"), new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 8, clean_pdf(f"PV Min {pv_min} {unite_pv} | PV Max {pv_max} {unite_pv}"), new_x="LMARGIN", new_y="NEXT")
         pdf.ln(5)
         pdf.set_font("Arial", "B", 8)
         for col in ["Heure", "Type", "PV", "mA Theo", "mA Lu", "Erreur %", "Statut"]:
-            pdf.cell(27 if col != "Statut" else 28, 8, col, border=1)
+            pdf.cell(27 if col != "Statut" else 28, 8, clean_pdf(col), border=1)
         pdf.ln()
         pdf.set_font("Arial", "", 8)
         for _, r in pd.DataFrame(st.session_state.historique).iterrows():
-            pdf.cell(27, 8, str(r['Heure']), border=1)
-            pdf.cell(27, 8, str(r['Type'])[:12], border=1)
-            pdf.cell(27, 8, str(list(r.values())[3]), border=1)
-            pdf.cell(27, 8, str(r['mA Théo']), border=1)
-            pdf.cell(27, 8, str(r['mA Lu']), border=1)
-            pdf.cell(27, 8, str(r['Erreur %']), border=1)
-            pdf.cell(28, 8, str(r['Statut']), border=1, new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(27, 8, clean_pdf(str(r['Heure'])), border=1)
+            pdf.cell(27, 8, clean_pdf(str(r['Type'])[:12]), border=1)
+            pdf.cell(27, 8, clean_pdf(str(list(r.values())[3])), border=1)
+            pdf.cell(27, 8, clean_pdf(str(r['mA Théo'])), border=1)
+            pdf.cell(27, 8, clean_pdf(str(r['mA Lu'])), border=1)
+            pdf.cell(27, 8, clean_pdf(str(r['Erreur %'])), border=1)
+            pdf.cell(28, 8, clean_pdf(str(r['Statut'])), border=1, new_x="LMARGIN", new_y="NEXT")
         pdf.ln(10)
-        pdf.cell(0, 8, f"Conclusion : {len(st.session_state.historique)} points testes.", new_x="LMARGIN", new_y="NEXT")
-        pdf.cell(0, 8, f"Signe : {technicien}", new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 8, clean_pdf(f"Conclusion : {len(st.session_state.historique)} points testes."), new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 8, clean_pdf(f"Signe : {technicien}"), new_x="LMARGIN", new_y="NEXT")
         pdf_bytes = bytes(pdf.output())
         st.download_button("📥 Télécharger le Rapport PDF", data=pdf_bytes, file_name=f"Rapport_{tag}_{datetime.now().strftime('%Y%m%d_%H%M')}.pdf", mime="application/pdf", use_container_width=True, key="pdf_tab1")
         excel_data = generer_excel()
@@ -256,4 +261,4 @@ with tab3:
         st.info("Aucun test. Fais un test et clique sur 'Ajouter'.")
 
 st.markdown("---")
-st.caption("V7 Universelle - André Mavil Njikeu | Température - Pression - Débit DP - Niveau | Fait pour les instrumentistes")
+st.caption("V7.1 Universelle - André Mavil Njikeu | Température - Pression - Débit DP - Niveau")
