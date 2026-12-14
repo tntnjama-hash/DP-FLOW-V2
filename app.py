@@ -4,55 +4,39 @@ import pandas as pd
 import numpy as np
 from datetime import datetime
 import io
-import streamlit.components.v1 as components
 
 st.set_page_config(page_title="DP FLOW CONVERTER PRO", page_icon="💧", layout="centered")
-
-# ============ 🕐 HORLOGE EN HAUT A DROITE ============
-# Elle reste toujours visible, même quand tu descends
-components.html("""
-<div id="horloge" style="
-    position: fixed;
-    top: 10px;
-    right: 15px;
-    z-index: 9999;
-    background: #FF4B4B;
-    color: white;
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-family: sans-serif;
-    font-weight: bold;
-    font-size: 13px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    text-align: center;
-">...</div>
-<script>
-function majHorloge(){
-    const now = new Date();
-    const jours = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
-    const mois = ['Jan','Fev','Mar','Avr','Mai','Juin','Juil','Aout','Sep','Oct','Nov','Dec'];
-    const jour = jours[now.getDay()];
-    const d = String(now.getDate()).padStart(2,'0');
-    const m = mois[now.getMonth()];
-    const annee = now.getFullYear();
-    const h = String(now.getHours()).padStart(2,'0');
-    const min = String(now.getMinutes()).padStart(2,'0');
-    const s = String(now.getSeconds()).padStart(2,'0');
-    document.getElementById('horloge').innerHTML = '🕐 ' + jour + ' ' + d + ' ' + m + ' ' + annee + ' | ' + h + ':' + min + ':' + s;
-}
-majHorloge();
-setInterval(majHorloge, 1000);
-</script>
-""", height=0)
 
 # ============ LANGUES ============
 LANGS = {"🇫🇷 Français": "FR", "🇬🇧 English": "EN", "🇪🇸 Español": "ES", "🇵🇹 Português": "PT"}
 T = {
-    "FR": {"title": "💧 DP FLOW CONVERTER PRO V6.3", "subtitle": "André Mavil Njikeu - Calibration DP | PDF + Excel + Historique", "mode": "☀️ Mode Clair / 🌙 Mode Sombre", "infos": "Infos Générales", "tech": "Technicien", "tag": "TAG", "unite": "Unité Débit", "tab1": "📊 Calibration", "tab2": "🔄 Convertisseur", "tab3": "📈 Courbe & Historique", "install": "1. Installation", "dpmax": "DP Max (mbar)", "debmax": "Débit Max", "k": "K-Facteur auto", "test": "2. Test Terrain", "dp_applique": "DP Appliquée (mbar)", "ma_lu": "Courant LU (mA)", "debit_theo": "DÉBIT THÉORIQUE", "ma_theo": "mA THÉORIQUE", "ma_lu_label": "mA LU", "bon": "BON - Erreur", "surv": "A SURVEILLER - Erreur", "mauvais": "A RE-ETALONNER - Erreur", "ajouter": "➕ Ajouter ce test à l'Historique", "ajoute_ok": "✅ Test ajouté !", "rapport": "📄 Rapports PDF + Excel", "tele_pdf": "📥 Télécharger le Rapport PDF", "tele_excel": "📥 Télécharger le Fichier Excel (.xlsx)", "ajoute_dabord": "Ajoute d'abord 1 test à l'historique pour générer PDF et Excel.", "conv": "Convertisseur Pression", "val_mbar": "Valeur en mbar", "courbe": "Courbe DP -> Débit", "hist": "Historique", "tests": "tests", "effacer": "🗑️ Effacer Historique", "aucun": "Aucun test. Fais un test et clique sur 'Ajouter'.", "footer": "V6.3 - André Mavil Njikeu | Fait pour les instrumentistes", "conclusion": "Conclusion", "points": "points testes", "signe": "Signé"},
-    "EN": {"title": "💧 DP FLOW CONVERTER PRO V6.3", "subtitle": "André Mavil Njikeu - DP Calibration | PDF + Excel + History", "mode": "☀️ Light Mode / 🌙 Dark Mode", "infos": "General Info", "tech": "Technician", "tag": "TAG", "unite": "Flow Unit", "tab1": "📊 Calibration", "tab2": "🔄 Converter", "tab3": "📈 Curve & History", "install": "1. Installation", "dpmax": "DP Max (mbar)", "debmax": "Max Flow", "k": "Auto K-Factor", "test": "2. Field Test", "dp_applique": "Applied DP (mbar)", "ma_lu": "Read Current (mA)", "debit_theo": "THEORETICAL FLOW", "ma_theo": "THEORETICAL mA", "ma_lu_label": "READ mA", "bon": "GOOD - Error", "surv": "WATCH - Error", "mauvais": "RE-CALIBRATE - Error", "ajouter": "➕ Add this test to History", "ajoute_ok": "✅ Test added!", "rapport": "📄 PDF + Excel Reports", "tele_pdf": "📥 Download PDF Report", "tele_excel": "📥 Download Excel File (.xlsx)", "ajoute_dabord": "Add 1 test first to generate PDF and Excel.", "conv": "Pressure Converter", "val_mbar": "Value in mbar", "courbe": "Curve DP -> Flow", "hist": "History", "tests": "tests", "effacer": "🗑️ Clear History", "aucun": "No test yet. Do a test and click 'Add'.", "footer": "V6.3 - André Mavil Njikeu | Made for instrument technicians", "conclusion": "Conclusion", "points": "points tested", "signe": "Signed"},
-    "ES": {"title": "💧 DP FLOW CONVERTER PRO V6.3", "subtitle": "André Mavil Njikeu - Calibración DP | PDF + Excel + Historial", "mode": "☀️ Modo Claro / 🌙 Modo Oscuro", "infos": "Información General", "tech": "Técnico", "tag": "TAG", "unite": "Unidad de Caudal", "tab1": "📊 Calibración", "tab2": "🔄 Convertidor", "tab3": "📈 Curva & Historial", "install": "1. Instalación", "dpmax": "DP Máx (mbar)", "debmax": "Caudal Máx", "k": "Factor K auto", "test": "2. Prueba en Campo", "dp_applique": "DP Aplicada (mbar)", "ma_lu": "Corriente Leída (mA)", "debit_theo": "CAUDAL TEÓRICO", "ma_theo": "mA TEÓRICO", "ma_lu_label": "mA LEÍDO", "bon": "BUENO - Error", "surv": "VIGILAR - Error", "mauvais": "RE-CALIBRAR - Error", "ajouter": "➕ Añadir esta prueba al Historial", "ajoute_ok": "✅ ¡Prueba añadida!", "rapport": "📄 Informes PDF + Excel", "tele_pdf": "📥 Descargar Informe PDF", "tele_excel": "📥 Descargar Archivo Excel (.xlsx)", "ajoute_dabord": "Añade primero 1 prueba.", "conv": "Convertidor de Presión", "val_mbar": "Valor en mbar", "courbe": "Curva DP -> Caudal", "hist": "Historial", "tests": "pruebas", "effacer": "🗑️ Borrar Historial", "aucun": "Sin pruebas.", "footer": "V6.3 - André Mavil Njikeu", "conclusion": "Conclusión", "points": "puntos probados", "signe": "Firmado"},
-    "PT": {"title": "💧 DP FLOW CONVERTER PRO V6.3", "subtitle": "André Mavil Njikeu - Calibração DP | PDF + Excel + Histórico", "mode": "☀️ Modo Claro / 🌙 Modo Escuro", "infos": "Informações Gerais", "tech": "Técnico", "tag": "TAG", "unite": "Unidade de Vazão", "tab1": "📊 Calibração", "tab2": "🔄 Conversor", "tab3": "📈 Curva & Histórico", "install": "1. Instalação", "dpmax": "DP Máx (mbar)", "debmax": "Vazão Máx", "k": "Fator K auto", "test": "2. Teste em Campo", "dp_applique": "DP Aplicada (mbar)", "ma_lu": "Corrente Lida (mA)", "debit_theo": "VAZÃO TEÓRICA", "ma_theo": "mA TEÓRICO", "ma_lu_label": "mA LIDO", "bon": "BOM - Erro", "surv": "VIGIAR - Erro", "mauvais": "RE-CALIBRAR - Erro", "ajouter": "➕ Adicionar este teste ao Histórico", "ajoute_ok": "✅ Teste adicionado!", "rapport": "📄 Relatórios PDF + Excel", "tele_pdf": "📥 Baixar Relatório PDF", "tele_excel": "📥 Baixar Arquivo Excel (.xlsx)", "ajoute_dabord": "Adicione 1 teste primeiro.", "conv": "Conversor de Pressão", "val_mbar": "Valor em mbar", "courbe": "Curva DP -> Vazão", "hist": "Histórico", "tests": "testes", "effacer": "🗑️ Limpar Histórico", "aucun": "Nenhum teste.", "footer": "V6.3 - André Mavil Njikeu", "conclusion": "Conclusão", "points": "pontos testados", "signe": "Assinado"},
+    "FR": {"title": "💧 DP FLOW CONVERTER PRO V6.4", "subtitle": "André Mavil Njikeu - Calibration DP | PDF + Excel + Historique", "mode": "☀️ Mode Clair / 🌙 Mode Sombre", "infos": "Infos Générales", "tech": "Technicien", "tag": "TAG", "unite": "Unité Débit", "tab1": "📊 Calibration", "tab2": "🔄 Convertisseur", "tab3": "📈 Courbe & Historique", "install": "1. Installation", "dpmax": "DP Max (mbar)", "debmax": "Débit Max", "k": "K-Facteur auto", "test": "2. Test Terrain", "dp_applique": "DP Appliquée (mbar)", "ma_lu": "Courant LU (mA)", "debit_theo": "DÉBIT THÉORIQUE", "ma_theo": "mA THÉORIQUE", "ma_lu_label": "mA LU", "bon": "BON - Erreur", "surv": "A SURVEILLER - Erreur", "mauvais": "A RE-ETALONNER - Erreur", "ajouter": "➕ Ajouter ce test à l'Historique", "ajoute_ok": "✅ Test ajouté !", "rapport": "📄 Rapports PDF + Excel", "tele_pdf": "📥 Télécharger le Rapport PDF", "tele_excel": "📥 Télécharger le Fichier Excel (.xlsx)", "ajoute_dabord": "Ajoute d'abord 1 test à l'historique pour générer PDF et Excel.", "conv": "Convertisseur Pression", "val_mbar": "Valeur en mbar", "courbe": "Courbe DP -> Débit", "hist": "Historique", "tests": "tests", "effacer": "🗑️ Effacer Historique", "aucun": "Aucun test. Fais un test et clique sur 'Ajouter'.", "footer": "V6.4 - André Mavil Njikeu | Fait pour les instrumentistes", "conclusion": "Conclusion", "points": "points testes", "signe": "Signé"},
+    "EN": {"title": "💧 DP FLOW CONVERTER PRO V6.4", "subtitle": "André Mavil Njikeu - DP Calibration | PDF + Excel + History", "mode": "☀️ Light Mode / 🌙 Dark Mode", "infos": "General Info", "tech": "Technician", "tag": "TAG", "unite": "Flow Unit", "tab1": "📊 Calibration", "tab2": "🔄 Converter", "tab3": "📈 Curve & History", "install": "1. Installation", "dpmax": "DP Max (mbar)", "debmax": "Max Flow", "k": "Auto K-Factor", "test": "2. Field Test", "dp_applique": "Applied DP (mbar)", "ma_lu": "Read Current (mA)", "debit_theo": "THEORETICAL FLOW", "ma_theo": "THEORETICAL mA", "ma_lu_label": "READ mA", "bon": "GOOD - Error", "surv": "WATCH - Error", "mauvais": "RE-CALIBRATE - Error", "ajouter": "➕ Add this test to History", "ajoute_ok": "✅ Test added!", "rapport": "📄 PDF + Excel Reports", "tele_pdf": "📥 Download PDF Report", "tele_excel": "📥 Download Excel File (.xlsx)", "ajoute_dabord": "Add 1 test first to generate PDF and Excel.", "conv": "Pressure Converter", "val_mbar": "Value in mbar", "courbe": "Curve DP -> Flow", "hist": "History", "tests": "tests", "effacer": "🗑️ Clear History", "aucun": "No test yet. Do a test and click 'Add'.", "footer": "V6.4 - André Mavil Njikeu | Made for instrument technicians", "conclusion": "Conclusion", "points": "points tested", "signe": "Signed"},
+    "ES": {"title": "💧 DP FLOW CONVERTER PRO V6.4", "subtitle": "André Mavil Njikeu - Calibración DP | PDF + Excel + Historial", "mode": "☀️ Modo Claro / 🌙 Modo Oscuro", "infos": "Información General", "tech": "Técnico", "tag": "TAG", "unite": "Unidad de Caudal", "tab1": "📊 Calibración", "tab2": "🔄 Convertidor", "tab3": "📈 Curva & Historial", "install": "1. Instalación", "dpmax": "DP Máx (mbar)", "debmax": "Caudal Máx", "k": "Factor K auto", "test": "2. Prueba en Campo", "dp_applique": "DP Aplicada (mbar)", "ma_lu": "Corriente Leída (mA)", "debit_theo": "CAUDAL TEÓRICO", "ma_theo": "mA TEÓRICO", "ma_lu_label": "mA LEÍDO", "bon": "BUENO - Error", "surv": "VIGILAR - Error", "mauvais": "RE-CALIBRAR - Error", "ajouter": "➕ Añadir esta prueba al Historial", "ajoute_ok": "✅ ¡Prueba añadida!", "rapport": "📄 Informes PDF + Excel", "tele_pdf": "📥 Descargar Informe PDF", "tele_excel": "📥 Descargar Archivo Excel (.xlsx)", "ajoute_dabord": "Añade primero 1 prueba.", "conv": "Convertidor de Presión", "val_mbar": "Valor en mbar", "courbe": "Curva DP -> Caudal", "hist": "Historial", "tests": "pruebas", "effacer": "🗑️ Borrar Historial", "aucun": "Sin pruebas.", "footer": "V6.4 - André Mavil Njikeu", "conclusion": "Conclusión", "points": "puntos probados", "signe": "Firmado"},
+    "PT": {"title": "💧 DP FLOW CONVERTER PRO V6.4", "subtitle": "André Mavil Njikeu - Calibração DP | PDF + Excel + Histórico", "mode": "☀️ Modo Claro / 🌙 Modo Escuro", "infos": "Informações Gerais", "tech": "Técnico", "tag": "TAG", "unite": "Unidade de Vazão", "tab1": "📊 Calibração", "tab2": "🔄 Conversor", "tab3": "📈 Curva & Histórico", "install": "1. Instalação", "dpmax": "DP Máx (mbar)", "debmax": "Vazão Máx", "k": "Fator K auto", "test": "2. Teste em Campo", "dp_applique": "DP Aplicada (mbar)", "ma_lu": "Corrente Lida (mA)", "debit_theo": "VAZÃO TEÓRICA", "ma_theo": "mA TEÓRICO", "ma_lu_label": "mA LIDO", "bon": "BOM - Erro", "surv": "VIGIAR - Erro", "mauvais": "RE-CALIBRAR - Erro", "ajouter": "➕ Adicionar este teste ao Histórico", "ajoute_ok": "✅ Teste adicionado!", "rapport": "📄 Relatórios PDF + Excel", "tele_pdf": "📥 Baixar Relatório PDF", "tele_excel": "📥 Baixar Arquivo Excel (.xlsx)", "ajoute_dabord": "Adicione 1 teste primeiro.", "conv": "Conversor de Pressão", "val_mbar": "Valor em mbar", "courbe": "Curva DP -> Vazão", "hist": "Histórico", "tests": "testes", "effacer": "🗑️ Limpar Histórico", "aucun": "Nenhum teste.", "footer": "V6.4 - André Mavil Njikeu", "conclusion": "Conclusão", "points": "pontos testados", "signe": "Assinado"},
 }
+
+# ============ 🕐 DATE + HEURE - VERSION VISIBLE ============
+# On calcule la date maintenant
+maintenant = datetime.now()
+jours_fr = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
+mois_fr = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"]
+date_texte = f"{jours_fr[maintenant.weekday()]} {maintenant.day} {mois_fr[maintenant.month-1]} {maintenant.year}"
+heure_texte = maintenant.strftime("%H:%M:%S")
+
+# 1. Petit badge en haut à droite qui reste FIXE - visible cette fois avec st.markdown
+st.markdown(f"""
+<div style="position: fixed; top: 55px; right: 20px; z-index: 999999; background-color: #FF4B4B; color: white; padding: 10px 16px; border-radius: 25px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 2px solid white;">
+🕐 {heure_texte}
+</div>
+""", unsafe_allow_html=True)
+
+# 2. Grosse barre en haut de la page, impossible à rater
+st.markdown(f"""
+<div style="background: linear-gradient(90deg, #FF4B4B, #FF8C00); padding: 12px 18px; border-radius: 12px; color: white; text-align: center; font-size: 17px; font-weight: bold; margin-bottom: 10px;">
+📅 {date_texte} &nbsp; | &nbsp; 🕐 {heure_texte} &nbsp; | &nbsp; 📍 Douala, Cameroun
+</div>
+""", unsafe_allow_html=True)
 
 choix = st.selectbox("🌍 Choisis ta langue / Choose your language", list(LANGS.keys()), index=0, key="lang_select")
 t = T[LANGS[choix]]
