@@ -3,4 +3,3 @@ pandas
 numpy
 fpdf2
 openpyxl
-streamlit-drawable-canvas
