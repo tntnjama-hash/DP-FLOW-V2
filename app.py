@@ -5,138 +5,213 @@ import numpy as np
 from datetime import datetime
 import io
 
-st.set_page_config(page_title="DP FLOW CONVERTER PRO", page_icon="💧", layout="centered")
+st.set_page_config(page_title="CALIBRATEUR UNIVERSEL", page_icon="🛠️", layout="centered")
 
-# ============ LANGUES ============
-LANGS = {"🇫🇷 Français": "FR", "🇬🇧 English": "EN", "🇪🇸 Español": "ES", "🇵🇹 Português": "PT"}
-T = {
-    "FR": {"title": "💧 DP FLOW CONVERTER PRO V6.4", "subtitle": "André Mavil Njikeu - Calibration DP | PDF + Excel + Historique", "mode": "☀️ Mode Clair / 🌙 Mode Sombre", "infos": "Infos Générales", "tech": "Technicien", "tag": "TAG", "unite": "Unité Débit", "tab1": "📊 Calibration", "tab2": "🔄 Convertisseur", "tab3": "📈 Courbe & Historique", "install": "1. Installation", "dpmax": "DP Max (mbar)", "debmax": "Débit Max", "k": "K-Facteur auto", "test": "2. Test Terrain", "dp_applique": "DP Appliquée (mbar)", "ma_lu": "Courant LU (mA)", "debit_theo": "DÉBIT THÉORIQUE", "ma_theo": "mA THÉORIQUE", "ma_lu_label": "mA LU", "bon": "BON - Erreur", "surv": "A SURVEILLER - Erreur", "mauvais": "A RE-ETALONNER - Erreur", "ajouter": "➕ Ajouter ce test à l'Historique", "ajoute_ok": "✅ Test ajouté !", "rapport": "📄 Rapports PDF + Excel", "tele_pdf": "📥 Télécharger le Rapport PDF", "tele_excel": "📥 Télécharger le Fichier Excel (.xlsx)", "ajoute_dabord": "Ajoute d'abord 1 test à l'historique pour générer PDF et Excel.", "conv": "Convertisseur Pression", "val_mbar": "Valeur en mbar", "courbe": "Courbe DP -> Débit", "hist": "Historique", "tests": "tests", "effacer": "🗑️ Effacer Historique", "aucun": "Aucun test. Fais un test et clique sur 'Ajouter'.", "footer": "V6.4 - André Mavil Njikeu | Fait pour les instrumentistes", "conclusion": "Conclusion", "points": "points testes", "signe": "Signé"},
-    "EN": {"title": "💧 DP FLOW CONVERTER PRO V6.4", "subtitle": "André Mavil Njikeu - DP Calibration | PDF + Excel + History", "mode": "☀️ Light Mode / 🌙 Dark Mode", "infos": "General Info", "tech": "Technician", "tag": "TAG", "unite": "Flow Unit", "tab1": "📊 Calibration", "tab2": "🔄 Converter", "tab3": "📈 Curve & History", "install": "1. Installation", "dpmax": "DP Max (mbar)", "debmax": "Max Flow", "k": "Auto K-Factor", "test": "2. Field Test", "dp_applique": "Applied DP (mbar)", "ma_lu": "Read Current (mA)", "debit_theo": "THEORETICAL FLOW", "ma_theo": "THEORETICAL mA", "ma_lu_label": "READ mA", "bon": "GOOD - Error", "surv": "WATCH - Error", "mauvais": "RE-CALIBRATE - Error", "ajouter": "➕ Add this test to History", "ajoute_ok": "✅ Test added!", "rapport": "📄 PDF + Excel Reports", "tele_pdf": "📥 Download PDF Report", "tele_excel": "📥 Download Excel File (.xlsx)", "ajoute_dabord": "Add 1 test first to generate PDF and Excel.", "conv": "Pressure Converter", "val_mbar": "Value in mbar", "courbe": "Curve DP -> Flow", "hist": "History", "tests": "tests", "effacer": "🗑️ Clear History", "aucun": "No test yet. Do a test and click 'Add'.", "footer": "V6.4 - André Mavil Njikeu | Made for instrument technicians", "conclusion": "Conclusion", "points": "points tested", "signe": "Signed"},
-    "ES": {"title": "💧 DP FLOW CONVERTER PRO V6.4", "subtitle": "André Mavil Njikeu - Calibración DP | PDF + Excel + Historial", "mode": "☀️ Modo Claro / 🌙 Modo Oscuro", "infos": "Información General", "tech": "Técnico", "tag": "TAG", "unite": "Unidad de Caudal", "tab1": "📊 Calibración", "tab2": "🔄 Convertidor", "tab3": "📈 Curva & Historial", "install": "1. Instalación", "dpmax": "DP Máx (mbar)", "debmax": "Caudal Máx", "k": "Factor K auto", "test": "2. Prueba en Campo", "dp_applique": "DP Aplicada (mbar)", "ma_lu": "Corriente Leída (mA)", "debit_theo": "CAUDAL TEÓRICO", "ma_theo": "mA TEÓRICO", "ma_lu_label": "mA LEÍDO", "bon": "BUENO - Error", "surv": "VIGILAR - Error", "mauvais": "RE-CALIBRAR - Error", "ajouter": "➕ Añadir esta prueba al Historial", "ajoute_ok": "✅ ¡Prueba añadida!", "rapport": "📄 Informes PDF + Excel", "tele_pdf": "📥 Descargar Informe PDF", "tele_excel": "📥 Descargar Archivo Excel (.xlsx)", "ajoute_dabord": "Añade primero 1 prueba.", "conv": "Convertidor de Presión", "val_mbar": "Valor en mbar", "courbe": "Curva DP -> Caudal", "hist": "Historial", "tests": "pruebas", "effacer": "🗑️ Borrar Historial", "aucun": "Sin pruebas.", "footer": "V6.4 - André Mavil Njikeu", "conclusion": "Conclusión", "points": "puntos probados", "signe": "Firmado"},
-    "PT": {"title": "💧 DP FLOW CONVERTER PRO V6.4", "subtitle": "André Mavil Njikeu - Calibração DP | PDF + Excel + Histórico", "mode": "☀️ Modo Claro / 🌙 Modo Escuro", "infos": "Informações Gerais", "tech": "Técnico", "tag": "TAG", "unite": "Unidade de Vazão", "tab1": "📊 Calibração", "tab2": "🔄 Conversor", "tab3": "📈 Curva & Histórico", "install": "1. Instalação", "dpmax": "DP Máx (mbar)", "debmax": "Vazão Máx", "k": "Fator K auto", "test": "2. Teste em Campo", "dp_applique": "DP Aplicada (mbar)", "ma_lu": "Corrente Lida (mA)", "debit_theo": "VAZÃO TEÓRICA", "ma_theo": "mA TEÓRICO", "ma_lu_label": "mA LIDO", "bon": "BOM - Erro", "surv": "VIGIAR - Erro", "mauvais": "RE-CALIBRAR - Erro", "ajouter": "➕ Adicionar este teste ao Histórico", "ajoute_ok": "✅ Teste adicionado!", "rapport": "📄 Relatórios PDF + Excel", "tele_pdf": "📥 Baixar Relatório PDF", "tele_excel": "📥 Baixar Arquivo Excel (.xlsx)", "ajoute_dabord": "Adicione 1 teste primeiro.", "conv": "Conversor de Pressão", "val_mbar": "Valor em mbar", "courbe": "Curva DP -> Vazão", "hist": "Histórico", "tests": "testes", "effacer": "🗑️ Limpar Histórico", "aucun": "Nenhum teste.", "footer": "V6.4 - André Mavil Njikeu", "conclusion": "Conclusão", "points": "pontos testados", "signe": "Assinado"},
-}
-
-# ============ 🕐 DATE + HEURE - VERSION VISIBLE ============
-# On calcule la date maintenant
+# ============ 🕐 DATE + HEURE EN HAUT ============
 maintenant = datetime.now()
 jours_fr = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
 mois_fr = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"]
 date_texte = f"{jours_fr[maintenant.weekday()]} {maintenant.day} {mois_fr[maintenant.month-1]} {maintenant.year}"
 heure_texte = maintenant.strftime("%H:%M:%S")
 
-# 1. Petit badge en haut à droite qui reste FIXE - visible cette fois avec st.markdown
-st.markdown(f"""
-<div style="position: fixed; top: 55px; right: 20px; z-index: 999999; background-color: #FF4B4B; color: white; padding: 10px 16px; border-radius: 25px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 2px solid white;">
-🕐 {heure_texte}
-</div>
-""", unsafe_allow_html=True)
-
-# 2. Grosse barre en haut de la page, impossible à rater
 st.markdown(f"""
 <div style="background: linear-gradient(90deg, #FF4B4B, #FF8C00); padding: 12px 18px; border-radius: 12px; color: white; text-align: center; font-size: 17px; font-weight: bold; margin-bottom: 10px;">
 📅 {date_texte} &nbsp; | &nbsp; 🕐 {heure_texte} &nbsp; | &nbsp; 📍 Douala, Cameroun
 </div>
 """, unsafe_allow_html=True)
 
-choix = st.selectbox("🌍 Choisis ta langue / Choose your language", list(LANGS.keys()), index=0, key="lang_select")
-t = T[LANGS[choix]]
-mode_clair = st.toggle(t["mode"], value=False, key="mode_toggle")
-bg = "#FFFFFF" if mode_clair else "#0E1117"
-st.markdown(f"<style>.stApp{{background-color:{bg}}} .ok-box{{background-color:#d4edda; padding:15px; border-radius:10px; color:#155724; font-weight:bold; text-align:center}} .bad-box{{background-color:#f8d7da; padding:15px; border-radius:10px; color:#721c24; font-weight:bold; text-align:center}}</style>", unsafe_allow_html=True)
-st.title(t["title"])
-st.caption(t["subtitle"])
+st.markdown(f"""
+<div style="position: fixed; top: 55px; right: 20px; z-index: 999999; background-color: #FF4B4B; color: white; padding: 10px 16px; border-radius: 25px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 2px solid white;">
+🕐 {heure_texte}
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("<style>.ok-box{background-color:#d4edda; padding:15px; border-radius:10px; color:#155724; font-weight:bold; text-align:center} .bad-box{background-color:#f8d7da; padding:15px; border-radius:10px; color:#721c24; font-weight:bold; text-align:center}</style>", unsafe_allow_html=True)
+
+st.title("🛠️ CALIBRATEUR UNIVERSEL V7")
+st.caption("André Mavil Njikeu - Température | Pression | Débit DP | Niveau | PDF + Excel")
+
 if "historique" not in st.session_state:
     st.session_state.historique = []
 
-st.subheader(t["infos"])
+# ============ CHOIX DU TRANSMETTEUR ============
+st.subheader("1️⃣ Choisis ton transmetteur")
+type_tx = st.selectbox("Quel transmetteur tu calibres ?", 
+    ["🌡️ Température", "🔵 Pression", "💧 Débit par DP (Racine Carrée)", "📏 Niveau"],
+    key="type_tx")
+
+# Configuration par type
+if "Température" in type_tx:
+    unite_pv = "°C"
+    pv_min_def, pv_max_def = 0.0, 200.0
+    pv_applique_def = 100.0
+    label_pv = "Température Appliquée"
+    emoji = "🌡️"
+    is_dp = False
+elif "Pression" in type_tx:
+    unite_pv = "bar"
+    pv_min_def, pv_max_def = 0.0, 10.0
+    pv_applique_def = 5.0
+    label_pv = "Pression Appliquée"
+    emoji = "🔵"
+    is_dp = False
+elif "Débit" in type_tx:
+    unite_pv = "mbar"
+    pv_min_def, pv_max_def = 0.0, 500.0
+    pv_applique_def = 125.0
+    label_pv = "DP Appliquée"
+    emoji = "💧"
+    is_dp = True
+else: # Niveau
+    unite_pv = "m"
+    pv_min_def, pv_max_def = 0.0, 5.0
+    pv_applique_def = 2.5
+    label_pv = "Niveau Appliqué"
+    emoji = "📏"
+    is_dp = False
+
+# ============ INFOS GENERALES ============
+st.subheader("Infos Générales")
 c0, c1, c2 = st.columns(3)
-with c0: technicien = st.text_input(t["tech"], value="André Mavil Njikeu", key="tech_input")
-with c1: tag = st.text_input(t["tag"], value="FT-1001", key="tag_input")
-with c2: unite = st.selectbox(t["unite"], ["m³/h", "L/s", "kg/h", "T/h"], key="unite_select")
-tab1, tab2, tab3 = st.tabs([t["tab1"], t["tab2"], t["tab3"]])
+with c0: technicien = st.text_input("Technicien", value="André Mavil Njikeu", key="tech")
+with c1: tag = st.text_input("TAG", value="TT-1001" if "Temp" in type_tx else ("PT-1001" if "Pression" in type_tx else ("FT-1001" if "Débit" in type_tx else "LT-1001")), key="tag")
+with c2: unite_debit = st.selectbox("Unité Débit (si Débit)", ["m³/h", "L/s", "kg/h", "T/h"], key="unite_debit")
+
+tab1, tab2, tab3 = st.tabs(["📊 Calibration", "🔄 Convertisseur", "📈 Courbe & Historique"])
 
 def generer_excel():
     df_h = pd.DataFrame(st.session_state.historique)
     buffer = io.BytesIO()
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
         df_h.to_excel(writer, index=False, sheet_name="Calibration")
-        infos = pd.DataFrame({"Info": ["Technicien", "TAG", "DP Max", "Débit Max", "K", "Date"], "Valeur": [technicien, tag, dp_max, debit_max, round(k, 2), datetime.now().strftime("%d/%m/%Y %H:%M")]})
+        infos = pd.DataFrame({"Info": ["Technicien", "TAG", "Type", "PV Min", "PV Max", "Date"], "Valeur": [technicien, tag, type_tx, pv_min, pv_max, datetime.now().strftime("%d/%m/%Y %H:%M")]})
         infos.to_excel(writer, index=False, sheet_name="Infos")
     buffer.seek(0)
     return buffer.getvalue()
 
 with tab1:
-    st.subheader(t["install"])
+    st.subheader(f"2️⃣ Installation - {emoji} {type_tx}")
     col1, col2 = st.columns(2)
-    with col1: dp_max = st.number_input(t["dpmax"], value=500.0, key="dpmax_input")
-    with col2: debit_max = st.number_input(t["debmax"], value=2683.28, key="debmax_input")
-    k = debit_max / math.sqrt(dp_max) if dp_max > 0 else 0
-    st.info(f"ℹ️ {t['k']} : **{k:.2f}**")
+    with col1: pv_min = st.number_input(f"PV Min ({unite_pv})", value=pv_min_def, key="pv_min")
+    with col2: pv_max = st.number_input(f"PV Max ({unite_pv})", value=pv_max_def, key="pv_max")
+    
+    if is_dp:
+        col3, col4 = st.columns(2)
+        with col3: debit_max = st.number_input("Débit Max (m³/h)", value=2683.28, key="debit_max")
+        with col4: unite_debit_aff = unite_debit
+        k = debit_max / math.sqrt(pv_max) if pv_max > 0 else 0
+        st.info(f"ℹ️ K-Facteur auto : **{k:.2f}** | Formule Débit = K x √DP")
+    else:
+        debit_max = 0
+        k = 0
+        st.info(f"ℹ️ Formule Linéaire : mA = 4 + (PV - Min) / (Max - Min) x 16")
+
     st.markdown("---")
-    st.subheader(t["test"])
+    st.subheader("3️⃣ Test Terrain")
     a, b = st.columns(2)
-    with a: dp_mesure = st.number_input(t["dp_applique"], value=125.0, key="dp_mesure_input")
-    with b: ma_lu = st.number_input(t["ma_lu"], value=8.00, min_value=0.0, max_value=25.0, key="ma_lu_input")
-    debit_theo = k * math.sqrt(dp_mesure) if dp_mesure >= 0 else 0
-    ma_theo = 4 + (dp_mesure / dp_max * 16) if dp_max > 0 else 4
+    with a: pv_mesure = st.number_input(f"{label_pv} ({unite_pv})", value=pv_applique_def, key="pv_mesure")
+    with b: ma_lu = st.number_input("Courant LU sur Druck (mA)", value=12.00, min_value=0.0, max_value=25.0, key="ma_lu")
+
+    # ===== CALCULS =====
+    if is_dp:
+        # Débit = K * sqrt(DP)
+        pv_theo = k * math.sqrt(pv_mesure) if pv_mesure >= 0 else 0
+        label_pv_theo = "DÉBIT THÉORIQUE"
+        unite_pv_theo = unite_debit
+        # mA théo linéaire en fonction de DP
+        ma_theo = 4 + (pv_mesure / pv_max * 16) if pv_max > 0 else 4
+        # PV estimé à partir du mA lu (inverse)
+        dp_estime = ((ma_lu - 4) / 16 * pv_max) if ma_lu >= 4 else 0
+        pv_estime = k * math.sqrt(dp_estime) if dp_estime >= 0 else 0
+    else:
+        # Linéaire : Temp, Pression, Niveau
+        span = pv_max - pv_min
+        ma_theo = 4 + ((pv_mesure - pv_min) / span * 16) if span != 0 else 4
+        pv_theo = pv_mesure  # Le PV théorique c'est ce qu'on applique
+        label_pv_theo = "VALEUR APPLIQUÉE"
+        unite_pv_theo = unite_pv
+        # PV estimé à partir du mA lu
+        pv_estime = pv_min + ((ma_lu - 4) / 16 * span) if ma_lu >= 4 else pv_min
+
     erreur = ma_lu - ma_theo
     erreur_pct = erreur / 16 * 100
     statut = "BON" if abs(erreur_pct) <= 0.5 else ("A SURVEILLER" if abs(erreur_pct) <= 1.0 else "A RE-ETALONNER")
+
     m1, m2, m3 = st.columns(3)
-    m1.metric(t["debit_theo"], f"{debit_theo:.2f} {unite}")
-    m2.metric(t["ma_theo"], f"{ma_theo:.2f} mA")
-    m3.metric(t["ma_lu_label"], f"{ma_lu:.2f} mA")
-    st.progress(min(dp_mesure / dp_max, 1.0))
-    if abs(erreur_pct) <= 0.5:
-        st.markdown(f'<div class="ok-box">✅ {t["bon"]} : {erreur_pct:+.2f}% ({erreur:+.2f} mA)</div>', unsafe_allow_html=True)
-    elif abs(erreur_pct) <= 1.0:
-        st.warning(f"⚠️ {t['surv']} : {erreur_pct:+.2f}%")
+    m1.metric(label_pv_theo, f"{pv_theo:.2f} {unite_pv_theo}")
+    m2.metric("mA THÉORIQUE", f"{ma_theo:.2f} mA")
+    m3.metric("mA LU (Druck)", f"{ma_lu:.2f} mA")
+    
+    # Barre de progression
+    if is_dp:
+        prog = pv_mesure / pv_max if pv_max > 0 else 0
     else:
-        st.markdown(f'<div class="bad-box">❌ {t["mauvais"]} : {erreur_pct:+.2f}%</div>', unsafe_allow_html=True)
+        prog = (pv_mesure - pv_min) / (pv_max - pv_min) if (pv_max - pv_min) != 0 else 0
+    st.progress(min(max(prog, 0.0), 1.0))
+    
+    st.info(f"🔍 Avec {ma_lu:.2f} mA lu, le transmetteur croit que la valeur est : **{pv_estime:.2f} {unite_pv_theo}** (au lieu de {pv_theo:.2f})")
+
+    if abs(erreur_pct) <= 0.5:
+        st.markdown(f'<div class="ok-box">✅ BON - Erreur : {erreur_pct:+.2f}% ({erreur:+.2f} mA)</div>', unsafe_allow_html=True)
+    elif abs(erreur_pct) <= 1.0:
+        st.warning(f"⚠️ A SURVEILLER - Erreur : {erreur_pct:+.2f}%")
+    else:
+        st.markdown(f'<div class="bad-box">❌ A RE-ETALONNER - Erreur : {erreur_pct:+.2f}%</div>', unsafe_allow_html=True)
+
     st.markdown("---")
-    if st.button(t["ajouter"], use_container_width=True, key="btn_ajouter"):
-        st.session_state.historique.append({"Heure": datetime.now().strftime("%H:%M:%S"), "TAG": tag, "DP (mbar)": dp_mesure, "Débit": round(debit_theo, 2), "mA Théo": round(ma_theo, 2), "mA Lu": ma_lu, "Erreur %": round(erreur_pct, 2), "Statut": statut})
-        st.success(t["ajoute_ok"])
+    if st.button("➕ Ajouter ce test à l'Historique", use_container_width=True, key="btn_ajouter"):
+        st.session_state.historique.append({
+            "Heure": datetime.now().strftime("%H:%M:%S"),
+            "Type": type_tx,
+            "TAG": tag,
+            f"PV ({unite_pv})": pv_mesure,
+            "PV Théo": round(pv_theo, 2),
+            "mA Théo": round(ma_theo, 2),
+            "mA Lu": ma_lu,
+            "Erreur %": round(erreur_pct, 2),
+            "Statut": statut
+        })
+        st.success("✅ Test ajouté !")
     st.markdown("---")
-    st.subheader(t["rapport"])
+    st.subheader("📄 Rapports PDF + Excel")
     if st.session_state.historique:
         from fpdf import FPDF
         pdf = FPDF()
         pdf.add_page()
         pdf.set_font("Arial", "B", 16)
-        pdf.cell(0, 10, "RAPPORT DE CALIBRATION - DP FLOW", new_x="LMARGIN", new_y="NEXT", align="C")
+        pdf.cell(0, 10, "RAPPORT DE CALIBRATION - UNIVERSEL", new_x="LMARGIN", new_y="NEXT", align="C")
         pdf.set_font("Arial", "", 11)
         pdf.cell(0, 8, f"Technicien : {technicien}", new_x="LMARGIN", new_y="NEXT")
-        pdf.cell(0, 8, f"TAG : {tag}", new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 8, f"TAG : {tag} | Type : {type_tx}", new_x="LMARGIN", new_y="NEXT")
         pdf.cell(0, 8, f"Date : {datetime.now().strftime('%d/%m/%Y %H:%M')}", new_x="LMARGIN", new_y="NEXT")
-        pdf.cell(0, 8, f"DP Max {dp_max} mbar | Debit Max {debit_max} {unite} | K = {k:.2f}", new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 8, f"PV Min {pv_min} {unite_pv} | PV Max {pv_max} {unite_pv}", new_x="LMARGIN", new_y="NEXT")
         pdf.ln(5)
-        pdf.set_font("Arial", "B", 9)
-        for col in ["Heure", "DP mbar", "Debit", "mA Theo", "mA Lu", "Erreur %", "Statut"]:
+        pdf.set_font("Arial", "B", 8)
+        for col in ["Heure", "Type", "PV", "mA Theo", "mA Lu", "Erreur %", "Statut"]:
             pdf.cell(27 if col != "Statut" else 28, 8, col, border=1)
         pdf.ln()
-        pdf.set_font("Arial", "", 9)
+        pdf.set_font("Arial", "", 8)
         for _, r in pd.DataFrame(st.session_state.historique).iterrows():
             pdf.cell(27, 8, str(r['Heure']), border=1)
-            pdf.cell(27, 8, str(r['DP (mbar)']), border=1)
-            pdf.cell(27, 8, str(r['Débit']), border=1)
+            pdf.cell(27, 8, str(r['Type'])[:12], border=1)
+            pdf.cell(27, 8, str(list(r.values())[3]), border=1)
             pdf.cell(27, 8, str(r['mA Théo']), border=1)
             pdf.cell(27, 8, str(r['mA Lu']), border=1)
             pdf.cell(27, 8, str(r['Erreur %']), border=1)
             pdf.cell(28, 8, str(r['Statut']), border=1, new_x="LMARGIN", new_y="NEXT")
         pdf.ln(10)
-        pdf.cell(0, 8, f"{t['conclusion']} : {len(st.session_state.historique)} {t['points']}.", new_x="LMARGIN", new_y="NEXT")
-        pdf.cell(0, 8, f"{t['signe']} : {technicien}", new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 8, f"Conclusion : {len(st.session_state.historique)} points testes.", new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 8, f"Signe : {technicien}", new_x="LMARGIN", new_y="NEXT")
         pdf_bytes = bytes(pdf.output())
-        st.download_button(t["tele_pdf"], data=pdf_bytes, file_name=f"Rapport_{tag}_{datetime.now().strftime('%Y%m%d_%H%M')}.pdf", mime="application/pdf", use_container_width=True, key="pdf_tab1")
+        st.download_button("📥 Télécharger le Rapport PDF", data=pdf_bytes, file_name=f"Rapport_{tag}_{datetime.now().strftime('%Y%m%d_%H%M')}.pdf", mime="application/pdf", use_container_width=True, key="pdf_tab1")
         excel_data = generer_excel()
-        st.download_button(t["tele_excel"], data=excel_data, file_name=f"Historique_{tag}_{datetime.now().strftime('%Y%m%d_%H%M')}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True, key="excel_tab1")
+        st.download_button("📥 Télécharger le Fichier Excel (.xlsx)", data=excel_data, file_name=f"Historique_{tag}_{datetime.now().strftime('%Y%m%d_%H%M')}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True, key="excel_tab1")
     else:
-        st.info(t["ajoute_dabord"])
+        st.info("Ajoute d'abord 1 test à l'historique pour générer PDF et Excel.")
 
 with tab2:
-    st.subheader(t["conv"])
-    mbar = st.number_input(t["val_mbar"], value=500.0, key="mbar_conv")
+    st.subheader("🔄 Convertisseur Pression")
+    mbar = st.number_input("Valeur en mbar", value=500.0, key="mbar_conv")
     c1, c2 = st.columns(2)
     with c1:
         st.metric("bar", f"{mbar/1000:.4f} bar")
@@ -147,25 +222,38 @@ with tab2:
         st.metric("mmH2O", f"{mbar*10.1972:.1f} mmH2O")
         st.metric("inH2O", f"{mbar*0.401463:.2f} inH2O")
     st.success(f"✅ {mbar} mbar = {mbar/1000} bar = {mbar/10} kPa = {mbar*0.0145038:.2f} psi")
+    st.markdown("---")
+    st.subheader("🌡️ Convertisseur Température")
+    tc = st.number_input("Valeur en °C", value=100.0, key="temp_conv")
+    st.metric("°F", f"{tc*9/5+32:.1f} °F")
+    st.metric("Kelvin", f"{tc+273.15:.2f} K")
 
 with tab3:
-    st.subheader(t["courbe"])
-    dps = np.linspace(0, dp_max, 11)
-    debits = [k * math.sqrt(d) for d in dps]
-    df_courbe = pd.DataFrame({"DP": dps.round(1), "Débit": np.round(debits, 2)})
-    st.line_chart(df_courbe.set_index("DP"))
-    st.dataframe(df_courbe, use_container_width=True)
+    st.subheader("📈 Courbe")
+    if is_dp:
+        dps = np.linspace(0, pv_max, 11)
+        debits = [k * math.sqrt(d) for d in dps]
+        df_courbe = pd.DataFrame({"DP (mbar)": dps.round(1), "Débit": np.round(debits, 2)})
+        st.line_chart(df_courbe.set_index("DP (mbar)"))
+        st.dataframe(df_courbe, use_container_width=True)
+    else:
+        pvs = np.linspace(pv_min, pv_max, 11)
+        mas = [4 + ((p - pv_min)/(pv_max-pv_min)*16) if pv_max!=pv_min else 4 for p in pvs]
+        df_courbe = pd.DataFrame({f"PV ({unite_pv})": np.round(pvs,2), "mA": np.round(mas,2)})
+        st.line_chart(df_courbe.set_index(f"PV ({unite_pv})"))
+        st.dataframe(df_courbe, use_container_width=True)
     st.markdown("---")
-    st.subheader(f"📋 {t['hist']} ({len(st.session_state.historique)} {t['tests']})")
+    st.subheader(f"📋 Historique ({len(st.session_state.historique)} tests)")
     if st.session_state.historique:
         df_h = pd.DataFrame(st.session_state.historique)
         st.dataframe(df_h, use_container_width=True)
         excel_data2 = generer_excel()
-        st.download_button(t["tele_excel"], data=excel_data2, file_name=f"Historique_{tag}_{datetime.now().strftime('%Y%m%d_%H%M')}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True, key="excel_tab3")
-        if st.button(t["effacer"], use_container_width=True, key="btn_effacer"):
+        st.download_button("📥 Télécharger le Fichier Excel (.xlsx)", data=excel_data2, file_name=f"Historique_{tag}_{datetime.now().strftime('%Y%m%d_%H%M')}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True, key="excel_tab3")
+        if st.button("🗑️ Effacer Historique", use_container_width=True, key="btn_effacer"):
             st.session_state.historique = []
             st.rerun()
     else:
-        st.info(t["aucun"])
+        st.info("Aucun test. Fais un test et clique sur 'Ajouter'.")
+
 st.markdown("---")
-st.caption(t["footer"])
+st.caption("V7 Universelle - André Mavil Njikeu | Température - Pression - Débit DP - Niveau | Fait pour les instrumentistes")
