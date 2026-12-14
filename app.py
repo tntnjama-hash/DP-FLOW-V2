@@ -1,4 +1,4 @@
-import streamlit as st
+pythonimport streamlit as st
 import math
 import pandas as pd
 import numpy as np
