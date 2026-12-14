@@ -5,11 +5,11 @@ import numpy as np
 from datetime import datetime
 import io
 
-st.set_page_config(page_title="CALIBRATEUR UNIVERSEL", page_icon="🛠️", layout="centered")
+st.set_page_config(page_title="CALIBRATEUR UNIVERSEL + ECOLE", page_icon="🛠️", layout="centered")
 
 def clean_txt(t):
     t = str(t)
-    for e in ["🌡️","🔵","💧","📏","📊","🔄","📈","🛠️","✅","❌","⚠️","ℹ️","🔍","📅","🕐","📍","➕","📄","📥","🗑️","🇫🇷","🇬🇧","🇪🇸","🇵🇹","📸","⚡","✍️"]:
+    for e in ["🌡️","🔵","💧","📏","📊","🔄","📈","🛠️","✅","❌","⚠️","ℹ️","🔍","📅","🕐","📍","➕","📄","📥","🗑️","🇫🇷","🇬🇧","🇪🇸","🇵🇹","📸","⚡","✍️","🎓","🏫","📚"]:
         t = t.replace(e, "")
     t = t.replace("°", "deg ").replace("³", "3").replace("²", "2").replace("√", "sqrt ")
     t = t.encode("latin-1", errors="ignore").decode("latin-1")
@@ -21,36 +21,38 @@ if "photo_plaque" not in st.session_state:
     st.session_state.photo_plaque = None
 if "signature" not in st.session_state:
     st.session_state.signature = None
+if "score_quiz" not in st.session_state:
+    st.session_state.score_quiz = 0
 
 langue = st.selectbox("🌍 Langue / Language / Idioma / Lingua", ["🇫🇷 Français", "🇬🇧 English", "🇪🇸 Español", "🇵🇹 Português"])
 
 if "English" in langue:
-    L = {"titre": "UNIVERSAL CALIBRATOR V7.7", "choisis": "Choose your transmitter", "tech": "Technician", "tag": "TAG", "install": "Installation", "test": "Field Test", "applique": "Applied Value", "lu": "Current READ on Druck (mA)", "theo": "THEORETICAL mA", "lu2": "READ mA (Druck)", "ajouter": "Add this test to History", "rapport": "PDF + Excel Reports", "pdf": "Download PDF Report", "excel": "Download Excel File (.xlsx)", "hist": "History", "effacer": "Clear History", "aucun": "No test yet.", "ajoute_dabord": "Add 1 test first.", "form_lin": "Linear Formula : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Flow = K x sqrt(DP)", "croit": "With", "croit2": "mA read, transmitter thinks value is", "au_lieu": "instead of", "bon": "GOOD", "surv": "TO WATCH", "retal": "RE-CALIBRATE", "conv_p": "Pressure Converter", "conv_t": "Temperature Converter", "courbe": "Curve", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Max Flow", "val_mbar": "Value in mbar", "val_c": "Value in C", "kfact": "Auto K-Factor", "photo": "Photo of Transmitter Nameplate", "photo_btn": "Take / Choose a photo of the plate", "photo_ok": "Photo saved !", "photo_del": "Delete photo", "cinq": "5-Point Auto Calibration (0-25-50-75-100%)", "cinq_info": "Enter only the 5 mA READ.", "cinq_btn": "Add the 5 points to History", "point": "Point", "pourcent": "%", "sign": "Technician Signature", "sign_info": "Sign with your finger / mouse in the white box below, then click Save.", "sign_save": "Save Signature", "sign_ok": "Signature saved !", "sign_del": "Delete Signature", "sign_nom": "Name for signature", "certif": "I certify this calibration is correct"}
+    L = {"titre": "UNIVERSAL CALIBRATOR + SCHOOL V7.8", "choisis": "Choose your transmitter", "tech": "Technician", "tag": "TAG", "install": "Installation", "test": "Field Test", "applique": "Applied Value", "lu": "Current READ on Druck (mA)", "theo": "THEORETICAL mA", "lu2": "READ mA (Druck)", "ajouter": "Add this test to History", "rapport": "PDF + Excel Reports", "pdf": "Download PDF Report", "excel": "Download Excel File (.xlsx)", "hist": "History", "effacer": "Clear History", "aucun": "No test yet.", "ajoute_dabord": "Add 1 test first.", "form_lin": "Linear Formula : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Flow = K x sqrt(DP)", "croit": "With", "croit2": "mA read, transmitter thinks value is", "au_lieu": "instead of", "bon": "GOOD", "surv": "TO WATCH", "retal": "RE-CALIBRATE", "conv_p": "Pressure Converter", "conv_t": "Temperature Converter", "courbe": "Curve", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Max Flow", "val_mbar": "Value in mbar", "val_c": "Value in C", "kfact": "Auto K-Factor", "photo": "Photo of Transmitter Nameplate", "photo_btn": "Take / Choose a photo of the plate", "photo_ok": "Photo saved !", "photo_del": "Delete photo", "cinq": "5-Point Auto Calibration (0-25-50-75-100%)", "cinq_info": "Enter only the 5 mA READ.", "cinq_btn": "Add the 5 points to History", "point": "Point", "pourcent": "%", "sign": "Technician Signature", "sign_info": "Sign with your finger / mouse in the white box below, then click Save.", "sign_save": "Save Signature", "sign_ok": "Signature saved !", "sign_del": "Delete Signature", "sign_nom": "Name for signature", "certif": "I certify this calibration is correct", "ecole": "LEARN - Andre's School", "module1": "Module 1 : What is 4-20 mA ?"}
     jours = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
     mois = ["January","February","March","April","May","June","July","August","September","October","November","December"]
     type_temp, type_press, type_debit, type_niv = "Temperature", "Pressure", "Flow by DP (Square Root)", "Level"
     unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 elif "Español" in langue:
-    L = {"titre": "CALIBRADOR UNIVERSAL V7.7", "choisis": "Elige tu transmisor", "tech": "Técnico", "tag": "TAG", "install": "Instalación", "test": "Prueba en Campo", "applique": "Valor Aplicado", "lu": "Corriente LEIDA en Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LEIDO (Druck)", "ajouter": "Añadir esta prueba al Historial", "rapport": "Informes PDF + Excel", "pdf": "Descargar Informe PDF", "excel": "Descargar Archivo Excel (.xlsx)", "hist": "Historial", "effacer": "Borrar Historial", "aucun": "Sin prueba.", "ajoute_dabord": "Añade primero 1 prueba.", "form_lin": "Formula Lineal : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Caudal = K x raiz(DP)", "croit": "Con", "croit2": "mA leido, el transmisor cree que el valor es", "au_lieu": "en vez de", "bon": "BUENO", "surv": "A VIGILAR", "retal": "RE-CALIBRAR", "conv_p": "Convertidor de Presion", "conv_t": "Convertidor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Caudal Max", "val_mbar": "Valor en mbar", "val_c": "Valor en C", "kfact": "Factor K auto", "photo": "Foto de la Placa del Transmisor", "photo_btn": "Tomar / Elegir foto de la placa", "photo_ok": "Foto guardada !", "photo_del": "Borrar foto", "cinq": "Calibracion Auto 5 Puntos (0-25-50-75-100%)", "cinq_info": "Escribe solo los 5 mA LEIDOS.", "cinq_btn": "Añadir los 5 puntos al Historial", "point": "Punto", "pourcent": "%", "sign": "Firma del Tecnico", "sign_info": "Firma con tu dedo / raton en el cuadro blanco, luego Guardar.", "sign_save": "Guardar Firma", "sign_ok": "Firma guardada !", "sign_del": "Borrar Firma", "sign_nom": "Nombre para firma", "certif": "Certifico que esta calibracion es correcta"}
+    L = {"titre": "CALIBRADOR UNIVERSAL + ESCUELA V7.8", "choisis": "Elige tu transmisor", "tech": "Técnico", "tag": "TAG", "install": "Instalación", "test": "Prueba en Campo", "applique": "Valor Aplicado", "lu": "Corriente LEIDA en Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LEIDO (Druck)", "ajouter": "Añadir esta prueba al Historial", "rapport": "Informes PDF + Excel", "pdf": "Descargar Informe PDF", "excel": "Descargar Archivo Excel (.xlsx)", "hist": "Historial", "effacer": "Borrar Historial", "aucun": "Sin prueba.", "ajoute_dabord": "Añade primero 1 prueba.", "form_lin": "Formula Lineal : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Caudal = K x raiz(DP)", "croit": "Con", "croit2": "mA leido, el transmisor cree que el valor es", "au_lieu": "en vez de", "bon": "BUENO", "surv": "A VIGILAR", "retal": "RE-CALIBRAR", "conv_p": "Convertidor de Presion", "conv_t": "Convertidor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Caudal Max", "val_mbar": "Valor en mbar", "val_c": "Valor en C", "kfact": "Factor K auto", "photo": "Foto de la Placa del Transmisor", "photo_btn": "Tomar / Elegir foto de la placa", "photo_ok": "Foto guardada !", "photo_del": "Borrar foto", "cinq": "Calibracion Auto 5 Puntos (0-25-50-75-100%)", "cinq_info": "Escribe solo los 5 mA LEIDOS.", "cinq_btn": "Añadir los 5 puntos al Historial", "point": "Punto", "pourcent": "%", "sign": "Firma del Tecnico", "sign_info": "Firma con tu dedo / raton en el cuadro blanco, luego Guardar.", "sign_save": "Guardar Firma", "sign_ok": "Firma guardada !", "sign_del": "Borrar Firma", "sign_nom": "Nombre para firma", "certif": "Certifico que esta calibracion es correcta", "ecole": "APRENDER - Escuela de Andre", "module1": "Modulo 1 : Que es 4-20 mA ?"}
     jours = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"]
     mois = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]
     type_temp, type_press, type_debit, type_niv = "Temperatura", "Presion", "Caudal por DP (Raiz Cuadrada)", "Nivel"
     unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 elif "Português" in langue:
-    L = {"titre": "CALIBRADOR UNIVERSAL V7.7", "choisis": "Escolha seu transmissor", "tech": "Técnico", "tag": "TAG", "install": "Instalação", "test": "Teste em Campo", "applique": "Valor Aplicado", "lu": "Corrente LIDA no Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LIDO (Druck)", "ajouter": "Adicionar este teste ao Histórico", "rapport": "Relatórios PDF + Excel", "pdf": "Baixar Relatório PDF", "excel": "Baixar Arquivo Excel (.xlsx)", "hist": "Histórico", "effacer": "Limpar Histórico", "aucun": "Nenhum teste.", "ajoute_dabord": "Adicione primeiro 1 teste.", "form_lin": "Formula Linear : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Vazao = K x raiz(DP)", "croit": "Com", "croit2": "mA lido, o transmissor pensa que o valor e", "au_lieu": "em vez de", "bon": "BOM", "surv": "A OBSERVAR", "retal": "RE-CALIBRAR", "conv_p": "Conversor de Pressao", "conv_t": "Conversor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Vazao Max", "val_mbar": "Valor em mbar", "val_c": "Valor em C", "kfact": "Fator K auto", "photo": "Foto da Placa do Transmissor", "photo_btn": "Tirar / Escolher foto da placa", "photo_ok": "Foto salva !", "photo_del": "Apagar foto", "cinq": "Calibracao Auto 5 Pontos (0-25-50-75-100%)", "cinq_info": "Digite so os 5 mA LIDOS.", "cinq_btn": "Adicionar os 5 pontos ao Historico", "point": "Ponto", "pourcent": "%", "sign": "Assinatura do Tecnico", "sign_info": "Assine com o dedo / mouse no quadro branco, depois Salvar.", "sign_save": "Salvar Assinatura", "sign_ok": "Assinatura salva !", "sign_del": "Apagar Assinatura", "sign_nom": "Nome para assinatura", "certif": "Certifico que esta calibracao esta correta"}
+    L = {"titre": "CALIBRADOR UNIVERSAL + ESCOLA V7.8", "choisis": "Escolha seu transmissor", "tech": "Técnico", "tag": "TAG", "install": "Instalação", "test": "Teste em Campo", "applique": "Valor Aplicado", "lu": "Corrente LIDA no Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LIDO (Druck)", "ajouter": "Adicionar este teste ao Histórico", "rapport": "Relatórios PDF + Excel", "pdf": "Baixar Relatório PDF", "excel": "Baixar Arquivo Excel (.xlsx)", "hist": "Histórico", "effacer": "Limpar Histórico", "aucun": "Nenhum teste.", "ajoute_dabord": "Adicione primeiro 1 teste.", "form_lin": "Formula Linear : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Vazao = K x raiz(DP)", "croit": "Com", "croit2": "mA lido, o transmissor pensa que o valor e", "au_lieu": "em vez de", "bon": "BOM", "surv": "A OBSERVAR", "retal": "RE-CALIBRAR", "conv_p": "Conversor de Pressao", "conv_t": "Conversor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Vazao Max", "val_mbar": "Valor em mbar", "val_c": "Valor em C", "kfact": "Fator K auto", "photo": "Foto da Placa do Transmissor", "photo_btn": "Tirar / Escolher foto da placa", "photo_ok": "Foto salva !", "photo_del": "Apagar foto", "cinq": "Calibracao Auto 5 Pontos (0-25-50-75-100%)", "cinq_info": "Digite so os 5 mA LIDOS.", "cinq_btn": "Adicionar os 5 pontos ao Historico", "point": "Ponto", "pourcent": "%", "sign": "Assinatura do Tecnico", "sign_info": "Assine com o dedo / mouse no quadro branco, depois Salvar.", "sign_save": "Salvar Assinatura", "sign_ok": "Assinatura salva !", "sign_del": "Apagar Assinatura", "sign_nom": "Nome para assinatura", "certif": "Certifico que esta calibracao esta correta", "ecole": "APRENDER - Escola do Andre", "module1": "Modulo 1 : O que e 4-20 mA ?"}
     jours = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"]
     mois = ["Janeiro","Fevereiro","Marco","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"]
     type_temp, type_press, type_debit, type_niv = "Temperatura", "Pressao", "Vazao por DP (Raiz Quadrada)", "Nivel"
     unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 else:
-    L = {"titre": "CALIBRATEUR UNIVERSEL V7.7", "choisis": "Choisis ton transmetteur", "tech": "Technicien", "tag": "TAG", "install": "Installation", "test": "Test Terrain", "applique": "Valeur Appliquée", "lu": "Courant LU sur Druck (mA)", "theo": "mA THÉORIQUE", "lu2": "mA LU (Druck)", "ajouter": "Ajouter ce test à l'Historique", "rapport": "Rapports PDF + Excel", "pdf": "Télécharger le Rapport PDF", "excel": "Télécharger le Fichier Excel (.xlsx)", "hist": "Historique", "effacer": "Effacer Historique", "aucun": "Aucun test.", "ajoute_dabord": "Ajoute d'abord 1 test à l'historique.", "form_lin": "Formule Linéaire : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Débit = K x racine(DP)", "croit": "Avec", "croit2": "mA lu, le transmetteur croit que la valeur est", "au_lieu": "au lieu de", "bon": "BON", "surv": "A SURVEILLER", "retal": "A RE-ETALONNER", "conv_p": "Convertisseur Pression", "conv_t": "Convertisseur Température", "courbe": "Courbe", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Débit Max", "val_mbar": "Valeur en mbar", "val_c": "Valeur en °C", "kfact": "K-Facteur auto", "photo": "Photo de la Plaque du Transmetteur", "photo_btn": "Prendre / Choisir une photo de la plaque", "photo_ok": "Photo enregistrée !", "photo_del": "Supprimer la photo", "cinq": "Calibration Auto 5 Points (0-25-50-75-100%)", "cinq_info": "Tu rentres SEULEMENT les 5 mA LUS.", "cinq_btn": "Ajouter les 5 points à l'Historique", "point": "Point", "pourcent": "%", "sign": "Signature du Technicien", "sign_info": "Signe avec ton doigt / souris dans le cadre blanc, puis clique sur Enregistrer.", "sign_save": "Enregistrer ma Signature", "sign_ok": "Signature enregistrée !", "sign_del": "Effacer la Signature", "sign_nom": "Nom pour la signature", "certif": "Je certifie que cette calibration est correcte"}
+    L = {"titre": "CALIBRATEUR UNIVERSEL + ECOLE V7.8", "choisis": "Choisis ton transmetteur", "tech": "Technicien", "tag": "TAG", "install": "Installation", "test": "Test Terrain", "applique": "Valeur Appliquée", "lu": "Courant LU sur Druck (mA)", "theo": "mA THÉORIQUE", "lu2": "mA LU (Druck)", "ajouter": "Ajouter ce test à l'Historique", "rapport": "Rapports PDF + Excel", "pdf": "Télécharger le Rapport PDF", "excel": "Télécharger le Fichier Excel (.xlsx)", "hist": "Historique", "effacer": "Effacer Historique", "aucun": "Aucun test.", "ajoute_dabord": "Ajoute d'abord 1 test à l'historique.", "form_lin": "Formule Linéaire : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Débit = K x racine(DP)", "croit": "Avec", "croit2": "mA lu, le transmetteur croit que la valeur est", "au_lieu": "au lieu de", "bon": "BON", "surv": "A SURVEILLER", "retal": "A RE-ETALONNER", "conv_p": "Convertisseur Pression", "conv_t": "Convertisseur Température", "courbe": "Courbe", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Débit Max", "val_mbar": "Valeur en mbar", "val_c": "Valeur en °C", "kfact": "K-Facteur auto", "photo": "Photo de la Plaque du Transmetteur", "photo_btn": "Prendre / Choisir une photo de la plaque", "photo_ok": "Photo enregistrée !", "photo_del": "Supprimer la photo", "cinq": "Calibration Auto 5 Points (0-25-50-75-100%)", "cinq_info": "Tu rentres SEULEMENT les 5 mA LUS.", "cinq_btn": "Ajouter les 5 points à l'Historique", "point": "Point", "pourcent": "%", "sign": "Signature du Technicien", "sign_info": "Signe avec ton doigt / souris dans le cadre blanc, puis clique sur Enregistrer.", "sign_save": "Enregistrer ma Signature", "sign_ok": "Signature enregistrée !", "sign_del": "Effacer la Signature", "sign_nom": "Nom pour la signature", "certif": "Je certifie que cette calibration est correcte", "ecole": "APPRENDRE - L'Ecole de André", "module1": "Module 1 : C'est quoi le 4-20 mA ?"}
     jours = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
     mois = ["Janvier","Fevrier","Mars","Avril","Mai","Juin","Juillet","Aout","Septembre","Octobre","Novembre","Decembre"]
     type_temp, type_press, type_debit, type_niv = "Température", "Pression", "Débit par DP (Racine Carrée)", "Niveau"
     unite_debit_list = ["m³/h", "L/s", "kg/h", "T/h"]
 
 st.title(f"🛠️ {L['titre']}")
-st.caption("André Mavil Njikeu - Température | Pression | Débit DP | Niveau")
+st.caption("André Mavil Njikeu - Calibrateur + Ecole | Température - Pression - Débit DP - Niveau")
 st.subheader(f"1️⃣ {L['choisis']}")
 type_tx = st.selectbox(L['choisis'], [f"🌡️ {type_temp}", f"🔵 {type_press}", f"💧 {type_debit}", f"📏 {type_niv}"], label_visibility="collapsed")
 
@@ -121,7 +123,6 @@ elif st.session_state.photo_plaque is not None:
         st.session_state.photo_plaque = None
         st.rerun()
 
-# ============ ✍️ SIGNATURE ============
 st.markdown("---")
 st.subheader(f"✍️ {L['sign']}")
 st.info(L['sign_info'])
@@ -132,9 +133,8 @@ try:
     if canvas_result.image_data is not None:
         import PIL.Image
         img_sig = PIL.Image.fromarray((canvas_result.image_data).astype("uint8"), mode="RGBA")
-        # Verifie si il y a un trait : si l'image n'est pas toute blanche
         import numpy as np
-        if np.mean(canvas_result.image_data[:, :, 3]) < 250 or np.sum(canvas_result.image_data[:, :, 0] < 200) > 100:
+        if np.sum(canvas_result.image_data[:, :, 0] < 200) > 100:
             if st.button(f"✅ {L['sign_save']}", use_container_width=True):
                 buf = io.BytesIO()
                 img_sig.convert("RGB").save(buf, format="PNG")
@@ -142,12 +142,11 @@ try:
                 st.session_state.signature_nom = nom_sign
                 st.success(L['sign_ok'])
 except Exception as e:
-    st.warning(f"Signature en mode texte (canvas indisponible) : {e}")
+    st.warning(f"Signature en mode texte : {e}")
     if st.button(f"✅ {L['sign_save']} (Nom)", use_container_width=True):
         st.session_state.signature_nom = nom_sign
         st.session_state.signature = b"texte"
         st.success(L['sign_ok'])
-
 if st.session_state.signature is not None:
     st.success(f"✍️ Signature de : {st.session_state.get('signature_nom', technicien)} - {L['certif']}")
     if st.session_state.signature != b"texte":
@@ -157,7 +156,7 @@ if st.session_state.signature is not None:
         st.rerun()
 certif_check = st.checkbox(f"✅ {L['certif']}", value=True)
 
-tab1, tab2, tab3 = st.tabs(["📊 Calibration", "🔄 Convertisseur", "📈 Courbe & Historique"])
+tab1, tab2, tab3, tab4 = st.tabs(["📊 Calibration", "🔄 Convertisseur", "📈 Courbe & Historique", "🎓 Apprendre"])
 
 def generer_excel():
     df_h = pd.DataFrame(st.session_state.historique)
@@ -363,5 +362,68 @@ with tab3:
     else:
         st.info(L['aucun'])
 
+# ============ 🎓 ECOLE ============
+with tab4:
+    st.markdown(f"""
+    <div style="background: linear-gradient(90deg, #6C5CE7, #00B894); padding: 16px; border-radius: 12px; color: white; text-align: center;">
+    <h2 style="margin:0;">🎓 {L['ecole']}</h2>
+    <p style="margin:5px 0 0 0;">De Zéro à Pro - Par André Mavil Njikeu - Douala</p>
+    </div>
+    """, unsafe_allow_html=True)
+    st.markdown("---")
+    st.subheader("📚 Programme Complet - 12 Modules")
+    modules = [
+        ("✅ Module 1 - DISPONIBLE", "C'est quoi le 4-20 mA ?"),
+        ("🔒 Module 2 - Bientôt", "C'est quoi un transmetteur ? TT, PT, FT, LT"),
+        ("🔒 Module 3 - Bientôt", "PV, LRV, URV, Span - Les 4 mots magiques"),
+        ("🔒 Module 4 - Bientôt", "Capteurs : Pt100, Thermocouple, Cellule de pression"),
+        ("🔒 Module 5 - Bientôt", "Calibrer avec un Druck, étape par étape"),
+        ("🔒 Module 6 - Bientôt", "Lire une plaque de transmetteur"),
+        ("🔒 Module 7 - Bientôt", "Branchement 2 fils, 3 fils, 4 fils"),
+        ("🔒 Module 8 - Bientôt", "Les erreurs : Zéro, Span, Linéarité"),
+        ("🔒 Module 9 - Bientôt", "Débit par DP et Racine Carrée"),
+        ("🔒 Module 10 - Bientôt", "Vannes + PID, c'est quoi ?"),
+        ("🔒 Module 11 - Bientôt", "HART et Fieldbus"),
+        ("🔒 Module 12 - Bientôt", "Les 10 pannes les plus courantes à Douala"),
+    ]
+    for titre, desc in modules:
+        st.write(f"**{titre}** - {desc}")
+    st.markdown("---")
+    st.subheader(f"📖 {L['module1']}")
+    st.write("**Imagine ça, c'est très simple :**")
+    st.write("Le transmetteur, c'est comme un **traducteur**. Il voit la température, la pression, le niveau... et il la traduit en **courant électrique** pour que l'automate comprenne.")
+    st.write("Et ce langage, c'est le **4-20 mA**.")
+    st.markdown("### 🧠 La règle d'or :")
+    st.info("**4 mA = 0% = Valeur Minimum**\n\n**12 mA = 50% = Milieu**\n\n**20 mA = 100% = Valeur Maximum**")
+    st.write("**Exemple concret :** Transmetteur de Température 0 à 200°C")
+    df_ex = pd.DataFrame({"Température": ["0°C (0%)", "50°C (25%)", "100°C (50%)", "150°C (75%)", "200°C (100%)"], "Courant": ["4 mA", "8 mA", "12 mA", "16 mA", "20 mA"]})
+    st.table(df_ex)
+    st.write("**Pourquoi on commence à 4 mA et pas à 0 mA ?**")
+    st.write("1. **Si le fil est coupé** -> 0 mA -> On sait tout de suite qu'il y a un problème ! Si on commençait à 0, on ne saurait pas si c'est 0% ou fil coupé.")
+    st.write("2. **Le transmetteur a besoin d'énergie** -> Les 4 mA servent à alimenter le transmetteur lui-même. C'est comme son petit repas.")
+    st.write("**Formule à retenir par coeur :**")
+    st.code("mA = 4 + (PV - Min) / (Max - Min) x 16")
+    st.markdown("---")
+    st.subheader("✏️ Petit Quiz - Module 1")
+    q1 = st.radio("1. Si un transmetteur 0-10 bar affiche 12 mA, c'est combien ?", ["2.5 bar", "5 bar", "7.5 bar"], key="q1")
+    if st.button("Vérifier ma réponse", key="btn_q1"):
+        if q1 == "5 bar":
+            st.success("✅ BRAVO André ! 12 mA = 50% = 5 bar. Tu as compris !")
+        else:
+            st.error("❌ Pas encore. Astuce : 12 mA = 50%. 50% de 10 bar = 5 bar. Réessaie !")
+    q2 = st.radio("2. Si tu lis 0 mA sur ton Druck, ça veut dire quoi ?", ["C'est 0%", "Fil coupé ou pas d'alimentation", "C'est 100%"], key="q2")
+    if st.button("Vérifier", key="btn_q2"):
+        if q2 == "Fil coupé ou pas d'alimentation":
+            st.success("✅ EXACT ! 0 mA = Problème ! Jamais normal.")
+        else:
+            st.error("❌ Non. 0 mA = Alarme ! Fil coupé.")
+    st.markdown("---")
+    st.subheader("🛠️ Exercice Pratique - Avec ton App")
+    st.write("Va dans l'onglet **📊 Calibration**, mets :")
+    st.write("**PV Min = 0, PV Max = 10 bar, PV = 5 bar**")
+    st.write("Combien de mA théorique ton app te donne ?")
+    st.write("Si tu as trouvé **12.00 mA**, tu as réussi le Module 1 ! 🎉")
+    st.write("Écris-moi : **Module 1 réussi** quand tu as trouvé.")
+
 st.markdown("---")
-st.caption("V7.7 Universelle - André Mavil Njikeu | Photo + 5 Points + Signature | Température - Pression - Débit DP - Niveau")
+st.caption("V7.8 Universelle + Ecole - André Mavil Njikeu | Photo + 5 Points + Signature + Ecole | Température - Pression - Débit DP - Niveau")
