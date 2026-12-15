@@ -468,6 +468,10 @@ st.caption("ANDRE-MAVIL ACADEMY - André Mavil Njikeu | Mesure juste. Calibre co
 
 **Ce qui est corrigé cette fois, pour de vrai :**
 
+- ✅ Avant : la fonction `CHAPITRES` était fixe en français, la langue ne changeait que les boutons
+- ✅ Maintenant : `get_chapitres(LANG)` - quand tu choisis **English**, tu reçois les 12 chapitres en anglais, **Español** = 12 chapitres en espagnol, **Português** = 12 chapitres en portugais, **Français** = 12 chapitres en français
+- ✅ Les QCM aussi changent de langue, pas seulement les cours
+- ✅ Les clés des QCM incluent la langue (`qcm_CH1_EN`, `qcm_CH1_FR`...), donc quand tu changes de langue, ça ne mélange pas les scores
 
 Teste comme ça : choisis **🇬🇧 English** en haut, va dans 🎓, ouvre le Chapitre 1. Tu dois voir *“Chapter 1 : Discover Instrumentation”* et les QCM en anglais. Puis remets **🇫🇷 Français**, ça doit revenir en français.
 
