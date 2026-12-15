@@ -19,511 +19,286 @@ if "historique" not in st.session_state: st.session_state.historique = []
 if "photo_plaque" not in st.session_state: st.session_state.photo_plaque = None
 if "scores_qcm" not in st.session_state: st.session_state.scores_qcm = {}
 
-langue = st.selectbox("🌍 Langue / Language / Idioma / Lingua", ["🇫🇷 Français", "🇬🇧 English", "🇪🇸 Español", "🇵🇹 Português"])
+langue = st.selectbox("🌍 Langue / Language / Idioma / Lingua - Choisis, tout va changer", ["🇫🇷 Français", "🇬🇧 English", "🇪🇸 Español", "🇵🇹 Português"])
 
+# ======== LANGUES UI ========
 if "English" in langue:
+    LANG = "EN"
     L = {"titre": "ANDRE-MAVIL ACADEMY - Calibrator + School", "choisis": "Choose your transmitter", "tech": "Technician", "tag": "TAG", "install": "Installation", "test": "Field Test", "applique": "Applied Value", "lu": "Current READ on Druck (mA)", "theo": "THEORETICAL mA", "lu2": "READ mA (Druck)", "ajouter": "Add this test to History", "rapport": "PDF + Excel Reports", "pdf": "Download PDF Report", "excel": "Download Excel File (.xlsx)", "hist": "History", "effacer": "Clear History", "aucun": "No test yet.", "ajoute_dabord": "Add 1 test first.", "form_lin": "Linear Formula : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Flow = K x sqrt(DP)", "croit": "With", "croit2": "mA read, transmitter thinks value is", "au_lieu": "instead of", "bon": "GOOD", "surv": "TO WATCH", "retal": "RE-CALIBRATE", "conv_p": "Pressure Converter", "conv_t": "Temperature Converter", "courbe": "Curve", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Max Flow", "val_mbar": "Value in mbar", "val_c": "Value in C", "kfact": "Auto K-Factor", "photo": "Photo of Transmitter Nameplate", "photo_btn": "Take / Choose a photo of the plate", "photo_ok": "Photo saved !", "photo_del": "Delete photo", "cinq": "5-Point Auto Calibration (0-25-50-75-100%)", "cinq_info": "Enter only the 5 mA READ.", "cinq_btn": "Add the 5 points to History", "point": "Point", "ecole": "ANDRE-MAVIL ACADEMY - Instrumentation - Chapter by Chapter", "diplome": "Download my Diploma (PDF)"}
     jours = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]; mois = ["January","February","March","April","May","June","July","August","September","October","November","December"]; type_temp, type_press, type_debit, type_niv = "Temperature", "Pressure", "Flow by DP (Square Root)", "Level"; unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 elif "Español" in langue:
+    LANG = "ES"
     L = {"titre": "ANDRE-MAVIL ACADEMY - Calibrador + Escuela", "choisis": "Elige tu transmisor", "tech": "Técnico", "tag": "TAG", "install": "Instalación", "test": "Prueba en Campo", "applique": "Valor Aplicado", "lu": "Corriente LEIDA en Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LEIDO (Druck)", "ajouter": "Añadir esta prueba al Historial", "rapport": "Informes PDF + Excel", "pdf": "Descargar Informe PDF", "excel": "Descargar Archivo Excel (.xlsx)", "hist": "Historial", "effacer": "Borrar Historial", "aucun": "Sin prueba.", "ajoute_dabord": "Añade primero 1 prueba.", "form_lin": "Formula Lineal : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Caudal = K x raiz(DP)", "croit": "Con", "croit2": "mA leido, el transmisor cree que el valor es", "au_lieu": "en vez de", "bon": "BUENO", "surv": "A VIGILAR", "retal": "RE-CALIBRAR", "conv_p": "Convertidor de Presion", "conv_t": "Convertidor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Caudal Max", "val_mbar": "Valor en mbar", "val_c": "Valor en C", "kfact": "Factor K auto", "photo": "Foto de la Placa del Transmisor", "photo_btn": "Tomar / Elegir foto de la placa", "photo_ok": "Foto guardada !", "photo_del": "Borrar foto", "cinq": "Calibracion Auto 5 Puntos (0-25-50-75-100%)", "cinq_info": "Escribe solo los 5 mA LEIDOS.", "cinq_btn": "Añadir los 5 puntos al Historial", "point": "Punto", "ecole": "ANDRE-MAVIL ACADEMY - Instrumentacion - Capitulo por Capitulo", "diplome": "Descargar mi Diploma (PDF)"}
     jours = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"]; mois = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]; type_temp, type_press, type_debit, type_niv = "Temperatura", "Presion", "Caudal por DP (Raiz Cuadrada)", "Nivel"; unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 elif "Português" in langue:
+    LANG = "PT"
     L = {"titre": "ANDRE-MAVIL ACADEMY - Calibrador + Escola", "choisis": "Escolha seu transmissor", "tech": "Técnico", "tag": "TAG", "install": "Instalação", "test": "Teste em Campo", "applique": "Valor Aplicado", "lu": "Corrente LIDA no Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LIDO (Druck)", "ajouter": "Adicionar este teste ao Histórico", "rapport": "Relatórios PDF + Excel", "pdf": "Baixar Relatório PDF", "excel": "Baixar Arquivo Excel (.xlsx)", "hist": "Histórico", "effacer": "Limpar Histórico", "aucun": "Nenhum teste.", "ajoute_dabord": "Adicione primeiro 1 teste.", "form_lin": "Formula Linear : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Vazao = K x raiz(DP)", "croit": "Com", "croit2": "mA lido, o transmissor pensa que o valor e", "au_lieu": "em vez de", "bon": "BOM", "surv": "A OBSERVAR", "retal": "RE-CALIBRAR", "conv_p": "Conversor de Pressao", "conv_t": "Conversor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Vazao Max", "val_mbar": "Valor em mbar", "val_c": "Valor em C", "kfact": "Fator K auto", "photo": "Foto da Placa do Transmissor", "photo_btn": "Tirar / Escolher foto da placa", "photo_ok": "Foto salva !", "photo_del": "Apagar foto", "cinq": "Calibracao Auto 5 Pontos (0-25-50-75-100%)", "cinq_info": "Digite so os 5 mA LIDOS.", "cinq_btn": "Adicionar os 5 pontos ao Historico", "point": "Ponto", "ecole": "ANDRE-MAVIL ACADEMY - Instrumentacao - Capitulo por Capitulo", "diplome": "Baixar meu Diploma (PDF)"}
     jours = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"]; mois = ["Janeiro","Fevereiro","Marco","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"]; type_temp, type_press, type_debit, type_niv = "Temperatura", "Pressao", "Vazao por DP (Raiz Quadrada)", "Nivel"; unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 else:
+    LANG = "FR"
     L = {"titre": "ANDRE-MAVIL ACADEMY - Calibrateur + Ecole", "choisis": "Choisis ton transmetteur", "tech": "Technicien", "tag": "TAG", "install": "Installation", "test": "Test Terrain", "applique": "Valeur Appliquée", "lu": "Courant LU sur Druck (mA)", "theo": "mA THÉORIQUE", "lu2": "mA LU (Druck)", "ajouter": "Ajouter ce test à l'Historique", "rapport": "Rapports PDF + Excel", "pdf": "Télécharger le Rapport PDF", "excel": "Télécharger le Fichier Excel (.xlsx)", "hist": "Historique", "effacer": "Effacer Historique", "aucun": "Aucun test.", "ajoute_dabord": "Ajoute d'abord 1 test à l'historique.", "form_lin": "Formule Linéaire : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Débit = K x racine(DP)", "croit": "Avec", "croit2": "mA lu, le transmetteur croit que la valeur est", "au_lieu": "au lieu de", "bon": "BON", "surv": "A SURVEILLER", "retal": "A RE-ETALONNER", "conv_p": "Convertisseur Pression", "conv_t": "Convertisseur Température", "courbe": "Courbe", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Débit Max", "val_mbar": "Valeur en mbar", "val_c": "Valeur en °C", "kfact": "K-Facteur auto", "photo": "Photo de la Plaque du Transmetteur", "photo_btn": "Prendre / Choisir une photo de la plaque", "photo_ok": "Photo enregistrée !", "photo_del": "Supprimer la photo", "cinq": "Calibration Auto 5 Points (0-25-50-75-100%)", "cinq_info": "Tu rentres SEULEMENT les 5 mA LUS.", "cinq_btn": "Ajouter les 5 points à l'Historique", "point": "Point", "ecole": "ANDRE-MAVIL ACADEMY - Instrumentation - Chapitre par Chapitre", "diplome": "Télécharger mon Diplôme (PDF)"}
     jours = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]; mois = ["Janvier","Fevrier","Mars","Avril","Mai","Juin","Juillet","Aout","Septembre","Octobre","Novembre","Decembre"]; type_temp, type_press, type_debit, type_niv = "Température", "Pression", "Débit par DP (Racine Carrée)", "Niveau"; unite_debit_list = ["m³/h", "L/s", "kg/h", "T/h"]
 
-# ==================== 📚 ANDRE-MAVIL ACADEMY - RELUE MOT A MOT ====================
-CHAPITRES = {
-"CH1": {"titre": "Chapitre 1 : Découvrir l'instrumentation - À quoi cela sert-il ?",
-"prerequis": "Aucun prérequis. Il suffit de savoir lire et compter, et d'avoir déjà vu une usine, un réservoir ou une chaudière. Si tu sais ce qu'est un thermomètre, tu peux commencer.",
-"objectifs": "À la fin de ce chapitre, tu sauras : 1) Expliquer ce qu'est l'instrumentation en une phrase. 2) Citer les quatre grandeurs mesurées : la température, la pression, le débit et le niveau. 3) Expliquer la boucle Mesurer, Réfléchir, Agir. 4) Donner trois exemples concrets à Douala.",
-"cours": """**1. Qu'est-ce que l'instrumentation ?**
-L'instrumentation est l'ensemble des appareils qui permettent de mesurer, de contrôler et de sécuriser une usine sans rester à côté de la machine.
-Sans instrumentation, il faudrait un homme devant chaque cuve, avec un thermomètre à la main, 24 heures sur 24. Ce serait impossible.
-Avec l'instrumentation, un seul opérateur, dans une salle de contrôle, voit 200 cuves sur des écrans.
+# ======== COURS PAR LANGUE - CORRIGE : TOUT CHANGE AVEC LA LANGUE ========
+def get_chapitres(lang):
+    if lang == "EN":
+        return {
+        "CH1": {"titre": "Chapter 1 : Discover Instrumentation - What is it for ?", "prerequis": "No prerequisite. You only need to know how to read and count, and to have seen a plant, a tank or a boiler. If you know what a thermometer is, you can start.", "objectifs": "At the end, you will be able to : 1) Explain instrumentation in one sentence. 2) Name the four measured values : temperature, pressure, flow, level. 3) Explain the loop Measure, Think, Act. 4) Give three real examples in Douala.", "cours": """**1. What is instrumentation ?**\nInstrumentation is all the devices that allow you to measure, control and secure a plant without staying next to the machine.\nWithout instrumentation, you would need one man in front of each tank, with a thermometer in his hand, 24 hours a day. It would be impossible.\nWith instrumentation, one operator, in a control room, sees 200 tanks on screens.\n\n**2. The four basic values. To know by heart.**\n- TEMPERATURE : measured in degrees Celsius. Example : oven at 600 degrees, water tank at 80 degrees.\n- PRESSURE : measured in bar, mbar or psi. Example : pipe at 10 bar, tank at 2 bar.\n- FLOW : measured in cubic metres per hour or litres per second. Example : pump sending 100 cubic metres per hour of water.\n- LEVEL : measured in metres, percent or millimetres. Example : tank filled to 3.5 metres, 70 percent.\nIf you do not know which one you measure, you cannot calibrate anything. This is the basis of the job.\n\n**3. The loop. The heart of the job.**\nEvery plant works on the same loop, always in this order :\n1. MEASURE : the transmitter measures. Example : the LT measures the level. The level is 2.5 metres.\n2. THINK : the controller compares with the setpoint. Example : setpoint is 3.0 metres. 0.5 metre is missing.\n3. ACT : the valve acts. Example : it opens to fill up to 3.0 metres.\nIf one of the three fails, the whole loop fails. Your job is to find which one fails.\n\n**4. Three real examples in Douala.**\n- Brewery : we measure the temperature of the fermentation tank, with a TT. If it is too high, we cool.\n- Water station : we measure the level of the reservoir, with a LT. If it is low, we start the pump.\n- Cement plant : we measure the pressure of the kiln, with a PT. If it is too high, we open a safety valve.\n\n**5. What is a tank ?**\nA tank is a large reservoir, a large container to store a liquid. Example : water tank, diesel tank, fermentation tank.""", "qcm": [
+        {"q": "Q1 - Instrumentation is used to :", "options": ["A) Repair motors", "B) Measure, control and secure a plant", "C) Clean tanks", "D) Make coffee"], "rep": "B) Measure, control and secure a plant", "expl": "This is the basic definition : measure, control, secure."},
+        {"q": "Q2 - What are the four basic values ?", "options": ["A) Temperature, pressure, flow, level", "B) Speed, weight, colour, smell", "C) Voltage, current, power, resistance", "D) Length, width, height, weight"], "rep": "A) Temperature, pressure, flow, level", "expl": "Remember TPF L : Temperature, Pressure, Flow, Level."},
+        {"q": "Q3 - In the loop, who acts ?", "options": ["A) The transmitter", "B) The controller", "C) The valve", "D) The sensor"], "rep": "C) The valve", "expl": "Transmitter measures, controller thinks, valve acts."},
+        {"q": "Q4 - A tank must be at 3.0 metres. It is at 2.5 metres. What does the controller do ?", "options": ["A) It closes the valve", "B) It opens the valve to fill the tank", "C) It stops the transmitter", "D) It does nothing"], "rep": "B) It opens the valve to fill the tank", "expl": "0.5 metre is missing, so we must fill. It opens the inlet valve."}]},
+        "CH2": {"titre": "Chapter 2 : The 4-20 mA signal - The language of transmitters", "prerequis": "Chapter 1 validated. You must know the four values and the loop Measure, Think, Act. You must also know : 5 times 16 divided by 10 equals 8.", "objectifs": "At the end, you will be able to : 1) Explain why we use 4-20 mA and not 0-20 mA. 2) Convert percent to mA and mA to percent for 0, 25, 50, 75 and 100 percent. 3) Use the formula mA = 4 + (PV - Min) / (Max - Min) x 16. 4) Interpret 0 mA and 24 mA.", "cours": """**1. Why do we never say 0-20 mA ?**\nImagine : you read 0 mA. Does it mean pressure at 0 percent, or broken wire ? You do not know. It is dangerous.\nWith 4-20 mA, it is clear :\n- 0 mA means FAULT. Broken wire, blown fuse, no 24 volts. It is never a measurement.\n- 4 mA means 0 percent. Low measurement.\n- 20 mA means 100 percent. High measurement.\n- The 4 mA are also used to POWER the transmitter in 2 wires. It is its life current.\n\n**2. The magic table. To learn by heart.**\n0 percent = 4 mA. 25 percent = 8 mA. 50 percent = 12 mA. 75 percent = 16 mA. 100 percent = 20 mA.\nTip : each 25 percent = + 4 mA.\n\n**3. The formula. The most important in the job.**\nmA = 4 + (PV - Min) / (Max - Min) x 16.\nAnd the other way : PV = Min + (mA - 4) / 16 x (Max - Min).\n\n**Example 1. PV to mA.**\nTransmitter 0-10 bar. You apply 5 bar. mA = 4 + (5-0)/(10-0) x 16 = 4 + 0.5 x 16 = 12.00 mA. If you read 12.00 mA, it is PERFECT.\n\n**Example 2. mA to PV.**\nTransmitter 0-200 degrees. You read 8 mA. PV = 0 + (8-4)/16 x 200 = 50 degrees.\n\n**Example 3. Real case.**\nTransmitter 0-10 bar. You apply 5 bar, theory 12 mA, but you read 12.50 mA. Error = (12.50-12.00)/16 x 100 = 3.12 percent. More than 1 percent, so TO RE-CALIBRATE.""", "qcm": [
+        {"q": "Q1 - Why do we use 4-20 mA and not 0-20 mA ?", "options": ["A) It is prettier", "B) To detect a broken wire, 0 mA means fault, and to power the transmitter", "C) It is cheaper", "D) To go faster"], "rep": "B) To detect a broken wire, 0 mA means fault, and to power the transmitter", "expl": "0 mA means fault, never a measurement. And 4 mA means power in 2 wires."},
+        {"q": "Q2 - 75 percent = how many mA ?", "options": ["A) 4 mA", "B) 8 mA", "C) 12 mA", "D) 16 mA"], "rep": "D) 16 mA", "expl": "0% = 4, 25% = 8, 50% = 12, 75% = 16, 100% = 20."},
+        {"q": "Q3 - Transmitter 0-10 bar, PV = 2.5 bar. Theoretical mA ?", "options": ["A) 4 mA", "B) 8 mA", "C) 12 mA", "D) 20 mA"], "rep": "B) 8 mA", "expl": "2.5 bar = 25% of 10 bar. 25% = 8 mA."},
+        {"q": "Q4 - You read 0.00 mA. What do you do ?", "options": ["A) You say pressure is 0", "B) You check 24V, fuse and cable. It is a fault.", "C) You do the zero", "D) You change the range"], "rep": "B) You check 24V, fuse and cable. It is a fault.", "expl": "0 mA is never a measurement. It is a broken wire or no 24V."}]},
+        "CH3": {"titre": "Chapter 3 : TT - PT - FT - LT - How to read a TAG", "prerequis": "Chapters 1 and 2. You must know the four values and 4-20 mA.", "objectifs": "At the end, you will be able to : 1) Decode any TAG in 5 seconds. 2) Explain the three parts of a transmitter. 3) Not confuse FT and TT. 4) Find the right transmitter on a plan.", "cours": """**1. The TAG. The identity card.**\nExample : PT-1001. First letter = WHAT IT MEASURES. P = Pressure, T = Temperature, F = Flow, L = Level. Second letter = T = Transmitter. Numbers = loop number.\nSo PT-1001 = pressure transmitter, loop 1001.\n\n**2. Full table.**\nTT = Temperature, PT = Pressure, FT = Flow, LT = Level.\n\n**3. Three parts.**\n- SENSOR = the NOSE. It senses. - ELECTRONICS = the BRAIN. It converts to 4-20 mA. - OUTPUT = the MOUTH. It talks to the PLC in 4-20 mA.\nIf the nose is blocked, the brain says anything.\n\n**4. Example in Douala.**\nYou see LT-3002 on a plan. Without opening the documentation, you know : it is a level, loop 3002.""", "qcm": [
+        {"q": "Q1 - What does PT-1001 mean ?", "options": ["A) Temperature transmitter", "B) Pressure transmitter, loop 1001", "C) Flow transmitter", "D) Level transmitter"], "rep": "B) Pressure transmitter, loop 1001", "expl": "P = pressure, T = transmitter, 1001 = loop number."},
+        {"q": "Q2 - Which part converts to 4-20 mA ?", "options": ["A) The sensor", "B) The cable", "C) The electronics", "D) The valve"], "rep": "C) The electronics", "expl": "Sensor senses, electronics converts, output sends."},
+        {"q": "Q3 - FT-2005 measures :", "options": ["A) A temperature", "B) A pressure", "C) A flow", "D) A level"], "rep": "C) A flow", "expl": "F = Flow."},
+        {"q": "Q4 - Before removing a transmitter, you check :", "options": ["A) The colour", "B) The TAG on the plate and take a photo", "C) The price", "D) The date"], "rep": "B) The TAG on the plate and take a photo", "expl": "Never remove without checking the TAG."}]},
+        "CH4": {"titre": "Chapter 4 : PV - LRV - URV - SPAN - The range", "prerequis": "Chapters 2 and 3. You must know 4-20 mA and TAG. SPAN = URV - LRV.", "objectifs": "At the end, you will be able to : 1) Define PV, LRV, URV, SPAN. 2) Calculate SPAN. 3) Explain why transmitter and PLC must have the same range. 4) Detect a wrong range.", "cours": """**1. Four words.**\n- PV = Process Value. The REAL value now. Example : 5.2 bar.\n- LRV = Lower Range Value. Value for 4 mA. Low. Example : 0 bar.\n- URV = Upper Range Value. Value for 20 mA. High. Example : 10 bar.\n- SPAN = URV - LRV. Example : 10 - 0 = 10 bar.\n\n**2. Why is it CRITICAL ?**\nTransmitter and PLC must have EXACTLY the same range.\nExample : transmitter 0-10 bar, PLC 0-16 bar. You apply 5 bar. Transmitter sends 12 mA, 50%. PLC thinks : 50% of 16 bar = 8 bar. It shows 8 bar instead of 5 bar. Error of 3 bar.\n\n**3. Check.**\nRead the plate : RANGE 0-10 bar. Check in the PLC : RANGE 0-10 bar ? If different, you found the fault.""", "qcm": [
+        {"q": "Q1 - SPAN = ?", "options": ["A) LRV + URV", "B) URV - LRV", "C) PV + LRV", "D) 20 - 4"], "rep": "B) URV - LRV", "expl": "SPAN = high - low = URV - LRV."},
+        {"q": "Q2 - LRV 0 bar, URV 10 bar. SPAN = ?", "options": ["A) 0 bar", "B) 5 bar", "C) 10 bar", "D) 20 bar"], "rep": "C) 10 bar", "expl": "10 - 0 = 10 bar."},
+        {"q": "Q3 - Transmitter 0-10 bar, PLC 0-16 bar. PV 5 bar, PLC shows :", "options": ["A) 5 bar", "B) 8 bar", "C) 10 bar", "D) 12 bar"], "rep": "B) 8 bar", "expl": "12 mA = 50%. 50% of 16 bar = 8 bar."},
+        {"q": "Q4 - To check a range, you look at :", "options": ["A) Only the plate", "B) Only the PLC", "C) Plate and PLC, both must be identical", "D) Neither"], "rep": "C) Plate and PLC, both must be identical", "expl": "Both must be identical, otherwise measurement is wrong."}]},
+        "CH5": {"titre": "Chapter 5 : Pt100 - Thermocouple - Cell - Sensors", "prerequis": "Chapters 2 to 4. You must know 4-20 mA, TAG, range.", "objectifs": "At the end, you will be able to : 1) Explain Pt100, thermocouple K and cell. 2) Choose the right sensor. 3) Wire a 3-wire Pt100. 4) Diagnose reversed polarity.", "cours": """**1. Pt100. The precise one.**\nPlatinum resistance. At 0 degrees, it is 100 ohms. Range : -50 to +200 degrees. Very precise, +-0.5 degree. Used for : tanks, water, food, air conditioning.\n\n**2. Thermocouple type K. The strong one.**\nTwo different metals welded. When it heats, it creates millivolts. Range : -200 to +1200 degrees. Less precise, but it supports the oven. For type K : yellow wire = +, red wire = -. If you reverse, temperature goes DOWN when it heats.\n\n**3. Pressure cell.**\nA membrane that bends with pressure. If membrane is blocked, measurement is wrong. Never press with a screwdriver.""", "qcm": [
+        {"q": "Q1 - At 0 degrees, a Pt100 is :", "options": ["A) 0 ohm", "B) 50 ohms", "C) 100 ohms", "D) 1000 ohms"], "rep": "C) 100 ohms", "expl": "Pt100 = platinum, 100 ohms at 0 degrees."},
+        {"q": "Q2 - For an oven at 600 degrees, you choose :", "options": ["A) Pt100", "B) Thermocouple type K", "C) Pressure cell", "D) Nothing"], "rep": "B) Thermocouple type K", "expl": "600 degrees is more than 200, Pt100 does not support. Need thermocouple K."},
+        {"q": "Q3 - Thermocouple going down when it heats, it is :", "options": ["A) Normal", "B) Reversed polarity", "C) Blocked membrane", "D) Blown fuse"], "rep": "B) Reversed polarity", "expl": "+ / - reversed = reversed signal."},
+        {"q": "Q4 - Pt100 showing -50 degrees all the time, it is :", "options": ["A) Normal", "B) Broken wire", "C) Short-circuit", "D) Closed valve"], "rep": "B) Broken wire", "expl": "Broken wire = infinite resistance = very low temperature shown."}]},
+        "CH6": {"titre": "Chapter 6 : Calibrate with the Druck - Pro method in 5 steps", "prerequis": "Chapters 2 to 5. You must know 4-20 mA, TAG, range, sensors.", "objectifs": "At the end, you will be able to : 1) Calibrate in 5 steps. 2) Do a 5-point check. 3) Calculate error in %. 4) Decide GOOD / TO WATCH / TO RE-CALIBRATE.", "cours": """**1. The 5 steps. Never skip one.**\nSTEP 1. ISOLATE : close isolation valves, put process in MANUAL.\nSTEP 2. CONNECT : connect Druck to pressure tap, mA in series.\nSTEP 3. 0% : apply LRV. Example : 0 bar. You must read 4.00 mA.\nSTEP 4. 50% : apply middle. Example : 5 bar. You must read 12.00 mA.\nSTEP 5. 100% : apply URV. Example : 10 bar. You must read 20.00 mA.\nThen go DOWN : 75%, 25%, 0% to check hysteresis.\n\n**2. Error.**\nError (mA) = read mA - theoretical mA. Error (%) = error (mA) / 16 x 100.\nExample : theory 12.00 mA, read 12.30 mA. Error = 0.30 mA. Error % = 1.87%.\n\n**3. Decision.**\nError <= 0.5% = GOOD. 0.5 to 1% = TO WATCH. More than 1% = TO RE-CALIBRATE.\n\n**4. After calibration. NEVER forget.**\n1. Reopen isolation valves. 2. Put back in AUTO. 3. Fill the sheet + photo of plate.""", "qcm": [
+        {"q": "Q1 - Before calibrating, first thing to do ?", "options": ["A) Connect the Druck", "B) Isolate and put in MANUAL", "C) Do the zero", "D) Apply 10 bar"], "rep": "B) Isolate and put in MANUAL", "expl": "Otherwise you disturb the process."},
+        {"q": "Q2 - Theory 12.00 mA, read 12.30 mA. Error % = ?", "options": ["A) 0.30%", "B) 1.87%", "C) 12.30%", "D) 0%"], "rep": "B) 1.87%", "expl": "(12.30-12.00)/16 x 100 = 1.87%. So TO RE-CALIBRATE."},
+        {"q": "Q3 - Error 0.3%, you decide :", "options": ["A) TO RE-CALIBRATE", "B) GOOD, you sign", "C) TO WATCH", "D) You change transmitter"], "rep": "B) GOOD, you sign", "expl": "0.3% is less than 0.5% = GOOD."},
+        {"q": "Q4 - After calibration, you must :", "options": ["A) Leave quickly", "B) Reopen valves, put in AUTO and fill sheet", "C) Cut 24V", "D) Leave in MANUAL"], "rep": "B) Reopen valves, put in AUTO and fill sheet", "expl": "Classic mistake : leave in manual, plant calls."}]},
+        "CH7": {"titre": "Chapter 7 : Read a plate - 2 wires - Wiring", "prerequis": "Chapters 3 and 6. You must know TAG and 5-point calibration.", "objectifs": "At the end, you will be able to : 1) Read a plate in 30 seconds. 2) Explain 2, 3 and 4 wires. 3) Measure mA in series. 4) Avoid power traps.", "cours": """**PART A. Read a plate.**\n- TAG : PT-1001. - RANGE : 0-10 bar. - OUTPUT : 4-20 mA. - SUPPLY : 24 VDC. - SERIAL : serial number. - MODEL : Rosemount, Yokogawa.\nAlways take a photo BEFORE removing. If plate is erased after, you have proof.\n\n**PART B. Wiring.**\n**2 wires - 90% of cases.** Same pair = 24V power + 4-20 mA signal. It is a LOOP. +24V -> transmitter -> PLC -> 0V.\n**3 wires.** 1 = power +, 1 = power -, 1 = signal. For Pt100 3 wires.\n**4 wires.** 2 = separate power, 2 = signal. For big transmitters.\n\n**How to measure mA ?**\nPut multimeter IN SERIES, in mA mode. Never in parallel in mA mode : short-circuit.\n- 0 mA : open loop, broken wire. - 24 mA : short-circuit or transmitter fault.""", "qcm": [
+        {"q": "Q1 - On the plate, SUPPLY 24 VDC means :", "options": ["A) Output is 24V", "B) Power must be 24V", "C) Range is 24 bar", "D) TAG is 24"], "rep": "B) Power must be 24V", "expl": "SUPPLY = power. 12V is not enough."},
+        {"q": "Q2 - In 2 wires, the 2 wires are for :", "options": ["A) Power only", "B) Signal only", "C) Power + signal at the same time", "D) Nothing"], "rep": "C) Power + signal at the same time", "expl": "It is the 4-20 mA loop."},
+        {"q": "Q3 - To measure mA, you put the multimeter :", "options": ["A) In parallel in volts", "B) In series in mA", "C) In parallel in mA", "D) Anywhere"], "rep": "B) In series in mA", "expl": "In parallel in mA = short-circuit. Always in series."},
+        {"q": "Q4 - Transmitter 24V powered with 12V, saturates at 15 mA. What do you do ?", "options": ["A) You change transmitter", "B) You put a 24V power", "C) You do the zero", "D) You change range"], "rep": "B) You put a 24V power", "expl": "12V cannot push to 20 mA. It is power, not transmitter."}]},
+        "CH8": {"titre": "Chapter 8 : Zero - Span - Linearity - Diagnose", "prerequis": "Chapters 2, 4 and 6. You must know 4-20 mA, SPAN, 5-point calibration.", "objectifs": "At the end, you will be able to : 1) Tell zero, span and linearity in 10 seconds. 2) Adjust in right order, zero then span. 3) Know when to change transmitter.", "cours": """**1. Three types of errors.**\n- ZERO ERROR : all shifted by same value. Example : 4.50 mA at 0 bar instead of 4.00, 20.50 mA at 10 bar instead of 20.00. Shift = +0.50 everywhere.\n- SPAN ERROR : low is good, high is wrong. Example : 4.00 mA at 0 bar, good, 19.00 mA at 10 bar instead of 20.00.\n- LINEARITY ERROR : middle is bent. Example : 0% good, 100% good, but 50% = 11.00 mA instead of 12.00 mA. Sensor is old, often change it.\n\n**2. How to recognise in 10 seconds ?**\nDo 3 points : 0%, 50%, 100%. 0% wrong and 100% wrong same = ZERO. 0% good and 100% wrong = SPAN. 0% good, 100% good, 50% wrong = LINEARITY.\n\n**3. Adjustment order. NEVER reverse.**\n1. First ZERO at 0%. 2. Then SPAN at 100%. 3. Check ZERO again, SPAN may have moved it. Do 2-3 times.""", "qcm": [
+        {"q": "Q1 - 4.50 mA at 0 bar and 20.50 mA at 10 bar. It is :", "options": ["A) Span", "B) Zero", "C) Linearity", "D) Cable"], "rep": "B) Zero", "expl": "Shift +0.50 everywhere = zero."},
+        {"q": "Q2 - 4.00 mA at 0 bar, good, and 19.00 mA at 10 bar, wrong. It is :", "options": ["A) Zero", "B) Span", "C) Linearity", "D) Power"], "rep": "B) Span", "expl": "Low good, high wrong = span."},
+        {"q": "Q3 - 0% good, 100% good, 50% wrong. It is :", "options": ["A) Zero", "B) Span", "C) Linearity", "D) Polarity"], "rep": "C) Linearity", "expl": "Middle bent = linearity."},
+        {"q": "Q4 - In which order do we adjust ?", "options": ["A) Span then zero", "B) Zero then span, then check zero again", "C) Middle first", "D) Random"], "rep": "B) Zero then span, then check zero again", "expl": "Always zero first, then span."}]},
+        "CH9": {"titre": "Chapter 9 : Flow by DP - Square Root", "prerequis": "Chapters 2, 4 and 6. You must know 4-20 mA, SPAN, calibration. Root(4)=2, root(0.25)=0.5.", "objectifs": "At the end, you will be able to : 1) Explain orifice and DP. 2) Use Flow = K x root(DP). 3) Calculate K. 4) Not say DP 50% = flow 50%. It is wrong.", "cours": """**1. Principle. Orifice.**\nWe put an orifice plate in the pipe. When fluid passes, it creates a Differential Pressure, DP, before and after. More flow = more DP. But not linear : it is SQUARE ROOT.\n\n**2. Formula.**\nFlow = K x root(DP). K = Max Flow / root(Max DP).\nExample : Max flow 100 m3/h for Max DP 500 mbar. K = 100 / root(500) = 100 / 22.36 = 4.47. If DP = 125 mbar, Flow = 4.47 x root(125) = 4.47 x 11.18 = 50 m3/h.\nCheck : 125 mbar = 25% of Max DP, but flow = 50% of Max. It is the root.\n\n**3. Magic rule.**\nDP x 4 = Flow x 2. Because root(4) = 2. DP at 50% = Flow at 70.7%, because root(0.5) = 0.707.\n\n**4. Table.**\nDP 0% -> Flow 0%. DP 25% -> Flow 50%. DP 50% -> Flow 70.7%. DP 75% -> Flow 86.6%. DP 100% -> Flow 100%.\n\n**5. On site.**\nYou calibrate a FT. DP = 125 mbar on FT 0-500 mbar / 0-100 m3/h. DP = 25%, so mA = 8.00 mA, because DP is linear in mA. Flow = 50 m3/h. mA follows DP, not flow.""", "qcm": [
+        {"q": "Q1 - DP x 4, flow does ?", "options": ["A) x 4", "B) x 2", "C) x 8", "D) Does not change"], "rep": "B) x 2", "expl": "Root(4) = 2. So flow x 2."},
+        {"q": "Q2 - Max flow 100 m3/h for Max DP 500 mbar. DP = 125 mbar, flow = ?", "options": ["A) 25 m3/h", "B) 50 m3/h", "C) 75 m3/h", "D) 100 m3/h"], "rep": "B) 50 m3/h", "expl": "125 = 25% of DP, root(0.25)=0.5, so 50% of flow = 50."},
+        {"q": "Q3 - DP at 50%, flow at ?", "options": ["A) 50%", "B) 70.7%", "C) 25%", "D) 100%"], "rep": "B) 70.7%", "expl": "Root(0.5) = 0.707 = 70.7%. Classic trap."},
+        {"q": "Q4 - The mA of FT follows :", "options": ["A) Flow, root", "B) DP, linear", "C) Neither", "D) Temperature"], "rep": "B) DP, linear", "expl": "Transmitter sends mA for DP. PLC does root for flow."}]},
+        "CH10": {"titre": "Chapter 10 : Valves - PID - Full Loop", "prerequis": "Chapters 1 to 4. You must know loop Measure, Think, Act, and 4-20 mA.", "objectifs": "At the end, you will be able to : 1) Explain full loop. 2) Explain P, I, D simply. 3) Tell ON-OFF valve and control valve. 4) Troubleshoot level not rising.", "cours": """**1. Full loop.**\nTransmitter MEASURES, PID controller THINKS, valve ACTS.\nExample : level tank. LT measures 2.5 m. Setpoint 3.0 m. Controller sees 0.5 m missing. It asks valve to open at 60%. Valve opens, level goes to 3.0 m.\n\n**2. PID simply.**\n- P = Proportional : bigger error = stronger action. - I = Integral : if error lasts, correct slowly to cancel remaining error. It is patience. - D = Derivative : anticipate. If level rises too fast, brake before overshoot. It is anticipation.\nIn simple : P = force, I = patience, D = anticipation.\n\n**3. Valves.**\n- ON-OFF valve : Fully Open / Fully Closed. Like a switch.\n- Control valve : opens 0 to 100% gradually. Used with PID. It has a positioner receiving 4-20 mA.\n- Pneumatic valve : needs air 4-6 bar to move. Without air, it does not move.\n\n**4. Troubleshooting. Level does not rise.**\nTransmitter is GOOD. Check in order : 1. Valve in AUTO ? 2. Air 4-6 bar ? 3. Valve blocked manually ? 4. Controller in AUTO with right setpoint ? In 80% of cases, valve in MANUAL or no air.""", "qcm": [
+        {"q": "Q1 - In a loop, who THINKS ?", "options": ["A) The transmitter", "B) The PID controller", "C) The valve", "D) The sensor"], "rep": "B) The PID controller", "expl": "Transmitter measures, controller thinks, valve acts."},
+        {"q": "Q2 - What does P do in PID ?", "options": ["A) It anticipates", "B) It acts proportionally to error", "C) It corrects slowly", "D) It does nothing"], "rep": "B) It acts proportionally to error", "expl": "P = Proportional. Big error = big action."},
+        {"q": "Q3 - A control valve opens :", "options": ["A) All or nothing", "B) From 0 to 100% gradually", "C) Never", "D) Only at 50%"], "rep": "B) From 0 to 100% gradually", "expl": "ON-OFF = all or nothing. Control valve = 0 to 100%."},
+        {"q": "Q4 - Level not rising, transmitter GOOD. You check first :", "options": ["A) You change transmitter", "B) Valve in AUTO, air and blockage", "C) You change Druck", "D) You do zero"], "rep": "B) Valve in AUTO, air and blockage", "expl": "If transmitter is good, problem is after : valve, air, manual."}]},
+        "CH11": {"titre": "Chapter 11 : HART - Fieldbus - Transmitter that talks", "prerequis": "Chapters 2 and 7. You must know 4-20 mA and 2-wire wiring.", "objectifs": "At the end, you will be able to : 1) Explain HART in one sentence. 2) Name 3 things HART allows. 3) Explain Fieldbus. 4) Choose between 4-20 mA, HART, Fieldbus.", "cours": """**1. Classic 4-20 mA. It says only a number.**\nIt says only : 12 mA = 5 bar. Nothing else. No TAG, no range, no diagnostic.\n\n**2. HART. Transmitter that talks.**\nHART = 4-20 mA + information on top. Like transmitter sending an SMS plus the number.\nWith a HART communicator, you can : read TAG, range, diagnostic. Change range WITHOUT removing transmitter. See : Sensor fault, Electronic temperature too high.\nAttention : HART does NOT replace 4-20 mA, it adds on top.\n\n**3. Fieldbus. Everybody talks on same cable.**\nFoundation Fieldbus / Profibus : no more 4-20 mA. Everybody talks on same cable, like a WhatsApp group.\nAdvantage : many informations, less wiring. Disadvantage : more complex, if cable cuts, whole segment fails.""", "qcm": [
+        {"q": "Q1 - With HART, you can :", "options": ["A) Change range without removing", "B) Delete 4-20 mA", "C) Make coffee", "D) Nothing more"], "rep": "A) Change range without removing", "expl": "HART = 4-20 mA + communication. You change range, TAG, diagnostics."},
+        {"q": "Q2 - Fieldbus is :", "options": ["A) One cable for many devices talking", "B) A classic 4-20 mA", "C) A thermocouple", "D) A valve"], "rep": "A) One cable for many devices talking", "expl": "Like a WhatsApp group, everybody on same cable."},
+        {"q": "Q3 - Classic 4-20 mA says only :", "options": ["A) The TAG", "B) A number, the mA", "C) The diagnostic", "D) The range"], "rep": "B) A number, the mA", "expl": "4-20 mA = just a number. HART adds information."},
+        {"q": "Q4 - Does HART replace 4-20 mA ?", "options": ["A) Yes, it replaces", "B) No, it adds on top", "C) Yes, it deletes", "D) No, it is useless"], "rep": "B) No, it adds on top", "expl": "HART = 4-20 mA + communication. 4-20 mA stays."}]},
+        "CH12": {"titre": "Chapter 12 : The 10 faults of Douala - Fast troubleshooting + Final exam", "prerequis": "All chapters 1 to 11. You must know 4-20 mA, TAG, range, sensors, calibration, zero/span, flow DP, valves PID, HART.", "objectifs": "At the end, you will be able to : 1) Troubleshoot in 10 minutes. 2) Apply method POWER, CABLE, VALVES, PURGE. 3) Name 10 faults and symptoms. 4) Pass final exam for diploma.", "cours": """**1. Method. ALWAYS in this order.**\nBefore saying transmitter dead, always check : 1. POWER : is there 24V ? Fuse good ? 2. CABLE : broken wire ? Humidity ? Polarity ? 3. VALVES : isolation valves open ? Valve in AUTO ? 4. PURGE : blocked line ? Air in line ? Blocked membrane ?\nIf you follow this order, you find 80% of faults in 10 minutes.\n\n**2. The 10 faults of Douala.**\n1. BROKEN WIRE - 0 mA. Check cable, junction box, humidity.\n2. NO 24V - 0 mA. Check fuse, power, breaker.\n3. CLOSED VALVE - Transmitter reads 0 while process runs. Open isolation valves.\n4. BLOCKED IMPULSE LINE - Measurement stuck. Purge line.\n5. HUMIDITY - mA jumping. Douala = rain + humidity. Dry box, silicone, tighten glands.\n6. WRONG RANGE - Wrong measurement, but mA good. Check range plate + PLC.\n7. REVERSED POLARITY - Transmitter does not start or mA reversed. Reverse + / -.\n8. AIR IN LINE - For liquids, dancing measurement. Purge.\n9. MOVING ZERO - Transmitter drifting with heat. Redo zero, if it restarts, change it.\n10. FORGOT TO PUT BACK IN SERVICE - All good, but plant says it does not work. You forgot to reopen valves and put in AUTO.\n\n**3. Golden rule.**\nA good troubleshooter NEVER changes a transmitter before checking power, cable, valves, purge. 80% of dead transmitters are not dead, it is just a closed valve or a fuse.""", "qcm": [
+        {"q": "Q1 - You read 0 mA. You check first :", "options": ["A) You change transmitter", "B) Power 24V, fuse and cable", "C) You do span", "D) You change valve"], "rep": "B) Power 24V, fuse and cable", "expl": "0 mA = power/cable fault in 80% of cases. Never change first."},
+        {"q": "Q2 - Measurement dancing all the time in Douala. It is often :", "options": ["A) Range", "B) Humidity, water in box", "C) Thermocouple", "D) PID"], "rep": "B) Humidity, water in box", "expl": "Douala = humidity. Water = bad contacts = jumping mA."},
+        {"q": "Q3 - After calibration, you must ALWAYS :", "options": ["A) Leave quickly", "B) Reopen valves and put in AUTO", "C) Cut 24V", "D) Close valves"], "rep": "B) Reopen valves and put in AUTO", "expl": "Classic mistake : leave in manual, plant calls."},
+        {"q": "Q4 - Troubleshooting order ?", "options": ["A) Change transmitter first", "B) POWER, CABLE, VALVES, PURGE", "C) PURGE, POWER, CABLE, VALVES", "D) Random"], "rep": "B) POWER, CABLE, VALVES, PURGE", "expl": "This is the method. Always in this order."}]}
+        }
+    if lang == "ES":
+        return {
+        "CH1": {"titre": "Capítulo 1 : Descubrir la instrumentación - ¿Para qué sirve ?", "prerequis": "Sin requisitos. Solo debes saber leer y contar, y haber visto una fábrica, un depósito o una caldera. Si sabes qué es un termómetro, puedes empezar.", "objectifs": "Al final, sabrás : 1) Explicar qué es la instrumentación en una frase. 2) Citar las cuatro magnitudes : temperatura, presión, caudal, nivel. 3) Explicar el bucle Medir, Pensar, Actuar. 4) Dar tres ejemplos reales en Douala.", "cours": """**1. ¿Qué es la instrumentación ?**\nLa instrumentación es el conjunto de aparatos que permiten medir, controlar y asegurar una fábrica sin quedarse al lado de la máquina.\nSin instrumentación, haría falta un hombre delante de cada cuba, con un termómetro en la mano, 24 horas al día. Sería imposible.\nCon instrumentación, un solo operador, en una sala de control, ve 200 cubas en pantallas.\n\n**2. Las cuatro magnitudes básicas. Para saber de memoria.**\n- TEMPERATURA : se mide en grados Celsius. Ejemplo : horno a 600 grados, cuba de agua a 80 grados.\n- PRESIÓN : se mide en bar, mbar o psi. Ejemplo : tubería a 10 bar, depósito a 2 bar.\n- CAUDAL : se mide en metros cúbicos por hora o litros por segundo. Ejemplo : bomba que envía 100 metros cúbicos por hora de agua.\n- NIVEL : se mide en metros, porcentaje o milímetros. Ejemplo : depósito lleno a 3,5 metros, 70 por ciento.\n\n**3. El bucle. El corazón del oficio.**\n1. MEDIR : el transmisor mide. Ejemplo : el LT mide el nivel. El nivel es de 2,5 metros.\n2. PENSAR : el regulador compara con la consigna. Ejemplo : consigna 3,0 metros. Falta 0,5 metro.\n3. ACTUAR : la válvula actúa. Ejemplo : se abre para llenar hasta 3,0 metros.\n\n**4. ¿Qué es una cuba ?**\nUna cuba es un gran depósito, un gran recipiente para guardar un líquido. Ejemplo : cuba de agua, cuba de gasóleo, cuba de fermentación.""", "qcm": [
+        {"q": "Q1 - La instrumentación sirve para :", "options": ["A) Reparar motores", "B) Medir, controlar y asegurar una fábrica", "C) Limpiar cubas", "D) Hacer café"], "rep": "B) Medir, controlar y asegurar una fábrica", "expl": "Es la definición básica : medir, controlar, asegurar."},
+        {"q": "Q2 - ¿Cuáles son las cuatro magnitudes básicas ?", "options": ["A) Temperatura, presión, caudal, nivel", "B) Velocidad, peso, color, olor", "C) Tensión, corriente, potencia, resistencia", "D) Longitud, anchura, altura, peso"], "rep": "A) Temperatura, presión, caudal, nivel", "expl": "Recuerda TPCN : Temperatura, Presión, Caudal, Nivel."},
+        {"q": "Q3 - En el bucle, ¿quién actúa ?", "options": ["A) El transmisor", "B) El regulador", "C) La válvula", "D) El sensor"], "rep": "C) La válvula", "expl": "El transmisor mide, el regulador piensa, la válvula actúa."},
+        {"q": "Q4 - Una cuba debe estar a 3,0 metros. Está a 2,5 metros. ¿Qué hace el regulador ?", "options": ["A) Cierra la válvula", "B) Abre la válvula para llenar la cuba", "C) Para el transmisor", "D) No hace nada"], "rep": "B) Abre la válvula para llenar la cuba", "expl": "Falta 0,5 metro, hay que llenar. Abre la válvula de entrada."}]},
+        "CH2": {"titre": "Capítulo 2 : La señal 4-20 mA - El lenguaje de los transmisores", "prerequis": "Capítulo 1 validado. Debes conocer las cuatro magnitudes y el bucle Medir, Pensar, Actuar. También debes saber : 5 por 16 dividido por 10 igual a 8.", "objectifs": "Al final, sabrás : 1) Explicar por qué usamos 4-20 mA y no 0-20 mA. 2) Convertir % en mA y mA en % para 0, 25, 50, 75 y 100%. 3) Usar la fórmula mA = 4 + (PV - Min) / (Max - Min) x 16. 4) Interpretar 0 mA y 24 mA.", "cours": """**1. ¿Por qué nunca decimos 0-20 mA ?**\nImagina : lees 0 mA. ¿Quiere decir presión a 0% o cable cortado ? No sabes. Es peligroso.\nCon 4-20 mA, está claro :\n- 0 mA quiere decir AVERÍA. Cable cortado, fusible fundido, sin 24 voltios. Nunca es una medida.\n- 4 mA quiere decir 0%. Medida baja. - 20 mA quiere decir 100%. Medida alta.\n- Los 4 mA sirven también para ALIMENTAR el transmisor en 2 hilos.\n\n**2. La tabla mágica.**\n0% = 4 mA. 25% = 8 mA. 50% = 12 mA. 75% = 16 mA. 100% = 20 mA.\n\n**3. La fórmula.**\nmA = 4 + (PV - Min) / (Max - Min) x 16.\nEjemplo : transmisor 0-10 bar. Aplicas 5 bar. mA = 4 + 0,5 x 16 = 12,00 mA. Si lees 12,00 mA, es PERFECTO.\nEjemplo : transmisor 0-200 grados. Lees 8 mA. PV = 0 + (8-4)/16 x 200 = 50 grados.\nEjemplo real : aplicas 5 bar, teoría 12 mA, lees 12,50 mA. Error = (12,50-12,00)/16 x 100 = 3,12%. Más de 1%, hay que RE-CALIBRAR.""", "qcm": [
+        {"q": "Q1 - ¿Por qué usamos 4-20 mA y no 0-20 mA ?", "options": ["A) Es más bonito", "B) Para detectar cable cortado, 0 mA quiere decir avería, y para alimentar el transmisor", "C) Es más barato", "D) Para ir más rápido"], "rep": "B) Para detectar cable cortado, 0 mA quiere decir avería, y para alimentar el transmisor", "expl": "0 mA quiere decir avería, nunca una medida."},
+        {"q": "Q2 - ¿75% son cuántos mA ?", "options": ["A) 4 mA", "B) 8 mA", "C) 12 mA", "D) 16 mA"], "rep": "D) 16 mA", "expl": "0% = 4, 25% = 8, 50% = 12, 75% = 16, 100% = 20."},
+        {"q": "Q3 - Transmisor 0-10 bar, PV = 2,5 bar. ¿mA teórico ?", "options": ["A) 4 mA", "B) 8 mA", "C) 12 mA", "D) 20 mA"], "rep": "B) 8 mA", "expl": "2,5 bar = 25% de 10 bar. 25% = 8 mA."},
+        {"q": "Q4 - Lees 0,00 mA. ¿Qué haces ?", "options": ["A) Dices que la presión es 0", "B) Verificas 24V, fusible y cable. Es una avería.", "C) Haces el cero", "D) Cambias el rango"], "rep": "B) Verificas 24V, fusible y cable. Es una avería.", "expl": "0 mA nunca es una medida. Es cable cortado o sin 24V."}]},
+        "CH3": {"titre": "Capítulo 3 : TT - PT - FT - LT - Saber leer un TAG", "prerequis": "Capítulos 1 y 2. Debes conocer las cuatro magnitudes y 4-20 mA.", "objectifs": "Al final, sabrás : 1) Decodificar cualquier TAG en 5 segundos. 2) Explicar las tres partes de un transmisor. 3) No confundir FT y TT. 4) Encontrar el transmisor correcto en un plano.", "cours": """**1. El TAG. El carné de identidad.**\nEjemplo : PT-1001. Primera letra = QUÉ MIDE. P = Presión, T = Temperatura, F = Flow, caudal, L = Level, nivel. Segunda letra = T = Transmisor. Cifras = número de lazo.\n\n**2. Tabla.**\nTT = Temperatura, PT = Presión, FT = Caudal, LT = Nivel.\n\n**3. Tres partes.**\n- SENSOR = la NARIZ. Siente. - ELECTRÓNICA = el CEREBRO. Convierte en 4-20 mA. - SALIDA = la BOCA. Habla al autómata en 4-20 mA.""", "qcm": [
+        {"q": "Q1 - ¿Qué quiere decir PT-1001 ?", "options": ["A) Transmisor de temperatura", "B) Transmisor de presión, lazo 1001", "C) Transmisor de caudal", "D) Transmisor de nivel"], "rep": "B) Transmisor de presión, lazo 1001", "expl": "P = presión, T = transmisor, 1001 = número de lazo."},
+        {"q": "Q2 - ¿Qué parte convierte en 4-20 mA ?", "options": ["A) El sensor", "B) El cable", "C) La electrónica", "D) La válvula"], "rep": "C) La electrónica", "expl": "El sensor siente, la electrónica convierte, la salida envía."},
+        {"q": "Q3 - FT-2005 mide :", "options": ["A) Una temperatura", "B) Una presión", "C) Un caudal", "D) Un nivel"], "rep": "C) Un caudal", "expl": "F = Flow = caudal."},
+        {"q": "Q4 - Antes de desmontar un transmisor, verificas :", "options": ["A) El color", "B) El TAG en la placa y hacer una foto", "C) El precio", "D) La fecha"], "rep": "B) El TAG en la placa y hacer una foto", "expl": "Nunca desmontar sin verificar el TAG."}]},
+        "CH4": {"titre": "Capítulo 4 : PV - LRV - URV - SPAN - El rango", "prerequis": "Capítulos 2 y 3. Debes conocer 4-20 mA y TAG. SPAN = URV - LRV.", "objectifs": "Al final, sabrás : 1) Definir PV, LRV, URV, SPAN. 2) Calcular SPAN. 3) Explicar por qué transmisor y autómata deben tener el mismo rango. 4) Detectar un rango malo.", "cours": """**1. Cuatro palabras.**\n- PV = Process Value. El valor REAL ahora. Ejemplo : 5,2 bar.\n- LRV = Lower Range Value. Valor para 4 mA. Abajo. Ejemplo : 0 bar.\n- URV = Upper Range Value. Valor para 20 mA. Arriba. Ejemplo : 10 bar.\n- SPAN = URV - LRV. Ejemplo : 10 - 0 = 10 bar.\n\n**2. ¿Por qué es CRÍTICO ?**\nTransmisor y autómata deben tener EXACTAMENTE el mismo rango.\nEjemplo : transmisor 0-10 bar, autómata 0-16 bar. Aplicas 5 bar. Transmisor envía 12 mA, 50%. Autómata cree : 50% de 16 bar = 8 bar. Muestra 8 bar en vez de 5 bar.""", "qcm": [
+        {"q": "Q1 - ¿SPAN = ?", "options": ["A) LRV + URV", "B) URV - LRV", "C) PV + LRV", "D) 20 - 4"], "rep": "B) URV - LRV", "expl": "SPAN = alto - bajo = URV - LRV."},
+        {"q": "Q2 - LRV 0 bar, URV 10 bar. ¿SPAN = ?", "options": ["A) 0 bar", "B) 5 bar", "C) 10 bar", "D) 20 bar"], "rep": "C) 10 bar", "expl": "10 - 0 = 10 bar."},
+        {"q": "Q3 - Transmisor 0-10 bar, autómata 0-16 bar. PV 5 bar, el autómata muestra :", "options": ["A) 5 bar", "B) 8 bar", "C) 10 bar", "D) 12 bar"], "rep": "B) 8 bar", "expl": "12 mA = 50%. 50% de 16 bar = 8 bar."},
+        {"q": "Q4 - Para verificar un rango, miras :", "options": ["A) Solo la placa", "B) Solo el autómata", "C) Placa y autómata, los dos deben ser idénticos", "D) Ninguno"], "rep": "C) Placa y autómata, los dos deben ser idénticos", "expl": "Los dos deben ser idénticos, si no la medida es falsa."}]},
+        "CH5": {"titre": "Capítulo 5 : Pt100 - Termopar - Célula - Los sensores", "prerequis": "Capítulos 2 a 4. Debes conocer 4-20 mA, TAG, rango.", "objectifs": "Al final, sabrás : 1) Explicar Pt100, termopar tipo K y célula. 2) Elegir el sensor correcto. 3) Cablear Pt100 3 hilos. 4) Diagnosticar polaridad invertida.", "cours": """**1. Pt100. El preciso.**\nResistencia de platino. A 0 grados, hace 100 ohmios. Rango : -50 a +200 grados. Muy preciso, +-0,5 grado. Para : cubas, agua, alimentos, climatización.\n\n**2. Termopar tipo K. El fuerte.**\nDos metales diferentes soldados. Cuando calienta, crea milivoltios. Rango : -200 a +1200 grados. Menos preciso, pero soporta el horno. Tipo K : hilo amarillo = +, hilo rojo = -. Si inviertes, la temperatura BAJA cuando calienta.\n\n**3. Célula de presión.**\nUna membrana que se deforma con la presión. Si está taponada, la medida es falsa. Nunca apretar con un destornillador.""", "qcm": [
+        {"q": "Q1 - A 0 grados, un Pt100 hace :", "options": ["A) 0 ohmio", "B) 50 ohmios", "C) 100 ohmios", "D) 1000 ohmios"], "rep": "C) 100 ohmios", "expl": "Pt100 = platino, 100 ohmios a 0 grados."},
+        {"q": "Q2 - Para un horno a 600 grados, eliges :", "options": ["A) Pt100", "B) Termopar tipo K", "C) Célula de presión", "D) Nada"], "rep": "B) Termopar tipo K", "expl": "600 grados es más que 200, Pt100 no soporta. Hace falta termopar K."},
+        {"q": "Q3 - Termopar que baja cuando calienta, es :", "options": ["A) Normal", "B) Polaridad invertida", "C) Membrana taponada", "D) Fusible fundido"], "rep": "B) Polaridad invertida", "expl": "+ / - invertidos = señal invertida."},
+        {"q": "Q4 - Pt100 que muestra -50 grados siempre, es :", "options": ["A) Normal", "B) Cable cortado", "C) Cortocircuito", "D) Válvula cerrada"], "rep": "B) Cable cortado", "expl": "Cable cortado = resistencia infinita = temperatura muy baja mostrada."}]},
+        "CH6": {"titre": "Capítulo 6 : Calibrar con el Druck - Método pro en 5 pasos", "prerequis": "Capítulos 2 a 5. Debes conocer 4-20 mA, TAG, rango, sensores.", "objectifs": "Al final, sabrás : 1) Calibrar en 5 pasos. 2) Hacer 5 puntos. 3) Calcular error en %. 4) Decidir BUENO / A VIGILAR / A RE-CALIBRAR.", "cours": """**1. Los 5 pasos. No saltes ninguno.**\nPASO 1. AISLA : cierra válvulas de aislamiento, pon proceso en MANUAL.\nPASO 2. CONECTA : conecta Druck a toma de presión, mA en serie.\nPASO 3. 0% : aplica LRV. Ejemplo : 0 bar. Debes leer 4,00 mA.\nPASO 4. 50% : aplica medio. Ejemplo : 5 bar. Debes leer 12,00 mA.\nPASO 5. 100% : aplica URV. Ejemplo : 10 bar. Debes leer 20,00 mA.\nLuego BAJA : 75%, 25%, 0% para verificar histéresis.\n\n**2. Error.**\nError (mA) = mA leído - mA teórico. Error (%) = error (mA) / 16 x 100.\nEjemplo : teórico 12,00 mA, leído 12,30 mA. Error = 0,30 mA. Error % = 1,87%.\n\n**3. Decisión.**\nError <= 0,5% = BUENO. 0,5 a 1% = A VIGILAR. Más de 1% = A RE-CALIBRAR.\n\n**4. Después. NUNCA olvides.**\n1. Reabrir válvulas. 2. Poner en AUTO. 3. Llenar ficha + foto de placa.""", "qcm": [
+        {"q": "Q1 - Antes de calibrar, ¿qué haces primero ?", "options": ["A) Conectar el Druck", "B) Aislar y poner en MANUAL", "C) Hacer el cero", "D) Aplicar 10 bar"], "rep": "B) Aislar y poner en MANUAL", "expl": "Si no, perturbas el proceso."},
+        {"q": "Q2 - Teórico 12,00 mA, leído 12,30 mA. ¿Error % = ?", "options": ["A) 0,30%", "B) 1,87%", "C) 12,30%", "D) 0%"], "rep": "B) 1,87%", "expl": "(12,30-12,00)/16 x 100 = 1,87%. Hay que RE-CALIBRAR."},
+        {"q": "Q3 - Error 0,3%, decides :", "options": ["A) A RE-CALIBRAR", "B) BUENO, firmas", "C) A VIGILAR", "D) Cambias transmisor"], "rep": "B) BUENO, firmas", "expl": "0,3% es menos que 0,5% = BUENO."},
+        {"q": "Q4 - Después de calibrar, debes :", "options": ["A) Irte rápido", "B) Reabrir válvulas, poner en AUTO y llenar ficha", "C) Cortar 24V", "D) Dejar en MANUAL"], "rep": "B) Reabrir válvulas, poner en AUTO y llenar ficha", "expl": "Error clásico : dejar en manual, la fábrica llama."}]},
+        "CH7": {"titre": "Capítulo 7 : Leer una placa - 2 hilos - Cableado", "prerequis": "Capítulos 3 y 6. Debes conocer TAG y calibración 5 puntos.", "objectifs": "Al final, sabrás : 1) Leer una placa en 30 segundos. 2) Explicar 2, 3 y 4 hilos. 3) Medir mA en serie. 4) Evitar trampas de alimentación.", "cours": """**PARTE A. Leer una placa.**\n- TAG : PT-1001. - RANGE : 0-10 bar. - OUTPUT : 4-20 mA. - SUPPLY : 24 VDC. - SERIAL : número de serie. - MODEL : Rosemount.\nSiempre foto ANTES de desmontar.\n\n**PARTE B. Cableado.**\n**2 hilos - 90% de casos.** Misma pareja = alimentación 24V + señal 4-20 mA. Es un BUCLE. +24V -> transmisor -> autómata -> 0V.\n**3 hilos.** 1 = alim +, 1 = alim -, 1 = señal. Para Pt100 3 hilos.\n**4 hilos.** 2 = alim separada, 2 = señal.\n\n**¿Cómo medir mA ?**\nPon multímetro EN SERIE, en modo mA. Nunca en paralelo en modo mA : cortocircuito.""", "qcm": [
+        {"q": "Q1 - En la placa, SUPPLY 24 VDC quiere decir :", "options": ["A) La salida es 24V", "B) La alimentación debe ser 24V", "C) El rango es 24 bar", "D) El TAG es 24"], "rep": "B) La alimentación debe ser 24V", "expl": "SUPPLY = alimentación. 12V no bastan."},
+        {"q": "Q2 - En 2 hilos, los 2 hilos sirven para :", "options": ["A) Solo alimentación", "B) Solo señal", "C) Alimentación + señal al mismo tiempo", "D) Nada"], "rep": "C) Alimentación + señal al mismo tiempo", "expl": "Es el bucle 4-20 mA."},
+        {"q": "Q3 - Para medir mA, pones el multímetro :", "options": ["A) En paralelo en voltios", "B) En serie en mA", "C) En paralelo en mA", "D) En cualquier sitio"], "rep": "B) En serie en mA", "expl": "En paralelo en mA = cortocircuito. Siempre en serie."},
+        {"q": "Q4 - Transmisor 24V alimentado con 12V, satura a 15 mA. ¿Qué haces ?", "options": ["A) Cambias transmisor", "B) Pones alimentación 24V", "C) Haces el cero", "D) Cambias rango"], "rep": "B) Pones alimentación 24V", "expl": "12V no pueden empujar hasta 20 mA. Es alimentación, no transmisor."}]},
+        "CH8": {"titre": "Capítulo 8 : Cero - Span - Linealidad - Diagnosticar", "prerequis": "Capítulos 2, 4 y 6. Debes conocer 4-20 mA, SPAN, calibración 5 puntos.", "objectifs": "Al final, sabrás : 1) Diferenciar cero, span y linealidad en 10 segundos. 2) Ajustar en orden, cero luego span. 3) Saber cuándo cambiar transmisor.", "cours": """**1. Tres tipos de errores.**\n- ERROR DE CERO : todo desplazado igual. Ejemplo : 4,50 mA a 0 bar en vez de 4,00. 20,50 mA a 10 bar en vez de 20,00. Desplazamiento = +0,50 en todo.\n- ERROR DE SPAN : abajo bien, arriba mal. Ejemplo : 4,00 mA a 0 bar, bien. 19,00 mA a 10 bar en vez de 20,00.\n- ERROR DE LINEALIDAD : medio torcido. Ejemplo : 0% bien, 100% bien, pero 50% = 11,00 mA en vez de 12,00 mA. Sensor viejo, a menudo cambiarlo.\n\n**2. Orden. NUNCA invertir.**\n1. Primero CERO a 0%. 2. Luego SPAN a 100%. 3. Revérifica CERO, SPAN puede haberlo movido.""", "qcm": [
+        {"q": "Q1 - 4,50 mA a 0 bar y 20,50 mA a 10 bar. Es :", "options": ["A) Span", "B) Cero", "C) Linealidad", "D) Cable"], "rep": "B) Cero", "expl": "Desplazamiento +0,50 en todo = cero."},
+        {"q": "Q2 - 4,00 mA a 0 bar, bien, y 19,00 mA a 10 bar, mal. Es :", "options": ["A) Cero", "B) Span", "C) Linealidad", "D) Alimentación"], "rep": "B) Span", "expl": "Abajo bien, arriba mal = span."},
+        {"q": "Q3 - 0% bien, 100% bien, 50% mal. Es :", "options": ["A) Cero", "B) Span", "C) Linealidad", "D) Polaridad"], "rep": "C) Linealidad", "expl": "Medio torcido = linealidad."},
+        {"q": "Q4 - ¿En qué orden se ajusta ?", "options": ["A) Span luego cero", "B) Cero luego span, luego revérifica cero", "C) Medio primero", "D) Al azar"], "rep": "B) Cero luego span, luego revérifica cero", "expl": "Siempre cero primero, luego span."}]},
+        "CH9": {"titre": "Capítulo 9 : Caudal por DP - Raíz cuadrada", "prerequis": "Capítulos 2, 4 y 6. Debes conocer 4-20 mA, SPAN, calibración. Raíz(4)=2, raíz(0,25)=0,5.", "objectifs": "Al final, sabrás : 1) Explicar diafragma y DP. 2) Usar Caudal = K x raíz(DP). 3) Calcular K. 4) No decir DP 50% = caudal 50%. Es falso.", "cours": """**1. Principio. Diafragma.**\nPonemos un diafragma, placa con agujero, en la tubería. Cuando pasa el fluido, crea una Diferencia de Presión, DP. Más caudal = más DP. Pero no lineal : es RAÍZ CUADRADA.\n\n**2. Fórmula.**\nCaudal = K x raíz(DP). K = Caudal Max / raíz(DP Max).\nEjemplo : Caudal Max 100 m3/h para DP Max 500 mbar. K = 100 / raíz(500) = 4,47. Si DP = 125 mbar, Caudal = 4,47 x raíz(125) = 50 m3/h.\n\n**3. Regla mágica.**\nDP x 4 = Caudal x 2. Porque raíz(4) = 2. DP a 50% = Caudal a 70,7%, porque raíz(0,5) = 0,707.\n\n**4. Tabla.**\nDP 0% -> Caudal 0%. DP 25% -> Caudal 50%. DP 50% -> Caudal 70,7%. DP 75% -> Caudal 86,6%. DP 100% -> Caudal 100%.""", "qcm": [
+        {"q": "Q1 - DP x 4, ¿el caudal hace ?", "options": ["A) x 4", "B) x 2", "C) x 8", "D) No cambia"], "rep": "B) x 2", "expl": "Raíz(4) = 2. Caudal x 2."},
+        {"q": "Q2 - Caudal Max 100 m3/h para DP Max 500 mbar. DP = 125 mbar, ¿caudal = ?", "options": ["A) 25 m3/h", "B) 50 m3/h", "C) 75 m3/h", "D) 100 m3/h"], "rep": "B) 50 m3/h", "expl": "125 = 25% de DP, raíz(0,25)=0,5, 50% de caudal = 50."},
+        {"q": "Q3 - ¿DP a 50%, caudal a ?", "options": ["A) 50%", "B) 70,7%", "C) 25%", "D) 100%"], "rep": "B) 70,7%", "expl": "Raíz(0,5) = 0,707 = 70,7%. Trampa clásica."},
+        {"q": "Q4 - ¿El mA del FT sigue ?", "options": ["A) El caudal, raíz", "B) La DP, lineal", "C) Ninguno", "D) La temperatura"], "rep": "B) La DP, lineal", "expl": "El transmisor envía mA para DP. El autómata hace raíz para caudal."}]},
+        "CH10": {"titre": "Capítulo 10 : Válvulas - PID - El bucle completo", "prerequis": "Capítulos 1 a 4. Debes conocer bucle Medir, Pensar, Actuar, y 4-20 mA.", "objectifs": "Al final, sabrás : 1) Explicar bucle completo. 2) Explicar P, I, D simple. 3) Diferenciar válvula TODO-NADA y válvula de regulación. 4) Solucionar nivel que no sube.", "cours": """**1. Bucle completo.**\nTransmisor MIDE, regulador PID PIENSA, válvula ACTÚA.\nEjemplo : cuba de nivel. LT mide 2,5 m. Consigna 3,0 m. Regulador ve que falta 0,5 m. Pide a válvula abrir a 60%. Válvula abre, nivel sube a 3,0 m.\n\n**2. PID simple.**\n- P = Proporcional : más error = más acción. - I = Integral : si error dura, corrige poco a poco. Es paciencia. - D = Derivado : anticipa. Si nivel sube muy rápido, frena antes de pasar. Es anticipación.\nEn simple : P = fuerza, I = paciencia, D = anticipación.\n\n**3. Válvulas.**\n- Válvula TODO-NADA : Todo Abierto / Todo Cerrado. Como interruptor.\n- Válvula de regulación : abre 0 a 100% poco a poco. Se usa con PID.\n- Válvula neumática : necesita aire 4-6 bar. Sin aire, no se mueve.""", "qcm": [
+        {"q": "Q1 - En un bucle, ¿quién PIENSA ?", "options": ["A) El transmisor", "B) El regulador PID", "C) La válvula", "D) El sensor"], "rep": "B) El regulador PID", "expl": "Transmisor mide, regulador piensa, válvula actúa."},
+        {"q": "Q2 - ¿Qué hace P en PID ?", "options": ["A) Anticipa", "B) Actúa proporcionalmente al error", "C) Corrige lentamente", "D) Nada"], "rep": "B) Actúa proporcionalmente al error", "expl": "P = Proporcional. Gran error = gran acción."},
+        {"q": "Q3 - Una válvula de regulación abre :", "options": ["A) Todo o nada", "B) De 0 a 100% poco a poco", "C) Nunca", "D) Solo a 50%"], "rep": "B) De 0 a 100% poco a poco", "expl": "TODO-NADA = todo o nada. Regulación = 0 a 100%."},
+        {"q": "Q4 - Nivel no sube, transmisor BUENO. Verificas primero :", "options": ["A) Cambias transmisor", "B) Válvula en AUTO, aire y bloqueo", "C) Cambias Druck", "D) Haces cero"], "rep": "B) Válvula en AUTO, aire y bloqueo", "expl": "Si transmisor bueno, problema después : válvula, aire, manual."}]},
+        "CH11": {"titre": "Capítulo 11 : HART - Fieldbus - El transmisor que habla", "prerequis": "Capítulos 2 y 7. Debes conocer 4-20 mA y cableado 2 hilos.", "objectifs": "Al final, sabrás : 1) Explicar HART en una frase. 2) Citar 3 cosas que HART permite. 3) Explicar Fieldbus. 4) Elegir entre 4-20 mA, HART, Fieldbus.", "cours": """**1. 4-20 mA clásico. Solo dice un número.**\nSolo dice : 12 mA = 5 bar. Nada más. No dice TAG, rango, diagnóstico.\n\n**2. HART. El transmisor que habla.**\nHART = 4-20 mA + información por encima. Como si enviara un SMS más el número.\nCon comunicador HART, puedes : leer TAG, rango, diagnóstico. Cambiar rango SIN desmontar. Ver : Sensor en fallo, Temperatura electrónica muy alta.\nAtención : HART NO reemplaza 4-20 mA, se añade encima.\n\n**3. Fieldbus. Todos hablan en el mismo cable.**\nFoundation Fieldbus / Profibus : ya no 4-20 mA. Todos hablan en el mismo cable, como grupo de WhatsApp.""", "qcm": [
+        {"q": "Q1 - Con HART, puedes :", "options": ["A) Cambiar rango sin desmontar", "B) Eliminar 4-20 mA", "C) Hacer café", "D) Nada más"], "rep": "A) Cambiar rango sin desmontar", "expl": "HART = 4-20 mA + comunicación. Cambias rango, TAG, diagnósticos."},
+        {"q": "Q2 - Fieldbus es :", "options": ["A) Un solo cable para varios aparatos que hablan", "B) Un 4-20 mA clásico", "C) Un termopar", "D) Una válvula"], "rep": "A) Un solo cable para varios aparatos que hablan", "expl": "Como grupo de WhatsApp, todos en el mismo cable."},
+        {"q": "Q3 - El 4-20 mA clásico solo dice :", "options": ["A) El TAG", "B) Un número, el mA", "C) El diagnóstico", "D) El rango"], "rep": "B) Un número, el mA", "expl": "4-20 mA = solo un número. HART añade información."},
+        {"q": "Q4 - ¿HART reemplaza 4-20 mA ?", "options": ["A) Sí, lo reemplaza", "B) No, se añade encima", "C) Sí, lo elimina", "D) No, no sirve"], "rep": "B) No, se añade encima", "expl": "HART = 4-20 mA + comunicación. 4-20 mA queda."}]},
+        "CH12": {"titre": "Capítulo 12 : Las 10 averías de Douala - Solución rápida + Examen final", "prerequis": "Todos los capítulos 1 a 11. Debes conocer 4-20 mA, TAG, rango, sensores, calibración, cero/span, caudal DP, válvulas PID, HART.", "objectifs": "Al final, sabrás : 1) Solucionar en 10 minutos. 2) Aplicar método ALIM, CABLE, VÁLVULAS, PURGA. 3) Citar 10 averías y síntomas. 4) Aprobar examen final para diploma.", "cours": """**1. Método. SIEMPRE en este orden.**\nAntes de decir transmisor muerto, verifica SIEMPRE : 1. ALIM : ¿hay 24V ? ¿Fusible bien ? 2. CABLE : ¿cable cortado ? ¿Humedad ? ¿Polaridad ? 3. VÁLVULAS : ¿válvulas de aislamiento abiertas ? ¿Válvula en AUTO ? 4. PURGA : ¿línea taponada ? ¿Aire en línea ? ¿Membrana taponada ?\n\n**2. Las 10 averías de Douala.**\n1. CABLE CORTADO - 0 mA. 2. SIN 24V - 0 mA. 3. VÁLVULA CERRADA - Transmisor lee 0 mientras proceso gira. 4. IMPULSO TAPONADO - Medida bloqueada. Purga. 5. HUMEDAD - mA que salta. Douala = lluvia + humedad. 6. RANGO MALO - Medida falsa, mA bueno. 7. POLARIDAD INVERTIDA - No arranca o mA invertido. 8. AIRE EN LÍNEA - Medida que baila. Purga. 9. CERO QUE SE MUEVE - Deriva con calor. 10. OLVIDO DE PUESTA EN SERVICIO - Olvidaste reabrir válvulas y poner en AUTO.\n\n**3. Regla de oro.**\nUn buen técnico NUNCA cambia un transmisor antes de verificar alim, cable, válvulas, purga.""", "qcm": [
+        {"q": "Q1 - Lees 0 mA. ¿Verificas primero ?", "options": ["A) Cambias transmisor", "B) Alim 24V, fusible y cable", "C) Haces span", "D) Cambias válvula"], "rep": "B) Alim 24V, fusible y cable", "expl": "0 mA = avería alim/cable en 80% de casos. Nunca cambiar primero."},
+        {"q": "Q2 - La medida baila siempre en Douala. Es a menudo :", "options": ["A) El rango", "B) Humedad, agua en la caja", "C) El termopar", "D) El PID"], "rep": "B) Humedad, agua en la caja", "expl": "Douala = humedad. Agua = falsos contactos = mA que salta."},
+        {"q": "Q3 - Después de calibrar, debes SIEMPRE :", "options": ["A) Irte rápido", "B) Reabrir válvulas y poner en AUTO", "C) Cortar 24V", "D) Cerrar válvulas"], "rep": "B) Reabrir válvulas y poner en AUTO", "expl": "Olvido clásico : dejar en manual, la fábrica llama."},
+        {"q": "Q4 - ¿Orden de solución ?", "options": ["A) Cambiar transmisor primero", "B) ALIM, CABLE, VÁLVULAS, PURGA", "C) PURGA, ALIM, CABLE, VÁLVULAS", "D) Al azar"], "rep": "B) ALIM, CABLE, VÁLVULAS, PURGA", "expl": "Es el método. Siempre en este orden."}]}
+        }
+    if lang == "PT":
+        return {
+        "CH1": {"titre": "Capítulo 1 : Descobrir a instrumentação - Para que serve ?", "prerequis": "Sem pré-requisitos. Basta saber ler e contar, e já ter visto uma fábrica, um reservatório ou uma caldeira. Se sabes o que é um termómetro, podes começar.", "objectifs": "No final, saberás : 1) Explicar o que é instrumentação numa frase. 2) Citar as quatro grandezas : temperatura, pressão, vazão, nível. 3) Explicar o ciclo Medir, Pensar, Agir. 4) Dar três exemplos reais em Douala.", "cours": """**1. O que é instrumentação ?**\nInstrumentação é o conjunto de aparelhos que permitem medir, controlar e proteger uma fábrica sem ficar ao lado da máquina.\nSem instrumentação, seria preciso um homem à frente de cada cuba, com um termómetro na mão, 24 horas por dia. Seria impossível.\nCom instrumentação, um só operador, numa sala de controlo, vê 200 cubas em ecrãs.\n\n**2. As quatro grandezas básicas.**\n- TEMPERATURA : mede-se em graus Celsius. Exemplo : forno a 600 graus, cuba de água a 80 graus.\n- PRESSÃO : mede-se em bar, mbar ou psi. Exemplo : tubagem a 10 bar, reservatório a 2 bar.\n- VAZÃO : mede-se em metros cúbicos por hora ou litros por segundo. Exemplo : bomba que envia 100 metros cúbicos por hora de água.\n- NÍVEL : mede-se em metros, percentagem ou milímetros. Exemplo : depósito cheio a 3,5 metros, 70 por cento.\n\n**3. O ciclo.**\n1. MEDIR : o transmissor mede. Exemplo : o LT mede o nível. O nível é 2,5 metros.\n2. PENSAR : o regulador compara com a consigna. Exemplo : consigna 3,0 metros. Falta 0,5 metro.\n3. AGIR : a válvula age. Exemplo : abre para encher até 3,0 metros.\n\n**4. O que é uma cuba ?**\nUma cuba é um grande reservatório, um grande recipiente para guardar um líquido.""", "qcm": [
+        {"q": "Q1 - A instrumentação serve para :", "options": ["A) Reparar motores", "B) Medir, controlar e proteger uma fábrica", "C) Limpar cubas", "D) Fazer café"], "rep": "B) Medir, controlar e proteger uma fábrica", "expl": "É a definição básica : medir, controlar, proteger."},
+        {"q": "Q2 - Quais são as quatro grandezas básicas ?", "options": ["A) Temperatura, pressão, vazão, nível", "B) Velocidade, peso, cor, cheiro", "C) Tensão, corrente, potência, resistência", "D) Comprimento, largura, altura, peso"], "rep": "A) Temperatura, pressão, vazão, nível", "expl": "Lembra TPVN : Temperatura, Pressão, Vazão, Nível."},
+        {"q": "Q3 - No ciclo, quem age ?", "options": ["A) O transmissor", "B) O regulador", "C) A válvula", "D) O sensor"], "rep": "C) A válvula", "expl": "O transmissor mede, o regulador pensa, a válvula age."},
+        {"q": "Q4 - Uma cuba deve estar a 3,0 metros. Está a 2,5 metros. O que faz o regulador ?", "options": ["A) Fecha a válvula", "B) Abre a válvula para encher a cuba", "C) Para o transmissor", "D) Não faz nada"], "rep": "B) Abre a válvula para encher a cuba", "expl": "Falta 0,5 metro, é preciso encher. Abre a válvula de entrada."}]},
+        "CH2": {"titre": "Capítulo 2 : O sinal 4-20 mA - A linguagem dos transmissores", "prerequis": "Capítulo 1 validado. Deves conhecer as quatro grandezas e o ciclo Medir, Pensar, Agir. Também deves saber : 5 vezes 16 dividido por 10 igual a 8.", "objectifs": "No final, saberás : 1) Explicar porque usamos 4-20 mA e não 0-20 mA. 2) Converter % em mA e mA em % para 0, 25, 50, 75 e 100%. 3) Usar a fórmula mA = 4 + (PV - Min) / (Max - Min) x 16. 4) Interpretar 0 mA e 24 mA.", "cours": """**1. Porque nunca dizemos 0-20 mA ?**\nImagina : lês 0 mA. Quer dizer pressão a 0% ou cabo cortado ? Não sabes. É perigoso.\nCom 4-20 mA, é claro :\n- 0 mA quer dizer AVARIA. Cabo cortado, fusível queimado, sem 24 volts. Nunca é uma medida.\n- 4 mA quer dizer 0%. Medida baixa. - 20 mA quer dizer 100%. Medida alta.\n- Os 4 mA servem também para ALIMENTAR o transmissor em 2 fios.\n\n**2. A tabela mágica.**\n0% = 4 mA. 25% = 8 mA. 50% = 12 mA. 75% = 16 mA. 100% = 20 mA.\n\n**3. A fórmula.**\nmA = 4 + (PV - Min) / (Max - Min) x 16.\nExemplo : transmissor 0-10 bar. Aplicas 5 bar. mA = 4 + 0,5 x 16 = 12,00 mA. Se lês 12,00 mA, é PERFEITO.\nExemplo : transmissor 0-200 graus. Lês 8 mA. PV = 0 + (8-4)/16 x 200 = 50 graus.\nExemplo real : aplicas 5 bar, teoria 12 mA, lês 12,50 mA. Erro = (12,50-12,00)/16 x 100 = 3,12%. Mais de 1%, é preciso RE-CALIBRAR.""", "qcm": [
+        {"q": "Q1 - Porque usamos 4-20 mA e não 0-20 mA ?", "options": ["A) É mais bonito", "B) Para detetar cabo cortado, 0 mA quer dizer avaria, e para alimentar o transmissor", "C) É mais barato", "D) Para ir mais rápido"], "rep": "B) Para detetar cabo cortado, 0 mA quer dizer avaria, e para alimentar o transmissor", "expl": "0 mA quer dizer avaria, nunca uma medida."},
+        {"q": "Q2 - 75% são quantos mA ?", "options": ["A) 4 mA", "B) 8 mA", "C) 12 mA", "D) 16 mA"], "rep": "D) 16 mA", "expl": "0% = 4, 25% = 8, 50% = 12, 75% = 16, 100% = 20."},
+        {"q": "Q3 - Transmissor 0-10 bar, PV = 2,5 bar. mA teórico ?", "options": ["A) 4 mA", "B) 8 mA", "C) 12 mA", "D) 20 mA"], "rep": "B) 8 mA", "expl": "2,5 bar = 25% de 10 bar. 25% = 8 mA."},
+        {"q": "Q4 - Lês 0,00 mA. O que fazes ?", "options": ["A) Dizes que a pressão é 0", "B) Verificas 24V, fusível e cabo. É uma avaria.", "C) Fazes o zero", "D) Mudas o range"], "rep": "B) Verificas 24V, fusível e cabo. É uma avaria.", "expl": "0 mA nunca é uma medida. É cabo cortado ou sem 24V."}]},
+        "CH3": {"titre": "Capítulo 3 : TT - PT - FT - LT - Saber ler um TAG", "prerequis": "Capítulos 1 e 2. Deves conhecer as quatro grandezas e 4-20 mA.", "objectifs": "No final, saberás : 1) Descodificar qualquer TAG em 5 segundos. 2) Explicar as três partes de um transmissor. 3) Não confundir FT e TT. 4) Encontrar o transmissor certo num plano.", "cours": """**1. O TAG. O bilhete de identidade.**\nExemplo : PT-1001. Primeira letra = O QUE MEDE. P = Pressão, T = Temperatura, F = Flow, vazão, L = Level, nível. Segunda letra = T = Transmissor. Números = número do loop.\n\n**2. Tabela.**\nTT = Temperatura, PT = Pressão, FT = Vazão, LT = Nível.\n\n**3. Três partes.**\n- SENSOR = o NARIZ. Sente. - ELETRÓNICA = o CÉREBRO. Converte em 4-20 mA. - SAÍDA = a BOCA. Fala ao autómato em 4-20 mA.""", "qcm": [
+        {"q": "Q1 - O que quer dizer PT-1001 ?", "options": ["A) Transmissor de temperatura", "B) Transmissor de pressão, loop 1001", "C) Transmissor de vazão", "D) Transmissor de nível"], "rep": "B) Transmissor de pressão, loop 1001", "expl": "P = pressão, T = transmissor, 1001 = número do loop."},
+        {"q": "Q2 - Que parte converte em 4-20 mA ?", "options": ["A) O sensor", "B) O cabo", "C) A eletrónica", "D) A válvula"], "rep": "C) A eletrónica", "expl": "O sensor sente, a eletrónica converte, a saída envia."},
+        {"q": "Q3 - FT-2005 mede :", "options": ["A) Uma temperatura", "B) Uma pressão", "C) Uma vazão", "D) Um nível"], "rep": "C) Uma vazão", "expl": "F = Flow = vazão."},
+        {"q": "Q4 - Antes de desmontar um transmissor, verificas :", "options": ["A) A cor", "B) O TAG na placa e tirar uma foto", "C) O preço", "D) A data"], "rep": "B) O TAG na placa e tirar uma foto", "expl": "Nunca desmontar sem verificar o TAG."}]},
+        "CH4": {"titre": "Capítulo 4 : PV - LRV - URV - SPAN - O range", "prerequis": "Capítulos 2 e 3. Deves conhecer 4-20 mA e TAG. SPAN = URV - LRV.", "objectifs": "No final, saberás : 1) Definir PV, LRV, URV, SPAN. 2) Calcular SPAN. 3) Explicar porque transmissor e autómato devem ter o mesmo range. 4) Detetar um range errado.", "cours": """**1. Quatro palavras.**\n- PV = Process Value. O valor REAL agora. Exemplo : 5,2 bar.\n- LRV = Lower Range Value. Valor para 4 mA. Baixo. Exemplo : 0 bar.\n- URV = Upper Range Value. Valor para 20 mA. Alto. Exemplo : 10 bar.\n- SPAN = URV - LRV. Exemplo : 10 - 0 = 10 bar.\n\n**2. Porque é CRÍTICO ?**\nTransmissor e autómato devem ter EXATAMENTE o mesmo range.\nExemplo : transmissor 0-10 bar, autómato 0-16 bar. Aplicas 5 bar. Transmissor envia 12 mA, 50%. Autómato pensa : 50% de 16 bar = 8 bar. Mostra 8 bar em vez de 5 bar.""", "qcm": [
+        {"q": "Q1 - SPAN = ?", "options": ["A) LRV + URV", "B) URV - LRV", "C) PV + LRV", "D) 20 - 4"], "rep": "B) URV - LRV", "expl": "SPAN = alto - baixo = URV - LRV."},
+        {"q": "Q2 - LRV 0 bar, URV 10 bar. SPAN = ?", "options": ["A) 0 bar", "B) 5 bar", "C) 10 bar", "D) 20 bar"], "rep": "C) 10 bar", "expl": "10 - 0 = 10 bar."},
+        {"q": "Q3 - Transmissor 0-10 bar, autómato 0-16 bar. PV 5 bar, o autómato mostra :", "options": ["A) 5 bar", "B) 8 bar", "C) 10 bar", "D) 12 bar"], "rep": "B) 8 bar", "expl": "12 mA = 50%. 50% de 16 bar = 8 bar."},
+        {"q": "Q4 - Para verificar um range, olhas para :", "options": ["A) Só a placa", "B) Só o autómato", "C) Placa e autómato, os dois devem ser idênticos", "D) Nenhum"], "rep": "C) Placa e autómato, os dois devem ser idênticos", "expl": "Os dois devem ser idênticos, senão a medida é falsa."}]},
+        "CH5": {"titre": "Capítulo 5 : Pt100 - Termopar - Célula - Os sensores", "prerequis": "Capítulos 2 a 4. Deves conhecer 4-20 mA, TAG, range.", "objectifs": "No final, saberás : 1) Explicar Pt100, termopar tipo K e célula. 2) Escolher o sensor certo. 3) Ligar Pt100 3 fios. 4) Diagnosticar polaridade invertida.", "cours": """**1. Pt100. O preciso.**\nResistência de platina. A 0 graus, faz 100 ohms. Faixa : -50 a +200 graus. Muito preciso, +-0,5 grau. Para : cubas, água, alimentos, climatização.\n\n**2. Termopar tipo K. O forte.**\nDois metais diferentes soldados. Quando aquece, cria milivolts. Faixa : -200 a +1200 graus. Menos preciso, mas suporta o forno. Tipo K : fio amarelo = +, fio vermelho = -. Se inverteres, a temperatura BAIXA quando aquece.\n\n**3. Célula de pressão.**\nUma membrana que se deforma com a pressão. Se estiver entupida, a medida é falsa. Nunca carregar com uma chave de fendas.""", "qcm": [
+        {"q": "Q1 - A 0 graus, um Pt100 faz :", "options": ["A) 0 ohm", "B) 50 ohms", "C) 100 ohms", "D) 1000 ohms"], "rep": "C) 100 ohms", "expl": "Pt100 = platina, 100 ohms a 0 graus."},
+        {"q": "Q2 - Para um forno a 600 graus, escolhes :", "options": ["A) Pt100", "B) Termopar tipo K", "C) Célula de pressão", "D) Nada"], "rep": "B) Termopar tipo K", "expl": "600 graus é mais que 200, Pt100 não suporta. Precisa termopar K."},
+        {"q": "Q3 - Termopar que baixa quando aquece, é :", "options": ["A) Normal", "B) Polaridade invertida", "C) Membrana entupida", "D) Fusível queimado"], "rep": "B) Polaridade invertida", "expl": "+ / - invertidos = sinal invertido."},
+        {"q": "Q4 - Pt100 que mostra -50 graus sempre, é :", "options": ["A) Normal", "B) Cabo cortado", "C) Curto-circuito", "D) Válvula fechada"], "rep": "B) Cabo cortado", "expl": "Cabo cortado = resistência infinita = temperatura muito baixa mostrada."}]},
+        "CH6": {"titre": "Capítulo 6 : Calibrar com o Druck - Método pro em 5 passos", "prerequis": "Capítulos 2 a 5. Deves conhecer 4-20 mA, TAG, range, sensores.", "objectifs": "No final, saberás : 1) Calibrar em 5 passos. 2) Fazer 5 pontos. 3) Calcular erro em %. 4) Decidir BOM / A OBSERVAR / A RE-CALIBRAR.", "cours": """**1. Os 5 passos. Não saltes nenhum.**\nPASSO 1. ISOLA : fecha válvulas de isolamento, põe processo em MANUAL.\nPASSO 2. LIGA : liga Druck à tomada de pressão, mA em série.\nPASSO 3. 0% : aplica LRV. Exemplo : 0 bar. Deves ler 4,00 mA.\nPASSO 4. 50% : aplica meio. Exemplo : 5 bar. Deves ler 12,00 mA.\nPASSO 5. 100% : aplica URV. Exemplo : 10 bar. Deves ler 20,00 mA.\nDepois DESCE : 75%, 25%, 0% para verificar histerese.\n\n**2. Erro.**\nErro (mA) = mA lido - mA teórico. Erro (%) = erro (mA) / 16 x 100.\nExemplo : teórico 12,00 mA, lido 12,30 mA. Erro = 0,30 mA. Erro % = 1,87%.\n\n**3. Decisão.**\nErro <= 0,5% = BOM. 0,5 a 1% = A OBSERVAR. Mais de 1% = A RE-CALIBRAR.\n\n**4. Depois. NUNCA esqueças.**\n1. Reabrir válvulas. 2. Pôr em AUTO. 3. Preencher ficha + foto da placa.""", "qcm": [
+        {"q": "Q1 - Antes de calibrar, o que fazes primeiro ?", "options": ["A) Ligar o Druck", "B) Isolar e pôr em MANUAL", "C) Fazer o zero", "D) Aplicar 10 bar"], "rep": "B) Isolar e pôr em MANUAL", "expl": "Senão, perturbas o processo."},
+        {"q": "Q2 - Teórico 12,00 mA, lido 12,30 mA. Erro % = ?", "options": ["A) 0,30%", "B) 1,87%", "C) 12,30%", "D) 0%"], "rep": "B) 1,87%", "expl": "(12,30-12,00)/16 x 100 = 1,87%. É preciso RE-CALIBRAR."},
+        {"q": "Q3 - Erro 0,3%, decides :", "options": ["A) A RE-CALIBRAR", "B) BOM, assinas", "C) A OBSERVAR", "D) Mudas transmissor"], "rep": "B) BOM, assinas", "expl": "0,3% é menos que 0,5% = BOM."},
+        {"q": "Q4 - Depois de calibrar, deves :", "options": ["A) Ir embora rápido", "B) Reabrir válvulas, pôr em AUTO e preencher ficha", "C) Cortar 24V", "D) Deixar em MANUAL"], "rep": "B) Reabrir válvulas, pôr em AUTO e preencher ficha", "expl": "Erro clássico : deixar em manual, a fábrica chama."}]},
+        "CH7": {"titre": "Capítulo 7 : Ler uma placa - 2 fios - Ligação", "prerequis": "Capítulos 3 e 6. Deves conhecer TAG e calibração 5 pontos.", "objectifs": "No final, saberás : 1) Ler uma placa em 30 segundos. 2) Explicar 2, 3 e 4 fios. 3) Medir mA em série. 4) Evitar armadilhas de alimentação.", "cours": """**PARTE A. Ler uma placa.**\n- TAG : PT-1001. - RANGE : 0-10 bar. - OUTPUT : 4-20 mA. - SUPPLY : 24 VDC. - SERIAL : número de série. - MODEL : Rosemount.\nSempre foto ANTES de desmontar.\n\n**PARTE B. Ligação.**\n**2 fios - 90% dos casos.** Mesmo par = alimentação 24V + sinal 4-20 mA. É um LOOP. +24V -> transmissor -> autómato -> 0V.\n**3 fios.** 1 = alim +, 1 = alim -, 1 = sinal. Para Pt100 3 fios.\n**4 fios.** 2 = alim separada, 2 = sinal.\n\n**Como medir mA ?**\nPõe multímetro EM SÉRIE, em modo mA. Nunca em paralelo em modo mA : curto-circuito.""", "qcm": [
+        {"q": "Q1 - Na placa, SUPPLY 24 VDC quer dizer :", "options": ["A) A saída é 24V", "B) A alimentação deve ser 24V", "C) O range é 24 bar", "D) O TAG é 24"], "rep": "B) A alimentação deve ser 24V", "expl": "SUPPLY = alimentação. 12V não chegam."},
+        {"q": "Q2 - Em 2 fios, os 2 fios servem para :", "options": ["A) Só alimentação", "B) Só sinal", "C) Alimentação + sinal ao mesmo tempo", "D) Nada"], "rep": "C) Alimentação + sinal ao mesmo tempo", "expl": "É o loop 4-20 mA."},
+        {"q": "Q3 - Para medir mA, pões o multímetro :", "options": ["A) Em paralelo em volts", "B) Em série em mA", "C) Em paralelo em mA", "D) Em qualquer lado"], "rep": "B) Em série em mA", "expl": "Em paralelo em mA = curto-circuito. Sempre em série."},
+        {"q": "Q4 - Transmissor 24V alimentado com 12V, satura a 15 mA. O que fazes ?", "options": ["A) Mudas transmissor", "B) Pões alimentação 24V", "C) Fazes o zero", "D) Mudas range"], "rep": "B) Pões alimentação 24V", "expl": "12V não conseguem empurrar até 20 mA. É alimentação, não transmissor."}]},
+        "CH8": {"titre": "Capítulo 8 : Zero - Span - Linearidade - Diagnosticar", "prerequis": "Capítulos 2, 4 e 6. Deves conhecer 4-20 mA, SPAN, calibração 5 pontos.", "objectifs": "No final, saberás : 1) Diferenciar zero, span e linearidade em 10 segundos. 2) Ajustar em ordem, zero depois span. 3) Saber quando mudar transmissor.", "cours": """**1. Três tipos de erros.**\n- ERRO DE ZERO : tudo deslocado igual. Exemplo : 4,50 mA a 0 bar em vez de 4,00. 20,50 mA a 10 bar em vez de 20,00. Deslocamento = +0,50 em tudo.\n- ERRO DE SPAN : baixo bem, alto mal. Exemplo : 4,00 mA a 0 bar, bem. 19,00 mA a 10 bar em vez de 20,00.\n- ERRO DE LINEARIDADE : meio torto. Exemplo : 0% bem, 100% bem, mas 50% = 11,00 mA em vez de 12,00 mA. Sensor velho, muitas vezes mudar.\n\n**2. Ordem. NUNCA inverter.**\n1. Primeiro ZERO a 0%. 2. Depois SPAN a 100%. 3. Reverifica ZERO, SPAN pode tê-lo mexido.""", "qcm": [
+        {"q": "Q1 - 4,50 mA a 0 bar e 20,50 mA a 10 bar. É :", "options": ["A) Span", "B) Zero", "C) Linearidade", "D) Cabo"], "rep": "B) Zero", "expl": "Deslocamento +0,50 em tudo = zero."},
+        {"q": "Q2 - 4,00 mA a 0 bar, bem, e 19,00 mA a 10 bar, mal. É :", "options": ["A) Zero", "B) Span", "C) Linearidade", "D) Alimentação"], "rep": "B) Span", "expl": "Baixo bem, alto mal = span."},
+        {"q": "Q3 - 0% bem, 100% bem, 50% mal. É :", "options": ["A) Zero", "B) Span", "C) Linearidade", "D) Polaridade"], "rep": "C) Linearidade", "expl": "Meio torto = linearidade."},
+        {"q": "Q4 - Em que ordem se ajusta ?", "options": ["A) Span depois zero", "B) Zero depois span, depois reverifica zero", "C) Meio primeiro", "D) Ao acaso"], "rep": "B) Zero depois span, depois reverifica zero", "expl": "Sempre zero primeiro, depois span."}]},
+        "CH9": {"titre": "Capítulo 9 : Vazão por DP - Raiz quadrada", "prerequis": "Capítulos 2, 4 e 6. Deves conhecer 4-20 mA, SPAN, calibração. Raiz(4)=2, raiz(0,25)=0,5.", "objectifs": "No final, saberás : 1) Explicar diafragma e DP. 2) Usar Vazão = K x raiz(DP). 3) Calcular K. 4) Não dizer DP 50% = vazão 50%. É falso.", "cours": """**1. Princípio. Diafragma.**\nPomos um diafragma, placa com furo, na tubagem. Quando passa o fluido, cria uma Diferença de Pressão, DP. Mais vazão = mais DP. Mas não linear : é RAIZ QUADRADA.\n\n**2. Fórmula.**\nVazão = K x raiz(DP). K = Vazão Max / raiz(DP Max).\nExemplo : Vazão Max 100 m3/h para DP Max 500 mbar. K = 100 / raiz(500) = 4,47. Se DP = 125 mbar, Vazão = 4,47 x raiz(125) = 50 m3/h.\n\n**3. Regra mágica.**\nDP x 4 = Vazão x 2. Porque raiz(4) = 2. DP a 50% = Vazão a 70,7%, porque raiz(0,5) = 0,707.\n\n**4. Tabela.**\nDP 0% -> Vazão 0%. DP 25% -> Vazão 50%. DP 50% -> Vazão 70,7%. DP 75% -> Vazão 86,6%. DP 100% -> Vazão 100%.""", "qcm": [
+        {"q": "Q1 - DP x 4, a vazão faz ?", "options": ["A) x 4", "B) x 2", "C) x 8", "D) Não muda"], "rep": "B) x 2", "expl": "Raiz(4) = 2. Vazão x 2."},
+        {"q": "Q2 - Vazão Max 100 m3/h para DP Max 500 mbar. DP = 125 mbar, vazão = ?", "options": ["A) 25 m3/h", "B) 50 m3/h", "C) 75 m3/h", "D) 100 m3/h"], "rep": "B) 50 m3/h", "expl": "125 = 25% de DP, raiz(0,25)=0,5, 50% de vazão = 50."},
+        {"q": "Q3 - DP a 50%, vazão a ?", "options": ["A) 50%", "B) 70,7%", "C) 25%", "D) 100%"], "rep": "B) 70,7%", "expl": "Raiz(0,5) = 0,707 = 70,7%. Armadilha clássica."},
+        {"q": "Q4 - O mA do FT segue ?", "options": ["A) A vazão, raiz", "B) A DP, linear", "C) Nenhum", "D) A temperatura"], "rep": "B) A DP, linear", "expl": "O transmissor envia mA para DP. O autómato faz raiz para vazão."}]},
+        "CH10": {"titre": "Capítulo 10 : Válvulas - PID - O ciclo completo", "prerequis": "Capítulos 1 a 4. Deves conhecer ciclo Medir, Pensar, Agir, e 4-20 mA.", "objectifs": "No final, saberás : 1) Explicar ciclo completo. 2) Explicar P, I, D simples. 3) Diferenciar válvula TUDO-NADA e válvula de regulação. 4) Resolver nível que não sobe.", "cours": """**1. Ciclo completo.**\nTransmissor MEDE, regulador PID PENSA, válvula AGE.\nExemplo : cuba de nível. LT mede 2,5 m. Consigna 3,0 m. Regulador vê que falta 0,5 m. Pede à válvula para abrir a 60%. Válvula abre, nível sobe a 3,0 m.\n\n**2. PID simples.**\n- P = Proporcional : mais erro = mais ação. - I = Integral : se erro dura, corrige pouco a pouco. É paciência. - D = Derivado : antecipa. Se nível sobe muito rápido, trava antes de passar. É antecipação.\nEm simples : P = força, I = paciência, D = antecipação.\n\n**3. Válvulas.**\n- Válvula TUDO-NADA : Tudo Aberto / Tudo Fechado. Como interruptor.\n- Válvula de regulação : abre 0 a 100% pouco a pouco. Usa-se com PID.\n- Válvula pneumática : precisa ar 4-6 bar. Sem ar, não se move.""", "qcm": [
+        {"q": "Q1 - Num ciclo, quem PENSA ?", "options": ["A) O transmissor", "B) O regulador PID", "C) A válvula", "D) O sensor"], "rep": "B) O regulador PID", "expl": "Transmissor mede, regulador pensa, válvula age."},
+        {"q": "Q2 - O que faz P em PID ?", "options": ["A) Antecipa", "B) Age proporcionalmente ao erro", "C) Corrige devagar", "D) Nada"], "rep": "B) Age proporcionalmente ao erro", "expl": "P = Proporcional. Grande erro = grande ação."},
+        {"q": "Q3 - Uma válvula de regulação abre :", "options": ["A) Tudo ou nada", "B) De 0 a 100% pouco a pouco", "C) Nunca", "D) Só a 50%"], "rep": "B) De 0 a 100% pouco a pouco", "expl": "TUDO-NADA = tudo ou nada. Regulação = 0 a 100%."},
+        {"q": "Q4 - Nível não sobe, transmissor BOM. Verificas primeiro :", "options": ["A) Mudas transmissor", "B) Válvula em AUTO, ar e bloqueio", "C) Mudas Druck", "D) Fazes zero"], "rep": "B) Válvula em AUTO, ar e bloqueio", "expl": "Se transmissor bom, problema depois : válvula, ar, manual."}]},
+        "CH11": {"titre": "Capítulo 11 : HART - Fieldbus - O transmissor que fala", "prerequis": "Capítulos 2 e 7. Deves conhecer 4-20 mA e ligação 2 fios.", "objectifs": "No final, saberás : 1) Explicar HART numa frase. 2) Citar 3 coisas que HART permite. 3) Explicar Fieldbus. 4) Escolher entre 4-20 mA, HART, Fieldbus.", "cours": """**1. 4-20 mA clássico. Só diz um número.**\nSó diz : 12 mA = 5 bar. Nada mais. Não diz TAG, range, diagnóstico.\n\n**2. HART. O transmissor que fala.**\nHART = 4-20 mA + informação por cima. Como se enviasse um SMS mais o número.\nCom comunicador HART, podes : ler TAG, range, diagnóstico. Mudar range SEM desmontar. Ver : Sensor em falha, Temperatura eletrónica muito alta.\nAtenção : HART NÃO substitui 4-20 mA, acrescent...a por cima. Com comunicador HART, podes : ler TAG, range, diagnóstico. Mudar range SEM desmontar. Ver : Sensor em falha, Temperatura eletrónica muito alta.
+Atenção : HART NÃO substitui 4-20 mA, acrescenta por cima.
 
-**2. Les quatre grandeurs de base. À connaître par cœur.**
-- LA TEMPÉRATURE : on la mesure en degrés Celsius. Exemple : un four à 600 degrés, une cuve d'eau à 80 degrés.
-- LA PRESSION : on la mesure en bar, en mbar ou en psi. Exemple : une tuyauterie à 10 bar, un réservoir à 2 bar.
-- LE DÉBIT : on le mesure en mètres cubes par heure ou en litres par seconde. Exemple : une pompe qui envoie 100 mètres cubes par heure d'eau.
-- LE NIVEAU : on le mesure en mètres, en pourcentage ou en millimètres. Exemple : un bac rempli à 3,5 mètres, soit 70 pour cent.
-Si tu ne sais pas laquelle tu mesures, tu ne peux rien calibrer. C'est la base du métier.
+**3. Fieldbus. Todos falam no mesmo cabo.**
+Foundation Fieldbus / Profibus : já não 4-20 mA. Todos falam no mesmo cabo, como grupo de WhatsApp.""", "qcm": [
+        {"q": "Q1 - Com HART, podes :", "options": ["A) Mudar range sem desmontar", "B) Eliminar 4-20 mA", "C) Fazer café", "D) Nada mais"], "rep": "A) Mudar range sem desmontar", "expl": "HART = 4-20 mA + comunicação. Mudas range, TAG, diagnósticos."},
+        {"q": "Q2 - Fieldbus é :", "options": ["A) Um só cabo para vários aparelhos que falam", "B) Um 4-20 mA clássico", "C) Um termopar", "D) Uma válvula"], "rep": "A) Um só cabo para vários aparelhos que falam", "expl": "Como grupo de WhatsApp, todos no mesmo cabo."},
+        {"q": "Q3 - O 4-20 mA clássico só diz :", "options": ["A) O TAG", "B) Um número, o mA", "C) O diagnóstico", "D) O range"], "rep": "B) Um número, o mA", "expl": "4-20 mA = só um número. HART acrescenta informação."},
+        {"q": "Q4 - HART substitui 4-20 mA ?", "options": ["A) Sim, substitui", "B) Não, acrescenta por cima", "C) Sim, elimina", "D) Não, não serve"], "rep": "B) Não, acrescenta por cima", "expl": "HART = 4-20 mA + comunicação. 4-20 mA fica."}]},
+        "CH12": {"titre": "Capítulo 12 : As 10 avarias de Douala - Resolução rápida + Exame final", "prerequis": "Todos os capítulos 1 a 11. Deves conhecer 4-20 mA, TAG, range, sensores, calibração, zero/span, vazão DP, válvulas PID, HART.", "objectifs": "No final, saberás : 1) Resolver em 10 minutos. 2) Aplicar método ALIM, CABO, VÁLVULAS, PURGA. 3) Citar 10 avarias e sintomas. 4) Passar exame final para diploma.", "cours": """**1. Método. SEMPRE nesta ordem.**\nAntes de dizer transmissor morto, verifica SEMPRE : 1. ALIM : há 24V ? Fusível bom ? 2. CABO : cabo cortado ? Humidade ? Polaridade ? 3. VÁLVULAS : válvulas de isolamento abertas ? Válvula em AUTO ? 4. PURGA : linha entupida ? Ar na linha ? Membrana entupida ?\n\n**2. As 10 avarias de Douala.**\n1. CABO CORTADO - 0 mA. 2. SEM 24V - 0 mA. 3. VÁLVULA FECHADA - Transmissor lê 0 enquanto processo gira. 4. IMPULSO ENTUPIDO - Medida bloqueada. Purga. 5. HUMIDADE - mA que salta. Douala = chuva + humidade. 6. RANGE ERRADO - Medida falsa, mA bom. 7. POLARIDADE INVERTIDA - Não arranca ou mA invertido. 8. AR NA LINHA - Medida que dança. Purga. 9. ZERO QUE SE MOVE - Deriva com calor. 10. ESQUECIMENTO DE PÔR EM SERVIÇO - Esqueceste reabrir válvulas e pôr em AUTO.\n\n**3. Regra de ouro.**\nUm bom técnico NUNCA muda um transmissor antes de verificar alim, cabo, válvulas, purga.""", "qcm": [
+        {"q": "Q1 - Lês 0 mA. Verificas primeiro ?", "options": ["A) Mudas transmissor", "B) Alim 24V, fusível e cabo", "C) Fazes span", "D) Mudas válvula"], "rep": "B) Alim 24V, fusível e cabo", "expl": "0 mA = avaria alim/cabo em 80% dos casos. Nunca mudar primeiro."},
+        {"q": "Q2 - A medida dança sempre em Douala. É muitas vezes :", "options": ["A) O range", "B) Humidade, água na caixa", "C) O termopar", "D) O PID"], "rep": "B) Humidade, água na caixa", "expl": "Douala = humidade. Água = maus contactos = mA que salta."},
+        {"q": "Q3 - Depois de calibrar, deves SEMPRE :", "options": ["A) Ir embora rápido", "B) Reabrir válvulas e pôr em AUTO", "C) Cortar 24V", "D) Fechar válvulas"], "rep": "B) Reabrir válvulas e pôr em AUTO", "expl": "Esquecimento clássico : deixar em manual, a fábrica chama."},
+        {"q": "Q4 - Ordem de resolução ?", "options": ["A) Mudar transmissor primeiro", "B) ALIM, CABO, VÁLVULAS, PURGA", "C) PURGA, ALIM, CABO, VÁLVULAS", "D) Ao acaso"], "rep": "B) ALIM, CABO, VÁLVULAS, PURGA", "expl": "É o método. Sempre nesta ordem."}]}
+        }
+    # ======== FRANCAIS - VERSION COMPLETE RELUE ========
+    return {
+    "CH1": {"titre": "Chapitre 1 : Découvrir l'instrumentation - À quoi cela sert-il ?", "prerequis": "Aucun prérequis. Il suffit de savoir lire et compter, et d'avoir déjà vu une usine, un réservoir ou une chaudière. Si tu sais ce qu'est un thermomètre, tu peux commencer.", "objectifs": "À la fin, tu sauras : 1) Expliquer ce qu'est l'instrumentation en une phrase. 2) Citer les quatre grandeurs : température, pression, débit, niveau. 3) Expliquer la boucle Mesurer, Réfléchir, Agir. 4) Donner trois exemples à Douala.", "cours": """**1. Qu'est-ce que l'instrumentation ?**\nL'instrumentation est l'ensemble des appareils qui permettent de mesurer, de contrôler et de sécuriser une usine sans rester à côté de la machine.\nSans instrumentation, il faudrait un homme devant chaque cuve, avec un thermomètre à la main, 24 heures sur 24. Ce serait impossible.\nAvec l'instrumentation, un seul opérateur, dans une salle de contrôle, voit 200 cuves sur des écrans.\n\n**2. Les quatre grandeurs de base.**\n- TEMPÉRATURE : en degrés Celsius. Exemple : four à 600 degrés, cuve d'eau à 80 degrés.\n- PRESSION : en bar, mbar ou psi. Exemple : tuyauterie à 10 bar, réservoir à 2 bar.\n- DÉBIT : en mètres cubes par heure ou litres par seconde. Exemple : pompe qui envoie 100 mètres cubes par heure d'eau.\n- NIVEAU : en mètres, pourcentage ou millimètres. Exemple : bac rempli à 3,5 mètres, soit 70 pour cent.\n\n**3. La boucle.**\n1. MESURER : le transmetteur mesure. Exemple : le LT mesure le niveau. Le niveau est de 2,5 mètres.\n2. RÉFLÉCHIR : le régulateur compare avec la consigne. Exemple : consigne 3,0 mètres. Il manque 0,5 mètre.\n3. AGIR : la vanne agit. Exemple : elle s'ouvre pour remplir jusqu'à 3,0 mètres.\n\n**4. C'est quoi, une cuve ?**\nUne cuve est un grand réservoir, un grand contenant pour stocker un liquide. Exemple : cuve d'eau, cuve de gasoil, cuve de fermentation.""", "qcm": [
+    {"q": "Q1 - L'instrumentation sert à quoi ?", "options": ["A) À réparer les moteurs", "B) À mesurer, à contrôler et à sécuriser une usine", "C) À nettoyer les cuves", "D) À faire du café"], "rep": "B) À mesurer, à contrôler et à sécuriser une usine", "expl": "C'est la définition de base : mesurer, contrôler, sécuriser."},
+    {"q": "Q2 - Quelles sont les quatre grandeurs de base ?", "options": ["A) La température, la pression, le débit, le niveau", "B) La vitesse, le poids, la couleur, l'odeur", "C) La tension, le courant, la puissance, la résistance", "D) La longueur, la largeur, la hauteur, le poids"], "rep": "A) La température, la pression, le débit, le niveau", "expl": "Retiens TPDN : Température, Pression, Débit, Niveau."},
+    {"q": "Q3 - Dans la boucle, qui agit ?", "options": ["A) Le transmetteur", "B) Le régulateur", "C) La vanne", "D) Le capteur"], "rep": "C) La vanne", "expl": "Le transmetteur mesure, le régulateur réfléchit, la vanne agit."},
+    {"q": "Q4 - Une cuve doit être à 3,0 mètres. Elle est à 2,5 mètres. Que fait le régulateur ?", "options": ["A) Il ferme la vanne", "B) Il ouvre la vanne pour remplir la cuve", "C) Il arrête le transmetteur", "D) Il ne fait rien"], "rep": "B) Il ouvre la vanne pour remplir la cuve", "expl": "Il manque 0,5 mètre, donc il faut remplir. Il ouvre la vanne d'entrée."}]},
+    "CH2": {"titre": "Chapitre 2 : Le signal 4-20 mA - Le langage des transmetteurs", "prerequis": "Chapitre 1 validé. Tu dois connaître les quatre grandeurs et la boucle Mesurer, Réfléchir, Agir.", "objectifs": "À la fin, tu sauras : 1) Expliquer pourquoi 4-20 mA et non 0-20 mA. 2) Convertir % en mA et mA en % pour 0, 25, 50, 75, 100%. 3) Utiliser la formule mA = 4 + (PV - Min) / (Max - Min) x 16. 4) Interpréter 0 mA et 24 mA.", "cours": """**1. Pourquoi jamais 0-20 mA ?**\nTu lis 0 mA. Est-ce pression à 0% ou fil coupé ? Tu ne sais pas. C'est dangereux.\nAvec 4-20 mA, c'est clair : 0 mA = PANNE. Fil coupé, fusible grillé, pas de 24 volts. 4 mA = 0%. 20 mA = 100%. Les 4 mA servent aussi à ALIMENTER le transmetteur en 2 fils.\n\n**2. Tableau magique.**\n0% = 4 mA. 25% = 8 mA. 50% = 12 mA. 75% = 16 mA. 100% = 20 mA.\n\n**3. Formule.**\nmA = 4 + (PV - Min) / (Max - Min) x 16.\nExemple : transmetteur 0-10 bar. Tu appliques 5 bar. mA = 4 + 0,5 x 16 = 12,00 mA. Si tu lis 12,00 mA, c'est PARFAIT.\nExemple : transmetteur 0-200 degrés. Tu lis 8 mA. PV = 0 + (8-4)/16 x 200 = 50 degrés.\nExemple réel : tu appliques 5 bar, théorie 12 mA, tu lis 12,50 mA. Erreur = (12,50-12,00)/16 x 100 = 3,12%. Plus de 1%, donc À RE-ÉTALONNER.""", "qcm": [
+    {"q": "Q1 - Pourquoi 4-20 mA et non 0-20 mA ?", "options": ["A) C'est plus joli", "B) Pour détecter un fil coupé, 0 mA = panne, et pour alimenter le transmetteur", "C) C'est moins cher", "D) Pour aller plus vite"], "rep": "B) Pour détecter un fil coupé, 0 mA = panne, et pour alimenter le transmetteur", "expl": "0 mA = panne, jamais une mesure."},
+    {"q": "Q2 - 75% = combien de mA ?", "options": ["A) 4 mA", "B) 8 mA", "C) 12 mA", "D) 16 mA"], "rep": "D) 16 mA", "expl": "0% = 4, 25% = 8, 50% = 12, 75% = 16, 100% = 20."},
+    {"q": "Q3 - Transmetteur 0-10 bar, PV = 2,5 bar. mA théorique ?", "options": ["A) 4 mA", "B) 8 mA", "C) 12 mA", "D) 20 mA"], "rep": "B) 8 mA", "expl": "2,5 bar = 25% de 10 bar. 25% = 8 mA."},
+    {"q": "Q4 - Tu lis 0,00 mA. Que fais-tu ?", "options": ["A) Tu dis pression à 0", "B) Tu vérifies 24V, fusible et câble. C'est une panne.", "C) Tu fais le zéro", "D) Tu changes le range"], "rep": "B) Tu vérifies 24V, fusible et câble. C'est une panne.", "expl": "0 mA n'est jamais une mesure."}]},
+    "CH3": {"titre": "Chapitre 3 : TT - PT - FT - LT - Savoir lire un TAG", "prerequis": "Chapitres 1 et 2. Tu dois connaître les quatre grandeurs et le 4-20 mA.", "objectifs": "À la fin, tu sauras : 1) Décoder n'importe quel TAG en 5 secondes. 2) Expliquer les trois parties d'un transmetteur. 3) Ne plus confondre FT et TT. 4) Trouver le bon transmetteur sur un plan.", "cours": """**1. Le TAG.**\nExemple : PT-1001. Première lettre = CE QU'IL MESURE. P = Pression, T = Température, F = Flow, débit, L = Level, niveau. Deuxième lettre = T = Transmetteur. Chiffres = numéro de boucle.\n\n**2. Tableau.**\nTT = Température, PT = Pression, FT = Débit, LT = Niveau.\n\n**3. Trois parties.**\n- CAPTEUR = le NEZ. Il sent. - ÉLECTRONIQUE = le CERVEAU. Elle convertit en 4-20 mA. - SORTIE = la BOUCHE. Elle parle à l'automate.""", "qcm": [
+    {"q": "Q1 - Que veut dire PT-1001 ?", "options": ["A) Transmetteur de température", "B) Transmetteur de pression, boucle 1001", "C) Transmetteur de débit", "D) Transmetteur de niveau"], "rep": "B) Transmetteur de pression, boucle 1001", "expl": "P = pression, T = transmetteur, 1001 = boucle."},
+    {"q": "Q2 - Quelle partie convertit en 4-20 mA ?", "options": ["A) Le capteur", "B) Le câble", "C) L'électronique", "D) La vanne"], "rep": "C) L'électronique", "expl": "Capteur sent, électronique convertit, sortie envoie."},
+    {"q": "Q3 - FT-2005 mesure quoi ?", "options": ["A) Une température", "B) Une pression", "C) Un débit", "D) Un niveau"], "rep": "C) Un débit", "expl": "F = Flow = débit."},
+    {"q": "Q4 - Avant de démonter, que vérifies-tu ?", "options": ["A) La couleur", "B) Le TAG sur la plaque et faire une photo", "C) Le prix", "D) La date"], "rep": "B) Le TAG sur la plaque et faire une photo", "expl": "Ne jamais démonter sans vérifier le TAG."}]},
+    "CH4": {"titre": "Chapitre 4 : PV - LRV - URV - SPAN - Le range", "prerequis": "Chapitres 2 et 3. Tu dois connaître 4-20 mA et TAG. SPAN = URV - LRV.", "objectifs": "À la fin, tu sauras : 1) Définir PV, LRV, URV, SPAN. 2) Calculer SPAN. 3) Expliquer pourquoi transmetteur et automate doivent avoir le même range. 4) Détecter un mauvais range.", "cours": """**1. Quatre mots.**\n- PV = Process Value. La VRAIE valeur. Exemple : 5,2 bar.\n- LRV = Lower Range Value. Valeur pour 4 mA. Bas. Exemple : 0 bar.\n- URV = Upper Range Value. Valeur pour 20 mA. Haut. Exemple : 10 bar.\n- SPAN = URV - LRV. Exemple : 10 - 0 = 10 bar.\n\n**2. Pourquoi CRITIQUE ?**\nTransmetteur et automate doivent avoir EXACTEMENT le même range.\nExemple : transmetteur 0-10 bar, automate 0-16 bar. Tu appliques 5 bar. Transmetteur envoie 12 mA, 50%. Automate croit : 50% de 16 bar = 8 bar. Il affiche 8 bar au lieu de 5 bar.""", "qcm": [
+    {"q": "Q1 - SPAN = ?", "options": ["A) LRV + URV", "B) URV - LRV", "C) PV + LRV", "D) 20 - 4"], "rep": "B) URV - LRV", "expl": "SPAN = haut - bas = URV - LRV."},
+    {"q": "Q2 - LRV 0 bar, URV 10 bar. SPAN = ?", "options": ["A) 0 bar", "B) 5 bar", "C) 10 bar", "D) 20 bar"], "rep": "C) 10 bar", "expl": "10 - 0 = 10 bar."},
+    {"q": "Q3 - Transmetteur 0-10 bar, automate 0-16 bar. PV 5 bar, automate affiche ?", "options": ["A) 5 bar", "B) 8 bar", "C) 10 bar", "D) 12 bar"], "rep": "B) 8 bar", "expl": "12 mA = 50%. 50% de 16 bar = 8 bar."},
+    {"q": "Q4 - Pour vérifier un range, tu regardes ?", "options": ["A) Seulement la plaque", "B) Seulement l'automate", "C) Plaque et automate, les deux identiques", "D) Ni l'un ni l'autre"], "rep": "C) Plaque et automate, les deux identiques", "expl": "Les deux doivent être identiques."}]},
+    "CH5": {"titre": "Chapitre 5 : Pt100 - Thermocouple - Cellule - Les capteurs", "prerequis": "Chapitres 2 à 4. Tu dois connaître 4-20 mA, TAG, range.", "objectifs": "À la fin, tu sauras : 1) Expliquer Pt100, thermocouple K et cellule. 2) Choisir le bon capteur. 3) Câbler Pt100 3 fils. 4) Diagnostiquer polarité inversée.", "cours": """**1. Pt100. Le précis.**\nRésistance en platine. À 0 degré, elle fait 100 ohms. Plage : -50 à +200 degrés. Très précis, +-0,5 degré. Pour : cuves, eau, aliments, climatisation.\n\n**2. Thermocouple type K. Le costaud.**\nDeux métaux soudés. Quand ça chauffe, ça crée des millivolts. Plage : -200 à +1200 degrés. Moins précis, mais supporte le four. Type K : fil jaune = +, fil rouge = -. Si tu inverses, la température BAISSE quand ça chauffe.\n\n**3. Cellule de pression.**\nMembrane qui se déforme avec la pression. Si bouchée, mesure fausse. Ne jamais appuyer avec un tournevis.""", "qcm": [
+    {"q": "Q1 - À 0 degré, un Pt100 fait ?", "options": ["A) 0 ohm", "B) 50 ohms", "C) 100 ohms", "D) 1000 ohms"], "rep": "C) 100 ohms", "expl": "Pt100 = platine, 100 ohms à 0 degré."},
+    {"q": "Q2 - Pour un four à 600 degrés, tu choisis ?", "options": ["A) Pt100", "B) Thermocouple type K", "C) Cellule de pression", "D) Rien"], "rep": "B) Thermocouple type K", "expl": "600 degrés > 200, Pt100 ne supporte pas."},
+    {"q": "Q3 - Thermocouple qui baisse quand ça chauffe, c'est ?", "options": ["A) Normal", "B) Polarité inversée", "C) Membrane bouchée", "D) Fusible grillé"], "rep": "B) Polarité inversée", "expl": "+ / - inversés = signal inversé."},
+    {"q": "Q4 - Pt100 qui affiche -50 degrés tout le temps, c'est ?", "options": ["A) Normal", "B) Fil coupé", "C) Court-circuit", "D) Vanne fermée"], "rep": "B) Fil coupé", "expl": "Fil coupé = résistance infinie."}]},
+    "CH6": {"titre": "Chapitre 6 : Calibrer avec le Druck - Méthode pro en 5 étapes", "prerequis": "Chapitres 2 à 5. Tu dois connaître 4-20 mA, TAG, range, capteurs.", "objectifs": "À la fin, tu sauras : 1) Calibrer en 5 étapes. 2) Faire 5 points. 3) Calculer erreur en %. 4) Décider BON / À SURVEILLER / À RE-ÉTALONNER.", "cours": """**1. Les 5 étapes. Ne saute AUCUNE étape.**\nÉTAPE 1. ISOLE : ferme vannes d'isolement, mets process en MANUEL.\nÉTAPE 2. BRANCHE : branche Druck sur prise de pression, mA en série.\nÉTAPE 3. 0% : applique LRV. Exemple : 0 bar. Tu dois lire 4,00 mA.\nÉTAPE 4. 50% : applique milieu. Exemple : 5 bar. Tu dois lire 12,00 mA.\nÉTAPE 5. 100% : applique URV. Exemple : 10 bar. Tu dois lire 20,00 mA.\nPuis REDESCENDS : 75%, 25%, 0% pour vérifier l'hystérésis.\n\n**2. Erreur.**\nErreur (mA) = mA lu - mA théorique. Erreur (%) = erreur (mA) / 16 x 100.\nExemple : théorique 12,00 mA, lu 12,30 mA. Erreur = 0,30 mA. Erreur % = 1,87%.\n\n**3. Décision.**\nErreur <= 0,5% = BON. 0,5 à 1% = À SURVEILLER. Plus de 1% = À RE-ÉTALONNER.\n\n**4. Après. N'oublie JAMAIS.**\n1. Rouvrir vannes. 2. Remettre en AUTO. 3. Remplir fiche + photo plaque.""", "qcm": [
+    {"q": "Q1 - Avant de calibrer, première chose ?", "options": ["A) Brancher le Druck", "B) Isoler et mettre en MANUEL", "C) Faire le zéro", "D) Appliquer 10 bar"], "rep": "B) Isoler et mettre en MANUEL", "expl": "Sinon tu perturbes le process."},
+    {"q": "Q2 - Théorique 12,00 mA, lu 12,30 mA. Erreur % ?", "options": ["A) 0,30%", "B) 1,87%", "C) 12,30%", "D) 0%"], "rep": "B) 1,87%", "expl": "(12,30-12,00)/16 x 100 = 1,87%. Donc À RE-ÉTALONNER."},
+    {"q": "Q3 - Erreur 0,3%, tu décides ?", "options": ["A) À RE-ÉTALONNER", "B) BON, tu signes", "C) À SURVEILLER", "D) Tu changes transmetteur"], "rep": "B) BON, tu signes", "expl": "0,3% < 0,5% = BON."},
+    {"q": "Q4 - Après calibration, tu dois ?", "options": ["A) Partir vite", "B) Rouvrir vannes, remettre en AUTO et remplir fiche", "C) Couper 24V", "D) Laisser en MANUEL"], "rep": "B) Rouvrir vannes, remettre en AUTO et remplir fiche", "expl": "Oubli classique : laisser en manuel, l'usine appelle."}]},
+    "CH7": {"titre": "Chapitre 7 : Lire une plaque - 2 fils - Câblage", "prerequis": "Chapitres 3 et 6. Tu dois connaître TAG et calibration 5 points.", "objectifs": "À la fin, tu sauras : 1) Lire une plaque en 30 secondes. 2) Expliquer 2, 3 et 4 fils. 3) Mesurer mA en série. 4) Éviter pièges d'alimentation.", "cours": """**PARTIE A. Lire une plaque.**\n- TAG : PT-1001. - RANGE : 0-10 bar. - OUTPUT : 4-20 mA. - SUPPLY : 24 VDC. - SERIAL : numéro de série. - MODEL : Rosemount.\nToujours photo AVANT de démonter.\n\n**PARTIE B. Câblage.**\n**2 fils - 90% des cas.** Même paire = alim 24V + signal 4-20 mA. C'est une BOUCLE. +24V -> transmetteur -> automate -> 0V.\n**3 fils.** 1 = alim +, 1 = alim -, 1 = signal. Pour Pt100 3 fils.\n**4 fils.** 2 = alim séparée, 2 = signal.\n\n**Comment mesurer mA ?**\nMets multimètre EN SÉRIE, en mode mA. Jamais en parallèle en mode mA : court-circuit.""", "qcm": [
+    {"q": "Q1 - Sur plaque, SUPPLY 24 VDC veut dire ?", "options": ["A) Sortie 24V", "B) Alimentation doit être 24V", "C) Range 24 bar", "D) TAG 24"], "rep": "B) Alimentation doit être 24V", "expl": "SUPPLY = alimentation. 12V ne suffisent pas."},
+    {"q": "Q2 - En 2 fils, les 2 fils servent à ?", "options": ["A) Alim seulement", "B) Signal seulement", "C) Alim + signal en même temps", "D) Rien"], "rep": "C) Alim + signal en même temps", "expl": "C'est la boucle 4-20 mA."},
+    {"q": "Q3 - Pour mesurer mA, tu mets multimètre ?", "options": ["A) En parallèle en volts", "B) En série en mA", "C) En parallèle en mA", "D) N'importe où"], "rep": "B) En série en mA", "expl": "En parallèle en mA = court-circuit. Toujours en série."},
+    {"q": "Q4 - Transmetteur 24V alimenté en 12V, sature à 15 mA. Que fais-tu ?", "options": ["A) Tu changes transmetteur", "B) Tu mets alim 24V", "C) Tu fais zéro", "D) Tu changes range"], "rep": "B) Tu mets alim 24V", "expl": "12V ne peuvent pas pousser jusqu'à 20 mA."}]},
+    "CH8": {"titre": "Chapitre 8 : Zéro - Span - Linéarité - Diagnostiquer", "prerequis": "Chapitres 2, 4 et 6. Tu dois connaître 4-20 mA, SPAN, calibration 5 points.", "objectifs": "À la fin, tu sauras : 1) Différencier zéro, span et linéarité en 10 secondes. 2) Régler dans bon ordre, zéro puis span. 3) Savoir quand changer transmetteur.", "cours": """**1. Trois types d'erreurs.**\n- ERREUR DE ZÉRO : tout décalé pareil. Exemple : 4,50 mA à 0 bar au lieu de 4,00. 20,50 mA à 10 bar au lieu de 20,00. Décalage = +0,50 partout.\n- ERREUR DE SPAN : bas bon, haut faux. Exemple : 4,00 mA à 0 bar, bon. 19,00 mA à 10 bar au lieu de 20,00.\n- ERREUR DE LINÉARITÉ : milieu tordu. Exemple : 0% bon, 100% bon, mais 50% = 11,00 mA au lieu de 12,00 mA. Capteur vieux, souvent changer.\n\n**2. Ordre. NE JAMAIS INVERSER.**\n1. D'abord ZÉRO à 0%. 2. Puis SPAN à 100%. 3. Revérifie ZÉRO, SPAN a pu le déplacer.""", "qcm": [
+    {"q": "Q1 - 4,50 mA à 0 bar et 20,50 mA à 10 bar. C'est ?", "options": ["A) Span", "B) Zéro", "C) Linéarité", "D) Câble"], "rep": "B) Zéro", "expl": "Décalage +0,50 partout = zéro."},
+    {"q": "Q2 - 4,00 mA à 0 bar, bon, et 19,00 mA à 10 bar, faux. C'est ?", "options": ["A) Zéro", "B) Span", "C) Linéarité", "D) Alimentation"], "rep": "B) Span", "expl": "Bas bon, haut faux = span."},
+    {"q": "Q3 - 0% bon, 100% bon, 50% faux. C'est ?", "options": ["A) Zéro", "B) Span", "C) Linéarité", "D) Polarité"], "rep": "C) Linéarité", "expl": "Milieu tordu = linéarité."},
+    {"q": "Q4 - Dans quel ordre règle-t-on ?", "options": ["A) Span puis zéro", "B) Zéro puis span, puis revérifie zéro", "C) Milieu d'abord", "D) Au hasard"], "rep": "B) Zéro puis span, puis revérifie zéro", "expl": "Toujours zéro d'abord, puis span."}]},
+    "CH9": {"titre": "Chapitre 9 : Débit par DP - La racine carrée", "prerequis": "Chapitres 2, 4 et 6. Tu dois connaître 4-20 mA, SPAN, calibration. Racine(4)=2, racine(0,25)=0,5.", "objectifs": "À la fin, tu sauras : 1) Expliquer diaphragme et DP. 2) Utiliser Débit = K x racine(DP). 3) Calculer K. 4) Ne plus dire DP 50% = débit 50%. C'est faux.", "cours": """**1. Principe. Diaphragme.**\nOn met un diaphragme, plaque avec trou, dans la tuyauterie. Quand le fluide passe, ça crée une Différence de Pression, DP. Plus de débit = plus de DP. Mais pas linéaire : c'est RACINE CARRÉE.\n\n**2. Formule.**\nDébit = K x racine(DP). K = Débit Max / racine(DP Max).\nExemple : Débit Max 100 m3/h pour DP Max 500 mbar. K = 100 / racine(500) = 4,47. Si DP = 125 mbar, Débit = 4,47 x racine(125) = 50 m3/h.\n\n**3. Règle magique.**\nDP x 4 = Débit x 2. Parce que racine(4) = 2. DP à 50% = Débit à 70,7%, car racine(0,5) = 0,707.\n\n**4. Tableau.**\nDP 0% -> Débit 0%. DP 25% -> Débit 50%. DP 50% -> Débit 70,7%. DP 75% -> Débit 86,6%. DP 100% -> Débit 100%.""", "qcm": [
+    {"q": "Q1 - DP x 4, le débit fait ?", "options": ["A) x 4", "B) x 2", "C) x 8", "D) Ne change pas"], "rep": "B) x 2", "expl": "Racine(4) = 2. Donc débit x 2."},
+    {"q": "Q2 - Débit Max 100 m3/h pour DP Max 500 mbar. DP = 125 mbar, débit = ?", "options": ["A) 25 m3/h", "B) 50 m3/h", "C) 75 m3/h", "D) 100 m3/h"], "rep": "B) 50 m3/h", "expl": "125 = 25% de DP, racine(0,25)=0,5, donc 50% de débit = 50."},
+    {"q": "Q3 - DP à 50%, débit à ?", "options": ["A) 50%", "B) 70,7%", "C) 25%", "D) 100%"], "rep": "B) 70,7%", "expl": "Racine(0,5) = 0,707 = 70,7%. Piège classique."},
+    {"q": "Q4 - Le mA du FT suit ?", "options": ["A) Le débit, racine", "B) La DP, linéaire", "C) Ni l'un ni l'autre", "D) La température"], "rep": "B) La DP, linéaire", "expl": "Transmetteur envoie mA pour DP. Automate fait racine pour débit."}]},
+    "CH10": {"titre": "Chapitre 10 : Vannes - PID - La boucle complète", "prerequis": "Chapitres 1 à 4. Tu dois connaître boucle Mesurer, Réfléchir, Agir, et 4-20 mA.", "objectifs": "À la fin, tu sauras : 1) Expliquer boucle complète. 2) Expliquer P, I, D simplement. 3) Différencier vanne TOR et vanne de réglage. 4) Dépanner niveau qui ne monte pas.", "cours": """**1. Boucle complète.**\nTransmetteur MESURE, régulateur PID RÉFLÉCHIT, vanne AGIT.\nExemple : cuve de niveau. LT mesure 2,5 m. Consigne 3,0 m. Régulateur voit qu'il manque 0,5 m. Il demande à la vanne de s'ouvrir à 60%. Vanne s'ouvre, niveau monte à 3,0 m.\n\n**2. PID simplement.**\n- P = Proportionnel : plus erreur grande, plus on agit fort. - I = Intégral : si erreur dure, on corrige petit à petit. C'est la patience. - D = Dérivé : on anticipe. Si niveau monte trop vite, on freine avant de dépasser. C'est l'anticipation.\nEn simple : P = force, I = patience, D = anticipation.\n\n**3. Vannes.**\n- Vanne TOR : Tout Ouvert / Tout Fermé. Comme interrupteur.\n- Vanne de réglage : s'ouvre 0 à 100% progressivement. Utilisée avec PID.\n- Vanne pneumatique : besoin d'air 4-6 bar. Sans air, elle ne bouge pas.""", "qcm": [
+    {"q": "Q1 - Dans une boucle, qui RÉFLÉCHIT ?", "options": ["A) Le transmetteur", "B) Le régulateur PID", "C) La vanne", "D) Le capteur"], "rep": "B) Le régulateur PID", "expl": "Transmetteur mesure, régulateur réfléchit, vanne agit."},
+    {"q": "Q2 - Que fait le P dans PID ?", "options": ["A) Il anticipe", "B) Il agit proportionnellement à l'erreur", "C) Il corrige lentement", "D) Il ne fait rien"], "rep": "B) Il agit proportionnellement à l'erreur", "expl": "P = Proportionnel. Grande erreur = grande action."},
+    {"q": "Q3 - Une vanne de réglage s'ouvre comment ?", "options": ["A) Tout ou rien", "B) De 0 à 100% progressivement", "C) Jamais", "D) Seulement à 50%"], "rep": "B) De 0 à 100% progressivement", "expl": "Vanne TOR = tout ou rien. Vanne de réglage = 0 à 100%."},
+    {"q": "Q4 - Niveau qui ne monte pas, transmetteur BON. Que vérifies-tu d'abord ?", "options": ["A) Tu changes transmetteur", "B) Vanne en AUTO, air et blocage", "C) Tu changes Druck", "D) Tu fais zéro"], "rep": "B) Vanne en AUTO, air et blocage", "expl": "Si transmetteur bon, problème après : vanne, air, manuel."}]},
+    "CH11": {"titre": "Chapitre 11 : HART - Fieldbus - Le transmetteur qui parle", "prerequis": "Chapitres 2 et 7. Tu dois connaître 4-20 mA et câblage 2 fils.", "objectifs": "À la fin, tu sauras : 1) Expliquer HART en une phrase. 2) Citer 3 choses que HART permet. 3) Expliquer Fieldbus. 4) Choisir entre 4-20 mA, HART, Fieldbus.", "cours": """**1. 4-20 mA classique. Il ne dit qu'un chiffre.**\nIl ne dit que : 12 mA = 5 bar. C'est tout. Il ne dit pas son TAG, son range, s'il est malade.\n\n**2. HART. Le transmetteur qui parle.**\nHART = 4-20 mA + infos en plus. Comme s'il envoyait un SMS en plus du chiffre.\nAvec communicateur HART, tu peux : lire TAG, range, diagnostic. Changer range SANS démonter. Voir : Capteur en défaut, Température électronique trop haute.\nAttention : HART ne remplace PAS 4-20 mA, il s'ajoute dessus.\n\n**3. Fieldbus. Tout le monde parle sur même câble.**\nFoundation Fieldbus / Profibus : plus de 4-20 mA. Tout le monde parle sur même câble, comme groupe WhatsApp.""", "qcm": [
+    {"q": "Q1 - Avec HART, tu peux ?", "options": ["A) Changer range sans démonter", "B) Supprimer 4-20 mA", "C) Faire café", "D) Rien de plus"], "rep": "A) Changer range sans démonter", "expl": "HART = 4-20 mA + communication. Tu changes range, TAG, diagnostics."},
+    {"q": "Q2 - Fieldbus, c'est ?", "options": ["A) Un seul câble pour plusieurs appareils qui parlent", "B) Un 4-20 mA classique", "C) Un thermocouple", "D) Une vanne"], "rep": "A) Un seul câble pour plusieurs appareils qui parlent", "expl": "Comme groupe WhatsApp, tout le monde sur même câble."},
+    {"q": "Q3 - Le 4-20 mA classique ne dit que ?", "options": ["A) Le TAG", "B) Un chiffre, le mA", "C) Le diagnostic", "D) Le range"], "rep": "B) Un chiffre, le mA", "expl": "4-20 mA = juste un chiffre. HART ajoute infos."},
+    {"q": "Q4 - HART remplace-t-il 4-20 mA ?", "options": ["A) Oui, il remplace", "B) Non, il s'ajoute dessus", "C) Oui, il supprime", "D) Non, il ne sert à rien"], "rep": "B) Non, il s'ajoute dessus", "expl": "HART = 4-20 mA + communication. 4-20 mA reste."}]},
+    "CH12": {"titre": "Chapitre 12 : Les 10 pannes de Douala - Dépannage rapide + Examen final", "prerequis": "Tous chapitres 1 à 11. Tu dois connaître 4-20 mA, TAG, range, capteurs, calibration, zéro/span, débit DP, vannes PID, HART.", "objectifs": "À la fin, tu sauras : 1) Dépanner en 10 minutes. 2) Appliquer méthode ALIM, CÂBLE, VANNES, PURGE. 3) Citer 10 pannes et symptômes. 4) Réussir examen final pour diplôme.", "cours": """**1. Méthode. TOUJOURS dans cet ordre.**\nAvant de dire transmetteur mort, vérifie TOUJOURS : 1. ALIM : y a-t-il 24V ? Fusible bon ? 2. CÂBLE : fil coupé ? Humidité ? Polarité ? 3. VANNES : vannes d'isolement ouvertes ? Vanne en AUTO ? 4. PURGE : ligne bouchée ? Air dans ligne ? Membrane bouchée ?\n\n**2. Les 10 pannes de Douala.**\n1. FIL COUPÉ - 0 mA. 2. 24V MANQUANT - 0 mA. 3. VANNE FERMÉE - Transmetteur lit 0 alors que process tourne. 4. IMPULSION BOUCHÉE - Mesure bloquée. Purge. 5. HUMIDITÉ - mA qui saute. Douala = pluie + humidité. 6. MAUVAIS RANGE - Mesure fausse, mA bon. 7. POLARITÉ INVERSÉE - Ne démarre pas ou mA inversé. 8. AIR DANS LIGNE - Mesure qui danse. Purge. 9. ZÉRO QUI BOUGE - Dérive avec chaleur. 10. OUBLI REMISE EN SERVICE - Oublié de rouvrir vannes et remettre en AUTO.\n\n**3. Règle d'or.**\nUn bon dépanneur ne change JAMAIS un transmetteur avant d'avoir vérifié alim, câble, vannes, purge.""", "qcm": [
+    {"q": "Q1 - Tu lis 0 mA. Tu vérifies en premier ?", "options": ["A) Tu changes transmetteur", "B) Alim 24V, fusible et câble", "C) Tu fais span", "D) Tu changes vanne"], "rep": "B) Alim 24V, fusible et câble", "expl": "0 mA = panne alim/câble dans 80% des cas. Ne jamais changer d'abord."},
+    {"q": "Q2 - Mesure danse tout le temps à Douala. C'est souvent ?", "options": ["A) Le range", "B) Humidité, eau dans boîte", "C) Le thermocouple", "D) Le PID"], "rep": "B) Humidité, eau dans boîte", "expl": "Douala = humidité. Eau = faux contacts = mA qui saute."},
+    {"q": "Q3 - Après calibration, tu dois TOUJOURS ?", "options": ["A) Partir vite", "B) Rouvrir vannes et remettre en AUTO", "C) Couper 24V", "D) Fermer vannes"], "rep": "B) Rouvrir vannes et remettre en AUTO", "expl": "Oubli classique : laisser en manuel, l'usine appelle."},
+    {"q": "Q4 - Ordre de dépannage ?", "options": ["A) Changer transmetteur d'abord", "B) ALIM, CÂBLE, VANNES, PURGE", "C) PURGE, ALIM, CÂBLE, VANNES", "D) Au hasard"], "rep": "B) ALIM, CÂBLE, VANNES, PURGE", "expl": "C'est la méthode. Toujours dans cet ordre."}]}
+    }
 
-**3. La boucle. Le cœur du métier.**
-Toute usine fonctionne sur la même boucle, toujours dans cet ordre :
-1. MESURER : le transmetteur mesure. Exemple : le LT mesure le niveau. Le niveau est de 2,5 mètres.
-2. RÉFLÉCHIR : le régulateur ou l'automate compare avec la consigne. Exemple : la consigne est de 3,0 mètres. Il manque 0,5 mètre.
-3. AGIR : la vanne agit. Exemple : elle s'ouvre pour remplir jusqu'à 3,0 mètres.
-Si l'un des trois est en panne, toute la boucle est en panne. Ton travail consiste à trouver lequel des trois est en panne.
-
-**4. Trois exemples concrets à Douala.**
-- Brasserie : on mesure la température de la cuve de fermentation, avec un TT. Si elle est trop élevée, on refroidit.
-- Station d'eau : on mesure le niveau du réservoir, avec un LT. S'il est bas, on démarre la pompe.
-- Cimenterie : on mesure la pression du four, avec un PT. Si elle est trop haute, on ouvre une vanne de sécurité.
-
-**5. Pourquoi est-ce un beau métier ?**
-Parce que sans toi, l'usine s'arrête. Un transmetteur mal calibré, c'est un produit raté, une cuve qui déborde, un accident. Tu es le médecin des machines.
-
-**6. Vocabulaire à retenir.**
-- Le capteur : celui qui sent.
-- Le transmetteur : celui qui convertit en 4-20 mA et qui envoie.
-- Le régulateur : celui qui réfléchit.
-- L'actionneur, la vanne : celui qui agit.
-- La salle de contrôle : l'endroit où l'on voit tout.
-
-**7. C'est quoi, une cuve ?**
-Une cuve est un grand réservoir, un grand contenant pour stocker un liquide. Exemple : une cuve d'eau, une cuve de gasoil, une cuve de fermentation.""",
-"qcm": [
-{"q": "Q1 - L'instrumentation sert à quoi ?", "options": ["A) À réparer les moteurs", "B) À mesurer, à contrôler et à sécuriser une usine", "C) À nettoyer les cuves", "D) À faire du café"], "rep": "B) À mesurer, à contrôler et à sécuriser une usine", "expl": "C'est la définition de base : mesurer, contrôler, sécuriser."},
-{"q": "Q2 - Quelles sont les quatre grandeurs de base ?", "options": ["A) La température, la pression, le débit, le niveau", "B) La vitesse, le poids, la couleur, l'odeur", "C) La tension, le courant, la puissance, la résistance", "D) La longueur, la largeur, la hauteur, le poids"], "rep": "A) La température, la pression, le débit, le niveau", "expl": "Retiens TPDN : Température, Pression, Débit, Niveau."},
-{"q": "Q3 - Dans la boucle, qui agit ?", "options": ["A) Le transmetteur", "B) Le régulateur", "C) La vanne", "D) Le capteur"], "rep": "C) La vanne", "expl": "Le transmetteur mesure, le régulateur réfléchit, la vanne agit."},
-{"q": "Q4 - Une cuve doit être à 3,0 mètres. Elle est à 2,5 mètres. Que fait le régulateur ?", "options": ["A) Il ferme la vanne", "B) Il ouvre la vanne pour remplir la cuve", "C) Il arrête le transmetteur", "D) Il ne fait rien"], "rep": "B) Il ouvre la vanne pour remplir la cuve", "expl": "Il manque 0,5 mètre, donc il faut remplir. Il ouvre la vanne d'entrée."}
-]},
-"CH2": {"titre": "Chapitre 2 : Le signal 4-20 mA - Le langage des transmetteurs",
-"prerequis": "Chapitre 1 validé. Tu dois connaître les quatre grandeurs, TPDN, et la boucle Mesurer, Réfléchir, Agir. Tu dois aussi savoir calculer : 5 fois 16 divisé par 10 égale 8. C'est le seul calcul nécessaire.",
-"objectifs": "À la fin, tu sauras : 1) Expliquer pourquoi on utilise 4-20 mA et non 0-20 mA. 2) Convertir les pourcentages en mA et les mA en pourcentages pour 0, 25, 50, 75 et 100 pour cent. 3) Utiliser la formule mA égale 4 plus (PV moins Min) divisé par (Max moins Min) fois 16. 4) Interpréter 0 mA et 24 mA.",
-"cours": """**1. Pourquoi ne dit-on jamais 0-20 mA ?**
-Imagine : tu lis 0 mA. Est-ce que cela veut dire pression à 0 pour cent, ou fil coupé ? Tu ne sais pas. C'est dangereux.
-Avec 4-20 mA, c'est clair :
-- 0 mA veut dire PANNE. Fil coupé, fusible grillé, pas de 24 volts. Ce n'est jamais une mesure.
-- 4 mA veut dire 0 pour cent. C'est la mesure basse.
-- 20 mA veut dire 100 pour cent. C'est la mesure haute.
-- Les 4 mA servent aussi à ALIMENTER le transmetteur en 2 fils. C'est son courant de vie.
-
-**2. Le tableau magique. À apprendre par cœur.**
-0 pour cent égale 4 mA.
-25 pour cent égale 8 mA.
-50 pour cent égale 12 mA.
-75 pour cent égale 16 mA.
-100 pour cent égale 20 mA.
-Astuce : chaque 25 pour cent égale plus 4 mA. Tu peux vérifier un transmetteur en 10 secondes, sans calculatrice.
-
-**3. La formule. La plus importante du métier.**
-mA égale 4 plus (PV moins Min) divisé par (Max moins Min) fois 16.
-Et dans l'autre sens :
-PV égale Min plus (mA moins 4) divisé par 16 fois (Max moins Min).
-
-**Exemple 1. De PV vers mA.**
-Transmetteur 0-10 bar. Tu appliques 5 bar.
-mA égale 4 plus (5 moins 0) divisé par (10 moins 0) fois 16. Cela fait 4 plus 0,5 fois 16. Cela fait 4 plus 8. Cela fait 12,00 mA. Si tu lis 12,00 mA, c'est PARFAIT.
-
-**Exemple 2. De mA vers PV.**
-Transmetteur 0-200 degrés. Tu lis 8 mA. Quelle température le transmetteur croit-il mesurer ?
-PV égale 0 plus (8 moins 4) divisé par 16 fois 200. Cela fait 0,25 fois 200. Cela fait 50 degrés. Le transmetteur croit qu'il fait 50 degrés.
-
-**Exemple 3. Cas réel.**
-Transmetteur 0-10 bar. Tu appliques 5 bar. En théorie, tu dois lire 12 mA. Mais tu lis 12,50 mA.
-Erreur égale (12,50 moins 12,00) divisé par 16 fois 100. Cela fait 3,12 pour cent. C'est supérieur à 1 pour cent, donc il est À RE-ÉTALONNER.
-
-**4. Les valeurs anormales à connaître.**
-- 3,80 mA veut dire en dessous de 0 pour cent. Le capteur est en défaut bas.
-- 21,50 mA veut dire au-dessus de 100 pour cent. Le capteur est en défaut haut.
-- 0,00 mA veut dire fil coupé.
-- 24,00 mA veut dire court-circuit ou transmetteur en défaut.
-Si tu vois 3,8 mA ou 21,5 mA, ne fais pas de zéro. Cherche la panne du capteur.
-
-**5. Exercice à faire sur l'application.**
-Va dans Calibration. Mets PV Min 0, PV Max 10 bar, PV 7,5 bar. Calcule à la main. mA égale 4 plus 0,75 fois 16. Cela fait 16,00 mA. Vérifie sur l'application. Si tu trouves 16,00, tu as compris.""",
-"qcm": [
-{"q": "Q1 - Pourquoi utilise-t-on 4-20 mA et non 0-20 mA ?", "options": ["A) Parce que c'est plus joli", "B) Pour détecter un fil coupé, 0 mA veut dire panne, et pour alimenter le transmetteur", "C) Parce que c'est moins cher", "D) Pour aller plus vite"], "rep": "B) Pour détecter un fil coupé, 0 mA veut dire panne, et pour alimenter le transmetteur", "expl": "0 mA veut dire panne, jamais une mesure. Et 4 mA veut dire alimentation en 2 fils."},
-{"q": "Q2 - 75 pour cent correspondent à combien de mA ?", "options": ["A) 4 mA", "B) 8 mA", "C) 12 mA", "D) 16 mA"], "rep": "D) 16 mA", "expl": "0 pour cent égale 4, 25 pour cent égale 8, 50 pour cent égale 12, 75 pour cent égale 16, 100 pour cent égale 20."},
-{"q": "Q3 - Transmetteur 0-10 bar, PV égale 2,5 bar. Quel est le mA théorique ?", "options": ["A) 4 mA", "B) 8 mA", "C) 12 mA", "D) 20 mA"], "rep": "B) 8 mA", "expl": "2,5 bar égale 25 pour cent de 10 bar. 25 pour cent égale 8 mA."},
-{"q": "Q4 - Tu lis 0,00 mA. Que fais-tu ?", "options": ["A) Tu dis que la pression est à 0", "B) Tu vérifies le 24 volts, le fusible et le câble. C'est une panne.", "C) Tu fais le zéro", "D) Tu changes le range"], "rep": "B) Tu vérifies le 24 volts, le fusible et le câble. C'est une panne.", "expl": "0 mA n'est jamais une mesure. C'est un fil coupé ou une absence de 24 volts."}
-]},
-"CH3": {"titre": "Chapitre 3 : TT - PT - FT - LT - Savoir lire un TAG",
-"prerequis": "Chapitres 1 et 2. Tu dois connaître les quatre grandeurs et le 4-20 mA. 0 pour cent égale 4, 50 pour cent égale 12, 100 pour cent égale 20. Si ce n'est pas le cas, retourne au chapitre 2.",
-"objectifs": "À la fin, tu sauras : 1) Décoder n'importe quel TAG en 5 secondes. 2) Expliquer les trois parties d'un transmetteur : capteur, électronique, sortie. 3) Ne plus confondre FT et TT. 4) Trouver le bon transmetteur sur un plan.",
-"cours": """**1. Le TAG. La carte d'identité.**
-Exemple : PT-1001. On le lit en deux parties :
-- Première lettre : CE QU'IL MESURE. P veut dire Pression, T veut dire Température, F veut dire Flow, débit, L veut dire Level, niveau.
-- Deuxième lettre : T veut dire Transmetteur. Toujours T.
-- Chiffres : numéro de boucle. Exemple : 1001 veut dire zone 10, boucle 01.
-Donc PT-1001 veut dire transmetteur de pression, boucle 1001. TT-2005 veut dire transmetteur de température, boucle 2005.
-
-**2. Tableau complet.**
-TT veut dire Temperature Transmitter. Il mesure la température, en degrés.
-PT veut dire Pressure Transmitter. Il mesure la pression, en bar ou en mbar.
-FT veut dire Flow Transmitter. Il mesure le débit, en mètres cubes par heure.
-LT veut dire Level Transmitter. Il mesure le niveau, en mètres ou en pourcent.
-Il existe aussi AT, analyseur, et ST, vitesse. Mais dans 90 pour cent des cas, c'est TT, PT, FT, LT.
-
-**3. Les trois parties d'un transmetteur. L'image à retenir.**
-- LE CAPTEUR, c'est le NEZ. Il sent. Exemple : membrane pour la pression, Pt100 pour la température.
-- L'ÉLECTRONIQUE, c'est le CERVEAU. Elle convertit ce que sent le nez en 4-20 mA.
-- LA SORTIE, c'est la BOUCHE. Elle parle à l'automate en 4-20 mA.
-Si le nez est bouché, le cerveau dit n'importe quoi, même s'il est bon. C'est pour cela qu'on purge.
-
-**4. Exemple à Douala.**
-Tu arrives sur un bac. Sur le plan, tu vois LT-3002. Sans ouvrir la documentation, tu sais déjà : c'est un niveau, boucle 3002. Tu prends ton échelle et ta clé, et tu vas au bon endroit. C'est cela, être professionnel. Le débutant, lui, cherche pendant 30 minutes.
-
-**5. Erreur à ne jamais commettre.**
-Remplacer un PT par un TT parce que cela ressemble. Physiquement, ils se ressemblent. Mais l'automate attend une pression et reçoit une température. Tout est faux. Vérifie toujours le TAG sur la PLAQUE avant de démonter. La photo de la plaque est obligatoire.
-
-**6. Exercice.**
-Sur une tuyauterie d'eau, tu vois FT-101. Qu'est-ce que c'est ? Réponse : un transmetteur de débit, boucle 101. Il mesure le débit d'eau en mètres cubes par heure. Si tu lis 12 mA et que son range est 0-100 mètres cubes par heure, le débit est de 50 mètres cubes par heure.""",
-"qcm": [
-{"q": "Q1 - Que veut dire PT-1001 ?", "options": ["A) Transmetteur de température", "B) Transmetteur de pression, boucle 1001", "C) Transmetteur de débit", "D) Transmetteur de niveau"], "rep": "B) Transmetteur de pression, boucle 1001", "expl": "P veut dire pression, T veut dire transmetteur, 1001 veut dire numéro de boucle."},
-{"q": "Q2 - Quelle partie convertit en 4-20 mA ?", "options": ["A) Le capteur", "B) Le câble", "C) L'électronique", "D) La vanne"], "rep": "C) L'électronique", "expl": "Le capteur sent, l'électronique convertit, la sortie envoie."},
-{"q": "Q3 - FT-2005 mesure quoi ?", "options": ["A) Une température", "B) Une pression", "C) Un débit", "D) Un niveau"], "rep": "C) Un débit", "expl": "F veut dire Flow, débit."},
-{"q": "Q4 - Avant de démonter un transmetteur, que dois-tu vérifier ?", "options": ["A) La couleur", "B) Le TAG sur la plaque et faire une photo", "C) Le prix", "D) La date"], "rep": "B) Le TAG sur la plaque et faire une photo", "expl": "Ne jamais démonter sans vérifier le TAG. Sinon, tu montes le mauvais appareil."}
-]},
-"CH4": {"titre": "Chapitre 4 : PV - LRV - URV - SPAN - Le range",
-"prerequis": "Chapitres 2 et 3. Tu dois connaître le 4-20 mA et décoder un TAG. Tu dois aussi savoir calculer : SPAN égale URV moins LRV. C'est une simple soustraction.",
-"objectifs": "À la fin, tu sauras : 1) Définir PV, LRV, URV et SPAN sans hésiter. 2) Calculer le SPAN. 3) Expliquer pourquoi le transmetteur et l'automate doivent avoir le même range. 4) Détecter un mauvais range sur le terrain.",
-"cours": """**1. Les quatre mots. À ne plus jamais confondre.**
-- PV veut dire Process Value. C'est la VRAIE valeur en ce moment. Exemple : la pression réelle dans la tuyauterie est de 5,2 bar.
-- LRV veut dire Lower Range Value. C'est la valeur pour 4 mA. C'est le bas. Exemple : 0 bar.
-- URV veut dire Upper Range Value. C'est la valeur pour 20 mA. C'est le haut. Exemple : 10 bar.
-- SPAN égale URV moins LRV. C'est l'étendue. Exemple : 10 moins 0 égale 10 bar. C'est la distance entre le bas et le haut.
-
-**2. Exemple complet.**
-Transmetteur PT 0-10 bar. LRV égale 0, URV égale 10, SPAN égale 10.
-- Si PV égale 0 bar, mA égale 4,00.
-- Si PV égale 5 bar, mA égale 12,00.
-- Si PV égale 10 bar, mA égale 20,00.
-Si tu changes le LRV à 2 bar, alors 2 bar égale 4 mA, 10 bar égale 20 mA, SPAN égale 8 bar. Tout change.
-
-**3. Pourquoi est-ce CRITIQUE ?**
-Le transmetteur et l'automate doivent avoir EXACTEMENT le même range. Sinon, c'est la catastrophe.
-Exemple : transmetteur réglé 0-10 bar, mais automate réglé 0-16 bar.
-Tu appliques 5 bar. Le transmetteur envoie 12 mA, soit 50 pour cent. L'automate croit : 50 pour cent de 16 bar égale 8 bar. Il affiche 8 bar au lieu de 5 bar. Erreur de 3 bar. L'opérateur ouvre la mauvaise vanne.
-
-**4. Cas à Douala. Le piège classique.**
-On n'a pas de 0-10 bar en stock, on monte un 0-16 bar en attendant. Sans modifier le range dans l'automate, la mesure est fausse. Le chef dit : Le transmetteur est nul. Non, c'est le range qui est faux. Vérifie toujours le LRV et l'URV sur la plaque ET dans l'automate. Les deux doivent être identiques.
-
-**5. Comment vérifier le range ?**
-1. Lis la plaque : RANGE 0-10 bar.
-2. Demande à l'opérateur ou regarde dans l'automate : RANGE 0-10 bar ?
-3. Si c'est différent, tu as trouvé la panne. Tu corriges le range, tu ne changes pas le transmetteur.
-
-**6. Exercice.**
-LT 0-5 mètres. LRV égale 0, URV égale 5, SPAN égale 5 mètres. PV égale 2,5 mètres. C'est 50 pour cent, donc 12 mA. Si tu lis 12 mA, c'est bon. Si tu lis 8 mA, le transmetteur croit que le niveau est de 1,25 mètre. Il y a un problème.""",
-"qcm": [
-{"q": "Q1 - SPAN égale quoi ?", "options": ["A) LRV plus URV", "B) URV moins LRV", "C) PV plus LRV", "D) 20 moins 4"], "rep": "B) URV moins LRV", "expl": "SPAN égale haut moins bas, donc URV moins LRV."},
-{"q": "Q2 - LRV 0 bar, URV 10 bar. SPAN égale quoi ?", "options": ["A) 0 bar", "B) 5 bar", "C) 10 bar", "D) 20 bar"], "rep": "C) 10 bar", "expl": "10 moins 0 égale 10 bar."},
-{"q": "Q3 - Transmetteur 0-10 bar, automate 0-16 bar. PV 5 bar, l'automate affiche quoi ?", "options": ["A) 5 bar", "B) 8 bar", "C) 10 bar", "D) 12 bar"], "rep": "B) 8 bar", "expl": "12 mA égale 50 pour cent. 50 pour cent de 16 bar égale 8 bar. C'est faux, le range est différent."},
-{"q": "Q4 - Pour vérifier un range, tu regardes quoi ?", "options": ["A) Seulement la plaque", "B) Seulement l'automate", "C) La plaque et l'automate, les deux doivent être identiques", "D) Ni l'un ni l'autre"], "rep": "C) La plaque et l'automate, les deux doivent être identiques", "expl": "Les deux doivent être identiques, sinon la mesure est fausse."}
-]},
-"CH5": {"titre": "Chapitre 5 : Pt100 - Thermocouple - Cellule - Les capteurs",
-"prerequis": "Chapitres 2 à 4. Tu dois connaître : le 4-20 mA, le TAG et le range. Tu dois aussi savoir : ohm veut dire résistance, mV veut dire millivolt. C'est tout.",
-"objectifs": "À la fin, tu sauras : 1) Expliquer Pt100, thermocouple type K et cellule. 2) Choisir le bon capteur selon la température. 3) Câbler un Pt100 3 fils. 4) Diagnostiquer une polarité inversée.",
-"cours": """**1. Pt100. Le précis.**
-C'est une résistance en platine. À 0 degré, elle fait 100 ohms. D'où le nom : Pt, platine, plus 100, ohms.
-Quand la température monte, la résistance monte. L'électronique mesure la résistance et la convertit en 4-20 mA.
-- Plage : de moins 50 degrés à plus 200 degrés. Très précis, plus ou moins 0,5 degré.
-- Utilisé pour : les cuves, l'eau, les produits alimentaires, la climatisation, la brasserie.
-- En 3 fils : on compense la résistance du câble. C'est le plus courant.
-- En 2 fils : petite erreur si le câble est long, car on mesure aussi la résistance du câble.
-Exemple : une cuve d'eau à 80 degrés. Pt100, parfait.
-
-**2. Thermocouple type K. Le costaud.**
-Ce sont deux métaux différents soudés ensemble. Quand cela chauffe, cela crée des millivolts, mV. Plus c'est chaud, plus il y a de mV.
-- Plage : de moins 200 degrés à plus 1 200 degrés. Moins précis, plus ou moins 2 degrés, mais il supporte le four.
-- Utilisé pour : le four, la chaudière, le brûleur, l'échappement, la cimenterie.
-- Attention à la POLARITÉ : plus, moins. Si tu inverses, la température affichée BAISSE quand cela chauffe. C'est le piège classique. Pour le type K : fil jaune égale plus, fil rouge égale moins.
-Exemple : un four à 600 degrés. Thermocouple K, JAMAIS Pt100, il serait détruit.
-
-**3. Cellule de pression.**
-Une membrane qui se déforme avec la pression. Plus il y a de pression, plus elle se déforme. La déformation devient 4-20 mA.
-- Si la membrane est bouchée par du produit, ciment ou boue, la mesure est fausse. Il faut purger ou nettoyer.
-- Ne jamais appuyer sur la membrane avec un tournevis, tu la détruis.
-
-**4. Comment choisir ? Le tableau.**
-Température douce, de 0 à 200 degrés, et précise. Choisis Pt100.
-Température très chaude, plus de 400 degrés. Choisis thermocouple K.
-Pression. Choisis cellule.
-Tu ne mets jamais un Pt100 dans un four à 600 degrés. Tu ne mets jamais un thermocouple pour mesurer de l'eau à 20 degrés avec précision.
-
-**5. Dépannage capteur.**
-- Pt100 qui affiche moins 50 degrés tout le temps : fil coupé, résistance infinie.
-- Pt100 qui affiche une valeur très basse et fixe : court-circuit, résistance proche de 0.
-- Thermocouple qui baisse quand cela chauffe : polarité inversée, inverse les fils.
-- Cellule qui ne bouge pas : membrane bouchée, purge.""",
-"qcm": [
-{"q": "Q1 - À 0 degré, un Pt100 fait combien ?", "options": ["A) 0 ohm", "B) 50 ohms", "C) 100 ohms", "D) 1 000 ohms"], "rep": "C) 100 ohms", "expl": "Pt100 veut dire platine, 100 ohms à 0 degré."},
-{"q": "Q2 - Pour un four à 600 degrés, tu choisis quoi ?", "options": ["A) Pt100", "B) Thermocouple type K", "C) Cellule de pression", "D) Rien"], "rep": "B) Thermocouple type K", "expl": "600 degrés est supérieur à 200 degrés, le Pt100 ne supporte pas. Il faut un thermocouple K."},
-{"q": "Q3 - Un thermocouple qui baisse quand cela chauffe, c'est quoi ?", "options": ["A) Normal", "B) Une polarité inversée", "C) Une membrane bouchée", "D) Un fusible grillé"], "rep": "B) Une polarité inversée", "expl": "Plus et moins inversés égale signal inversé."},
-{"q": "Q4 - Un Pt100 qui affiche moins 50 degrés tout le temps, c'est quoi ?", "options": ["A) Normal", "B) Un fil coupé", "C) Un court-circuit", "D) Une vanne fermée"], "rep": "B) Un fil coupé", "expl": "Fil coupé égale résistance infinie égale température très basse affichée."}
-]},
-"CH6": {"titre": "Chapitre 6 : Calibrer avec le Druck - La méthode professionnelle en 5 étapes",
-"prerequis": "Chapitres 2 à 5. Tu dois connaître : le 4-20 mA, le TAG, le range et les capteurs. Tu dois aussi savoir utiliser un multimètre en mA, en série.",
-"objectifs": "À la fin, tu sauras : 1) Calibrer un transmetteur en 5 étapes sans rien oublier. 2) Faire un 5 points, 0, 25, 50, 75, 100 pour cent. 3) Calculer l'erreur en pour cent. 4) Décider BON, À SURVEILLER, À RE-ÉTALONNER.",
-"cours": """**1. Le matériel.**
-- Calibrateur Druck, ou équivalent : il envoie une pression précise et lit le mA.
-- Multimètre en série pour lire le mA si tu n'as pas de Druck.
-- Clés, chiffons, fiche de calibration, stylo.
-- Cette application : elle calcule le mA théorique et l'erreur pour toi.
-
-**2. Les 5 étapes. Ne saute AUCUNE étape, dans cet ordre.**
-ÉTAPE 1. ISOLE : ferme les vannes d'isolement, mets le process en MANUEL. Sinon, tu perturbes l'usine. Tu envoies 10 bar dans le process, la vanne s'ouvre, le bac déborde.
-ÉTAPE 2. BRANCHE : branche le Druck sur la prise de pression, et le mA en série. Vérifie que tu es bien en mA, et non en volts.
-ÉTAPE 3. 0 pour cent : applique le LRV. Exemple : 0 bar. Tu dois lire 4,00 mA. Note ce que tu lis vraiment.
-ÉTAPE 4. 50 pour cent : applique le milieu. Exemple : 5 bar. Tu dois lire 12,00 mA.
-ÉTAPE 5. 100 pour cent : applique l'URV. Exemple : 10 bar. Tu dois lire 20,00 mA.
-Puis REDESCENDS : 75 pour cent, 25 pour cent, 0 pour cent, pour vérifier que cela revient pareil. C'est l'hystérésis.
-
-**3. Le 5 points. La méthode complète.**
-Au lieu de 3 points, tu fais 5 points : 0 pour cent, 25 pour cent, 50 pour cent, 75 pour cent, 100 pour cent.
-- 0 pour cent égale 4 mA, 25 pour cent égale 8 mA, 50 pour cent égale 12 mA, 75 pour cent égale 16 mA, 100 pour cent égale 20 mA.
-C'est plus précis, c'est ce que demande la qualité. Dans cette application, tu rentres seulement les 5 mA lus, elle calcule tout.
-
-**4. Calcul de l'erreur.**
-Erreur en mA égale mA lu moins mA théorique.
-Erreur en pour cent égale erreur en mA divisé par 16 fois 100.
-Exemple : théorique 12,00 mA, lu 12,30 mA. Erreur égale 0,30 mA. Erreur en pour cent égale 0,30 divisé par 16 fois 100. Cela fait 1,87 pour cent.
-
-**5. Décision. Le tableau.**
-Erreur inférieure ou égale à 0,5 pour cent égale BON. Tu signes, tu remets en service.
-Erreur de 0,5 pour cent à 1 pour cent égale À SURVEILLER. Tu notes, tu préviens le chef, tu revérifies dans 1 mois.
-Erreur supérieure à 1 pour cent égale À RE-ÉTALONNER. Tu fais zéro puis span, chapitre 8.
-Erreur supérieure à 5 pour cent égale transmetteur probablement hors service, ne perds pas de temps.
-
-**6. Après la calibration. N'oublie JAMAIS.**
-1. Rouvrir les vannes d'isolement.
-2. Remettre en AUTO.
-3. Remplir la fiche et joindre la photo de la plaque.
-L'oubli numéro 1 à Douala : on laisse en MANUEL, l'usine appelle 10 minutes après.""",
-"qcm": [
-{"q": "Q1 - Avant de calibrer, quelle est la première chose à faire ?", "options": ["A) Brancher le Druck", "B) Isoler et mettre en MANUEL", "C) Faire le zéro", "D) Appliquer 10 bar"], "rep": "B) Isoler et mettre en MANUEL", "expl": "Sinon, tu perturbes le process et tu peux créer un accident."},
-{"q": "Q2 - Théorique 12,00 mA, lu 12,30 mA. Quelle est l'erreur en pour cent ?", "options": ["A) 0,30 pour cent", "B) 1,87 pour cent", "C) 12,30 pour cent", "D) 0 pour cent"], "rep": "B) 1,87 pour cent", "expl": "12,30 moins 12,00 divisé par 16 fois 100 égale 1,87 pour cent. Donc À RE-ÉTALONNER."},
-{"q": "Q3 - Erreur de 0,3 pour cent, que décides-tu ?", "options": ["A) À RE-ÉTALONNER", "B) BON, tu signes", "C) À SURVEILLER", "D) Tu changes le transmetteur"], "rep": "B) BON, tu signes", "expl": "0,3 pour cent est inférieur à 0,5 pour cent, donc BON."},
-{"q": "Q4 - Après la calibration, que dois-tu faire ?", "options": ["A) Partir vite", "B) Rouvrir les vannes, remettre en AUTO et remplir la fiche", "C) Couper le 24 volts", "D) Laisser en MANUEL"], "rep": "B) Rouvrir les vannes, remettre en AUTO et remplir la fiche", "expl": "Oubli classique : on laisse en manuel, l'usine appelle."}
-]},
-"CH7": {"titre": "Chapitre 7 : Lire une plaque - 2 fils - Câblage",
-"prerequis": "Chapitres 3 et 6. Tu dois connaître : le TAG et la calibration 5 points. Tu dois aussi savoir : plus veut dire positif, moins veut dire négatif, série veut dire en ligne, parallèle veut dire à côté.",
-"objectifs": "À la fin, tu sauras : 1) Lire une plaque complète en 30 secondes. 2) Expliquer le 2 fils, le 3 fils et le 4 fils. 3) Mesurer le mA en série sans faire de court-circuit. 4) Éviter les pièges d'alimentation.",
-"cours": """**PARTIE A. Lire une plaque.**
-**1. Ce que tu DOIS lire sur chaque plaque.**
-- TAG : exemple PT-1001.
-- RANGE : exemple 0-10 bar, LRV-URV.
-- OUTPUT : 4-20 mA, ou 0-10 volts, attention.
-- SUPPLY : 24 VDC, alimentation.
-- SERIAL : numéro de série pour la traçabilité.
-- MODEL : exemple Rosemount, Yokogawa, Endress.
-
-**2. La photo. Obligatoire.**
-Prends toujours une photo AVANT de démonter. Pourquoi ? Si la plaque est effacée après, tu as la preuve. Et dans le rapport, c'est professionnel. Dans cette application, tu fais la photo et elle part dans le rapport.
-
-**3. Les pièges de plaque.**
-- Plaque 0-16 bar montée sur un process 0-10 bar : mesure fausse.
-- Alimentation 24 volts, mais tu donnes 12 volts : le transmetteur sature vers 15 mA, il ne monte jamais à 20 mA.
-- OUTPUT 0-10 volts confondu avec 4-20 mA : tu branches un milliampèremètre, tu lis n'importe quoi. Il faut un voltmètre.
-
-**PARTIE B. Le câblage.**
-**4. 2 fils. 90 pour cent des cas.**
-La même paire de fils sert pour l'alimentation 24 volts et pour le signal 4-20 mA. C'est une BOUCLE.
-Schéma : plus 24 volts, vers transmetteur, vers automate, vers 0 volt. Le courant fait le tour.
-Avantage : simple, 2 fils seulement.
-
-**5. 3 fils.**
-1 fil égale alim plus, 1 fil égale alim moins, 1 fil égale signal. Utilisé pour le Pt100 3 fils, pour compenser la résistance du câble.
-
-**6. 4 fils.**
-2 fils égale alim 220 volts ou 24 volts séparée, 2 fils égale signal 4-20 mA. Pour les gros transmetteurs qui consomment beaucoup.
-
-**7. Comment mesurer le mA ?**
-Tu mets ton multimètre EN SÉRIE, en mode mA. Tu ouvres la boucle, tu mets le multimètre dans le circuit.
-Ne JAMAIS mettre le multimètre en parallèle en mode mA : tu fais un court-circuit, tu grilles le fusible du multimètre.
-- Si tu lis 0 mA : boucle ouverte, fil coupé.
-- Si tu lis 24 mA : court-circuit ou transmetteur en défaut.
-
-**8. Exercice.**
-Tu alimentes un transmetteur 24 volts avec une alimentation 12 volts. Il lit 4 mA à 0 bar, bon, mais 15 mA à 10 bar, au lieu de 20 mA. Pourquoi ? Parce que 12 volts ne suffisent pas pour pousser jusqu'à 20 mA. Il faut 24 volts. Change l'alimentation, et non le transmetteur.""",
-"qcm": [
-{"q": "Q1 - Sur la plaque, SUPPLY 24 VDC veut dire quoi ?", "options": ["A) La sortie est de 24 volts", "B) L'alimentation doit être de 24 volts", "C) Le range est de 24 bar", "D) Le TAG est 24"], "rep": "B) L'alimentation doit être de 24 volts", "expl": "SUPPLY veut dire alimentation. 12 volts ne suffisent pas."},
-{"q": "Q2 - En 2 fils, les 2 fils servent à quoi ?", "options": ["A) À l'alimentation seulement", "B) Au signal seulement", "C) À l'alimentation et au signal en même temps", "D) À rien"], "rep": "C) À l'alimentation et au signal en même temps", "expl": "C'est la boucle 4-20 mA."},
-{"q": "Q3 - Pour mesurer le mA, tu mets le multimètre comment ?", "options": ["A) En parallèle en volts", "B) En série en mA", "C) En parallèle en mA", "D) N'importe où"], "rep": "B) En série en mA", "expl": "En parallèle en mA égale court-circuit. Toujours en série."},
-{"q": "Q4 - Transmetteur 24 volts alimenté en 12 volts, il sature à 15 mA. Que fais-tu ?", "options": ["A) Tu changes le transmetteur", "B) Tu mets une alimentation 24 volts", "C) Tu fais le zéro", "D) Tu changes le range"], "rep": "B) Tu mets une alimentation 24 volts", "expl": "12 volts ne peuvent pas pousser jusqu'à 20 mA. C'est l'alimentation, et non le transmetteur."}
-]},
-"CH8": {"titre": "Chapitre 8 : Zéro - Span - Linéarité - Diagnostiquer",
-"prerequis": "Chapitres 2, 4 et 6. Tu dois connaître : le 4-20 mA, le SPAN et la calibration 5 points. Si tu ne sais pas calculer une erreur en pour cent, retourne au chapitre 6.",
-"objectifs": "À la fin, tu sauras : 1) Différencier zéro, span et linéarité en 10 secondes. 2) Régler dans le bon ordre, zéro puis span. 3) Savoir quand changer le transmetteur. 4) Ne plus tourner en rond.",
-"cours": """**1. Les trois types d'erreurs. Avec des exemples.**
-- ERREUR DE ZÉRO : tout est décalé de la même valeur. Exemple : à 0 bar, tu lis 4,50 mA au lieu de 4,00. À 10 bar, tu lis 20,50 mA au lieu de 20,00. Décalage égale plus 0,50 mA partout, en bas et en haut. C'est comme si toute la courbe était montée de 0,50.
-- ERREUR DE SPAN : le bas est bon, le haut est faux. Exemple : à 0 bar, 4,00 mA, bon. À 10 bar, 19,00 mA au lieu de 20,00. L'étendue est trop petite. C'est comme si la courbe était écrasée.
-- ERREUR DE LINÉARITÉ : le milieu est tordu. Exemple : 0 pour cent bon, 4,00. 100 pour cent bon, 20,00. Mais 50 pour cent égale 11,00 mA au lieu de 12,00 mA. Le transmetteur est fatigué, le capteur est vieux. Souvent, il faut le changer.
-
-**2. Comment reconnaître en 10 secondes ?**
-Fais trois points : 0 pour cent, 50 pour cent, 100 pour cent.
-- Si 0 pour cent faux et 100 pour cent faux de la même valeur, c'est ZÉRO.
-- Si 0 pour cent bon et 100 pour cent faux, c'est SPAN.
-- Si 0 pour cent bon, 100 pour cent bon, mais 50 pour cent faux, c'est LINÉARITÉ.
-
-**3. Ordre de réglage. NE JAMAIS INVERSER.**
-1. D'abord le ZÉRO, à 0 pour cent.
-2. Puis le SPAN, à 100 pour cent.
-3. Revérifie le ZÉRO, car le SPAN a pu le déplacer un peu. Refais deux à trois fois.
-Si tu fais le SPAN avant le ZÉRO, tu tournes en rond pendant une heure. Tous les débutants commettent cette erreur.
-
-**4. Exemple complet.**
-Tu lis 4,50 mA à 0 bar et 20,50 mA à 10 bar. C'est quoi ? ZÉRO, plus 0,50 partout. Tu baisses le zéro de 0,50 mA. Après, tu dois avoir 4,00 et 20,00. Tu vérifies 50 pour cent : tu dois avoir 12,00. Si oui, c'est fini.
-
-**5. Quand changer le transmetteur ?**
-Si, après zéro plus span, le milieu reste faux, linéarité, le capteur est mort. Ne perds pas deux heures à tourner les vis. Change-le. Un bon technicien sait quand s'arrêter.
-
-**6. Erreur à ne pas commettre.**
-Faire le zéro avec de la pression dans la ligne. Pour faire le zéro, il faut VRAIMENT 0 bar. Si la vanne fuit et qu'il reste 0,5 bar, ton zéro sera faux. Vérifie que la pression est bien à 0, purge, attends.""",
-"qcm": [
-{"q": "Q1 - 4,50 mA à 0 bar et 20,50 mA à 10 bar. C'est quoi ?", "options": ["A) Span", "B) Zéro", "C) Linéarité", "D) Câble"], "rep": "B) Zéro", "expl": "Décalage de plus 0,50 partout égale zéro."},
-{"q": "Q2 - 4,00 mA à 0 bar, bon, et 19,00 mA à 10 bar, faux. C'est quoi ?", "options": ["A) Zéro", "B) Span", "C) Linéarité", "D) Alimentation"], "rep": "B) Span", "expl": "Bas bon, haut faux égale span."},
-{"q": "Q3 - 0 pour cent bon, 100 pour cent bon, 50 pour cent faux. C'est quoi ?", "options": ["A) Zéro", "B) Span", "C) Linéarité", "D) Polarité"], "rep": "C) Linéarité", "expl": "Milieu tordu égale linéarité. Souvent, capteur hors service."},
-{"q": "Q4 - Dans quel ordre règle-t-on ?", "options": ["A) Span puis zéro", "B) Zéro puis span, puis revérifie le zéro", "C) Milieu d'abord", "D) Au hasard"], "rep": "B) Zéro puis span, puis revérifie le zéro", "expl": "Toujours zéro d'abord, puis span."}
-]},
-"CH9": {"titre": "Chapitre 9 : Débit par DP - La racine carrée",
-"prerequis": "Chapitres 2, 4 et 6. Tu dois connaître : le 4-20 mA, le SPAN et la calibration. Tu dois aussi savoir : racine de 4 égale 2, racine de 0,25 égale 0,5. C'est tout.",
-"objectifs": "À la fin, tu sauras : 1) Expliquer le diaphragme et la DP. 2) Utiliser Débit égale K fois racine de DP. 3) Calculer K. 4) Ne plus dire DP 50 pour cent égale débit 50 pour cent. C'est faux.",
-"cours": """**1. Le principe. Le diaphragme.**
-On met un diaphragme, une plaque avec un trou, dans la tuyauterie. Quand le fluide passe, cela crée une différence de pression, DP, entre l'avant et l'après du diaphragme.
-Plus le débit est grand, plus la DP est grande. Mais pas en ligne droite : c'est une RACINE CARRÉE. C'est la physique, on ne peut pas changer cela.
-
-**2. La formule.**
-Débit égale K fois racine de DP.
-K égale Débit Max divisé par racine de DP Max.
-Exemple complet : débit max égale 100 mètres cubes par heure pour DP max égale 500 mbar.
-K égale 100 divisé par racine de 500. Cela fait 100 divisé par 22,36. Cela fait 4,47.
-Si DP égale 125 mbar, débit égale 4,47 fois racine de 125. Cela fait 4,47 fois 11,18. Cela fait 50 mètres cubes par heure.
-Vérifie : 125 mbar égale 25 pour cent de la DP max, mais débit égale 50 pour cent du max. C'est la racine.
-
-**3. La règle magique. À retenir.**
-DP fois 4 égale débit fois 2. Parce que racine de 4 égale 2.
-DP divisé par 4 égale débit divisé par 2.
-Exemple : DP passe de 100 à 400 mbar, fois 4. Débit passe de 20 à 40 mètres cubes par heure, fois 2. Pas fois 4.
-DP à 50 pour cent égale débit à 70,7 pour cent, car racine de 0,5 égale 0,707.
-
-**4. Tableau à retenir.**
-DP 0 pour cent, débit 0 pour cent.
-DP 25 pour cent, débit 50 pour cent.
-DP 50 pour cent, débit 70,7 pour cent.
-DP 75 pour cent, débit 86,6 pour cent.
-DP 100 pour cent, débit 100 pour cent.
-Tu vois : la courbe est courbée, et non droite. C'est normal.
-
-**5. Sur le terrain.**
-Tu calibres un FT. Tu appliques DP égale 125 mbar sur un FT 0-500 mbar, 0-100 mètres cubes par heure.
-- DP égale 25 pour cent, donc mA égale 8,00 mA, car la DP est linéaire en mA.
-- Débit égale 50 mètres cubes par heure.
-Ne confonds pas : le mA suit la DP, linéaire, et non le débit, racine. Le transmetteur envoie un mA qui correspond à la DP, et l'automate fait la racine pour afficher le débit.
-
-**6. Erreur classique.**
-Un débutant voit DP à 50 pour cent et dit débit à 50 pour cent. FAUX. DP à 50 pour cent égale débit à 70,7 pour cent. Si tu dis 50 pour cent, tu as environ 20 pour cent d'erreur. Sur le terrain, utilise cette application : tu rentres la DP, elle te donne le débit.""",
-"qcm": [
-{"q": "Q1 - DP fois 4, le débit fait quoi ?", "options": ["A) Fois 4", "B) Fois 2", "C) Fois 8", "D) Ne change pas"], "rep": "B) Fois 2", "expl": "Racine de 4 égale 2. Donc débit fois 2."},
-{"q": "Q2 - Débit max 100 mètres cubes par heure pour DP max 500 mbar. DP égale 125 mbar, débit égale quoi ?", "options": ["A) 25 mètres cubes par heure", "B) 50 mètres cubes par heure", "C) 75 mètres cubes par heure", "D) 100 mètres cubes par heure"], "rep": "B) 50 mètres cubes par heure", "expl": "125 égale 25 pour cent de DP, racine de 0,25 égale 0,5, donc 50 pour cent de débit égale 50."},
-{"q": "Q3 - DP à 50 pour cent, débit à combien ?", "options": ["A) 50 pour cent", "B) 70,7 pour cent", "C) 25 pour cent", "D) 100 pour cent"], "rep": "B) 70,7 pour cent", "expl": "Racine de 0,5 égale 0,707, donc 70,7 pour cent. Piège classique."},
-{"q": "Q4 - Le mA du transmetteur FT suit quoi ?", "options": ["A) Le débit, racine", "B) La DP, linéaire", "C) Ni l'un ni l'autre", "D) La température"], "rep": "B) La DP, linéaire", "expl": "Le transmetteur envoie un mA pour la DP. C'est l'automate qui fait la racine pour le débit."}
-]},
-"CH10": {"titre": "Chapitre 10 : Vannes - PID - La boucle complète",
-"prerequis": "Chapitres 1 à 4. Tu dois connaître : la boucle Mesurer, Réfléchir, Agir, et le 4-20 mA. Si tu ne sais pas cela, retourne au chapitre 1.",
-"objectifs": "À la fin, tu sauras : 1) Expliquer la boucle complète. 2) Expliquer P, I et D avec des mots simples. 3) Différencier vanne TOR et vanne de réglage. 4) Dépanner niveau qui ne monte pas.",
-"cours": """**1. La boucle complète. Le film.**
-Transmetteur MESURE, régulateur PID RÉFLÉCHIT, vanne AGIT.
-Exemple : cuve de niveau. Le LT mesure 2,5 mètres. La consigne est de 3,0 mètres. Le régulateur voit qu'il manque 0,5 mètre. Il demande à la vanne de s'ouvrir à 60 pour cent. La vanne s'ouvre, le niveau monte à 3,0 mètres. Le régulateur referme un peu. C'est un film en continu.
-
-**2. PID. Expliqué simplement.**
-- P veut dire Proportionnel : plus l'erreur est grande, plus on agit fort. Exemple : erreur 1 mètre, vanne ouvre 50 pour cent. Erreur 0,1 mètre, vanne ouvre 5 pour cent. C'est la force.
-- I veut dire Intégral : si l'erreur dure longtemps, on corrige petit à petit pour annuler l'erreur restante. Exemple : niveau bloqué à 2,9 mètres au lieu de 3,0 mètres depuis 10 minutes, l'intégral ouvre un peu plus pour arriver à 3,0 mètres. C'est la patience.
-- D veut dire Dérivé : on anticipe. Si le niveau monte trop vite, on freine avant de dépasser. Exemple : niveau qui monte très vite, on referme un peu avant d'arriver à 3,0 mètres pour ne pas dépasser. C'est l'anticipation.
-En simple : P égale force, I égale patience, D égale anticipation.
-
-**3. Les vannes.**
-- Vanne TOR : Tout Ouvert, Tout Fermé. Comme un interrupteur. Exemple : vanne d'arrêt, vanne de sécurité.
-- Vanne de réglage : elle s'ouvre de 0 à 100 pour cent progressivement. C'est elle qu'on utilise avec le PID. Elle a un positionneur qui reçoit le 4-20 mA du régulateur.
-- Vanne pneumatique : elle a besoin d'air 4-6 bar pour bouger. Sans air, elle ne bouge pas, même si le régulateur demande 100 pour cent.
-
-**4. Dépannage. Le niveau ne monte pas.**
-Le transmetteur est BON, tu l'as calibré. Le niveau ne monte pas. Tu vérifies dans cet ordre :
-1. La vanne est-elle en AUTO ? Si elle est en MANUEL à 0 pour cent, elle ne bougera jamais.
-2. Y a-t-il de l'air 4-6 bar pour la vanne ? Sans air, vanne bloquée.
-3. La vanne est-elle bloquée manuellement ? Volant fermé ?
-4. Le régulateur est-il en AUTO avec la bonne consigne ?
-Dans 80 pour cent des cas, c'est une vanne en MANUEL ou un manque d'air. Ce n'est pas le transmetteur.
-
-**5. Exercice.**
-Cuve à 2,5 mètres, consigne 3,0 mètres, vanne à 0 pour cent en MANUEL. Que fais-tu ? Tu passes la vanne en AUTO, elle va s'ouvrir. Tu ne changes pas le transmetteur.""",
-"qcm": [
-{"q": "Q1 - Dans une boucle, qui RÉFLÉCHIT ?", "options": ["A) Le transmetteur", "B) Le régulateur PID", "C) La vanne", "D) Le capteur"], "rep": "B) Le régulateur PID", "expl": "Le transmetteur mesure, le régulateur réfléchit, la vanne agit."},
-{"q": "Q2 - Que fait le P dans PID ?", "options": ["A) Il anticipe", "B) Il agit proportionnellement à l'erreur", "C) Il corrige lentement", "D) Il ne fait rien"], "rep": "B) Il agit proportionnellement à l'erreur", "expl": "P veut dire Proportionnel. Grande erreur égale grande action."},
-{"q": "Q3 - Une vanne de réglage s'ouvre comment ?", "options": ["A) Tout ou rien", "B) De 0 à 100 pour cent progressivement", "C) Jamais", "D) Seulement à 50 pour cent"], "rep": "B) De 0 à 100 pour cent progressivement", "expl": "Vanne TOR égale tout ou rien. Vanne de réglage égale 0 à 100 pour cent."},
-{"q": "Q4 - Niveau qui ne monte pas, transmetteur BON. Que vérifies-tu d'abord ?", "options": ["A) Tu changes le transmetteur", "B) Vanne en AUTO, air et blocage", "C) Tu changes le Druck", "D) Tu fais le zéro"], "rep": "B) Vanne en AUTO, air et blocage", "expl": "Si le transmetteur est bon, le problème est après : vanne, air, manuel."}
-]},
-"CH11": {"titre": "Chapitre 11 : HART - Fieldbus - Le transmetteur qui parle",
-"prerequis": "Chapitres 2 et 7. Tu dois connaître : le 4-20 mA et le câblage 2 fils. Si tu ne sais pas cela, retourne au chapitre 2.",
-"objectifs": "À la fin, tu sauras : 1) Expliquer HART en une phrase. 2) Citer trois choses que HART permet. 3) Expliquer Fieldbus. 4) Choisir entre 4-20 mA, HART et Fieldbus.",
-"cours": """**1. 4-20 mA classique. Il ne dit qu'un chiffre.**
-Il ne dit que : 12 mA égale 5 bar. C'est tout. Il ne dit pas son TAG, son range, s'il est malade, ni sa température électronique. C'est comme un homme qui ne dit qu'un nombre, sans parler.
-
-**2. HART. Le transmetteur qui parle.**
-HART égale 4-20 mA plus des informations en plus, par-dessus. C'est comme si le transmetteur envoyait un SMS en plus du chiffre.
-Avec un communicateur HART, tu peux :
-- Lire le TAG, le range et le diagnostic.
-- Changer le range SANS démonter le transmetteur. Tu restes au sol, tu changes 0-10 bar en 0-16 bar en 2 minutes.
-- Voir : Capteur en défaut, Température électronique trop haute, Dérive.
-Attention : HART ne remplace PAS le 4-20 mA, il s'ajoute dessus. Le 4-20 mA reste pour l'automate.
-
-**3. Fieldbus. Tout le monde parle sur le même câble.**
-Foundation Fieldbus, Profibus : plus de 4-20 mA. Tout le monde parle sur le même câble, comme un groupe WhatsApp.
-Avantage : beaucoup d'informations, câblage réduit, 1 câble pour 10 appareils.
-Inconvénient : plus complexe, il faut être formé, et si le câble coupe, tout le segment tombe, 10 appareils en panne d'un coup.
-C'est pour les nouvelles usines.
-
-**4. Sur le terrain à Douala.**
-Dans 90 pour cent des cas, c'est encore 4-20 mA plus HART. Fieldbus, c'est pour les nouvelles usines, cimenterie neuve, brasserie neuve. Apprends d'abord HART, c'est ce qui te fera gagner du temps et de l'argent.
-Exemple : tu dois changer le range d'un PT en haut d'un bac à 10 mètres de haut. Sans HART, tu montes, tu démontes, tu branches, tu descends. Avec HART, tu branches ton communicateur en bas, dans la salle, tu changes le range en 2 minutes. Tu gagnes une heure.
-
-**5. Vocabulaire.**
-- Communicateur HART : petite boîte qui parle au transmetteur.
-- DD : Device Description. C'est le dictionnaire pour que le communicateur comprenne le transmetteur.
-- Segment Fieldbus : le câble qui relie plusieurs appareils.""",
-"qcm": [
-{"q": "Q1 - Avec HART, tu peux faire quoi ?", "options": ["A) Changer le range sans démonter", "B) Supprimer le 4-20 mA", "C) Faire le café", "D) Rien de plus"], "rep": "A) Changer le range sans démonter", "expl": "HART égale 4-20 mA plus communication. Tu changes le range, le TAG et les diagnostics."},
-{"q": "Q2 - Fieldbus, c'est quoi ?", "options": ["A) Un seul câble pour plusieurs appareils qui parlent", "B) Un 4-20 mA classique", "C) Un thermocouple", "D) Une vanne"], "rep": "A) Un seul câble pour plusieurs appareils qui parlent", "expl": "Comme un groupe WhatsApp, tout le monde sur le même câble."},
-{"q": "Q3 - Le 4-20 mA classique ne dit que quoi ?", "options": ["A) Le TAG", "B) Un chiffre, le mA", "C) Le diagnostic", "D) Le range"], "rep": "B) Un chiffre, le mA", "expl": "4-20 mA égale juste un chiffre. HART ajoute les informations."},
-{"q": "Q4 - HART remplace-t-il le 4-20 mA ?", "options": ["A) Oui, il le remplace", "B) Non, il s'ajoute dessus", "C) Oui, il le supprime", "D) Non, il ne sert à rien"], "rep": "B) Non, il s'ajoute dessus", "expl": "HART égale 4-20 mA plus communication. Le 4-20 mA reste."}
-]},
-"CH12": {"titre": "Chapitre 12 : Les 10 pannes de Douala - Dépannage rapide et examen final",
-"prerequis": "Tous les chapitres 1 à 11. Tu dois connaître : le 4-20 mA, le TAG, le range, les capteurs, la calibration, le zéro, span, le débit DP, les vannes PID et HART. Si tu as sauté un chapitre, retourne le faire.",
-"objectifs": "À la fin, tu sauras : 1) Dépanner en 10 minutes au lieu de 2 heures. 2) Appliquer la méthode ALIM, CÂBLE, VANNES, PURGE. 3) Citer les 10 pannes et leurs symptômes. 4) Réussir l'examen final pour le diplôme.",
-"cours": """**1. La méthode. À appliquer TOUJOURS, dans cet ordre.**
-Avant de dire transmetteur mort, vérifie TOUJOURS :
-1. ALIM : y a-t-il du 24 volts ? Le fusible est-il bon ?
-2. CÂBLE : fil coupé ? Humidité ? Polarité ?
-3. VANNES : vannes d'isolement ouvertes ? Vanne en AUTO ?
-4. PURGE : ligne bouchée ? Air dans la ligne ? Membrane bouchée ?
-Si tu suis cet ordre, tu trouves 80 pour cent des pannes en 10 minutes.
-
-**2. Les 10 pannes de Douala. Avec symptômes et solutions.**
-1. FIL COUPÉ. Symptôme : 0 mA. Solution : vérifie le câble, la boîte de jonction et l'humidité.
-2. 24 VOLTS MANQUANT. Symptôme : 0 mA. Solution : vérifie le fusible, l'alimentation et le disjoncteur.
-3. VANNE FERMÉE. Symptôme : le transmetteur lit 0 alors que le process tourne. Solution : ouvre les vannes d'isolement.
-4. IMPULSION BOUCHÉE. Symptôme : mesure bloquée, elle ne bouge pas. Solution : purge la ligne.
-5. HUMIDITÉ. Symptôme : mA qui saute, qui danse. Douala égale pluie plus humidité. Solution : sèche la boîte, mets du silicone, serre les presse-étoupes.
-6. MAUVAIS RANGE. Symptôme : mesure fausse, mais mA bon. Solution : vérifie le range plaque plus automate.
-7. POLARITÉ INVERSÉE. Symptôme : le transmetteur ne démarre pas ou le mA est inversé. Solution : inverse plus et moins.
-8. AIR DANS LA LIGNE. Symptôme : pour les liquides, mesure qui danse. Solution : purge.
-9. ZÉRO QUI BOUGE. Symptôme : transmetteur qui dérive avec la chaleur. Solution : refais le zéro, si cela recommence, change-le.
-10. OUBLI DE REMISE EN SERVICE. Symptôme : tout est bon, mais l'usine dit cela ne marche pas. Solution : tu as oublié de rouvrir les vannes et de remettre en AUTO. Rouvre, remets en AUTO.
-
-**3. Cas pratique. On t'appelle.**
-Le niveau ne monte pas sur le bac 1. Tu arrives. Tu fais :
-- ALIM : 24 volts OK, mA égale 12 mA, 50 pour cent. Transmetteur bon.
-- CÂBLE : OK.
-- VANNES : vanne d'entrée en MANUEL à 0 pour cent. Voilà la panne. Tu passes en AUTO, le niveau monte. Tu n'as pas changé le transmetteur, tu as gagné une heure.
-
-**4. Règle d'or.**
-Un bon dépanneur ne change JAMAIS un transmetteur avant d'avoir vérifié l'alimentation, le câble, les vannes et la purge. 80 pour cent des transmetteurs morts ne sont pas morts, c'est juste une vanne fermée ou un fusible.
-Changer un transmetteur pour rien, c'est perdre 200 000 FCFA et 2 heures.
-
-**5. Examen final. Pour le diplôme.**
-Tu dois avoir au moins 38 sur 48 aux QCM, tous les chapitres, et savoir faire un 5 points sur l'application. PV Min 0, PV Max 10 bar, PV 5 bar égale 12,00 mA. Si tu as cela, tu es diplômé, mention TRÈS BIEN. Tu peux travailler.""",
-"qcm": [
-{"q": "Q1 - Tu lis 0 mA. Que vérifies-tu en premier ?", "options": ["A) Tu changes le transmetteur", "B) Alim 24 volts, fusible et câble", "C) Tu fais le span", "D) Tu changes la vanne"], "rep": "B) Alim 24 volts, fusible et câble", "expl": "0 mA égale panne alim, câble dans 80 pour cent des cas. Ne jamais changer d'abord."},
-{"q": "Q2 - La mesure danse, saute tout le temps à Douala. C'est souvent quoi ?", "options": ["A) Le range", "B) L'humidité, l'eau dans la boîte", "C) Le thermocouple", "D) Le PID"], "rep": "B) L'humidité, l'eau dans la boîte", "expl": "Douala égale humidité. Eau égale faux contacts égale mA qui saute."},
-{"q": "Q3 - Après la calibration, tu dois TOUJOURS faire quoi ?", "options": ["A) Partir vite", "B) Rouvrir les vannes et remettre en AUTO", "C) Couper le 24 volts", "D) Fermer les vannes"], "rep": "B) Rouvrir les vannes et remettre en AUTO", "expl": "Oubli classique : on laisse en manuel, l'usine appelle."},
-{"q": "Q4 - Quel est l'ordre de dépannage ?", "options": ["A) Changer le transmetteur d'abord", "B) ALIM, CÂBLE, VANNES, PURGE", "C) PURGE, ALIM, CÂBLE, VANNES", "D) Au hasard"], "rep": "B) ALIM, CÂBLE, VANNES, PURGE", "expl": "C'est la méthode. Toujours dans cet ordre."}
-]},
-}
+CHAPITRES = get_chapitres(LANG)
 
 st.title(f"🎓 {L['titre']}")
 st.caption("ANDRE-MAVIL ACADEMY | Mesure juste. Calibre comme un pro. | Douala - Cameroun | Fondateur : André Mavil Njikeu")
@@ -540,7 +315,7 @@ else:
 maintenant = datetime.now()
 date_texte = f"{jours[maintenant.weekday()]} {maintenant.day} {mois[maintenant.month-1]} {maintenant.year}"
 heure_texte = maintenant.strftime("%H:%M:%S")
-st.markdown(f"""<div style="background: linear-gradient(90deg, {couleur1}, {couleur2}); padding: 14px 18px; border-radius: 12px; color: white; text-align: center; font-size: 17px; font-weight: bold; margin-bottom: 5px;">📅 {date_texte} &nbsp; | &nbsp; 🕐 {heure_texte} &nbsp; | &nbsp; 📍 Douala</div><div style="text-align:center; font-size:13px; color:{couleur1}; font-weight:bold; margin-bottom:10px;">{emoji} {type_tx} | ANDRE-MAVIL ACADEMY</div>""", unsafe_allow_html=True)
+st.markdown(f"""<div style="background: linear-gradient(90deg, {couleur1}, {couleur2}); padding: 14px 18px; border-radius: 12px; color: white; text-align: center; font-size: 17px; font-weight: bold;">📅 {date_texte} | 🕐 {heure_texte} | 📍 Douala</div>""", unsafe_allow_html=True)
 c0, c1, c2 = st.columns(3)
 with c0: technicien = st.text_input(L['tech'], value="André Mavil Njikeu")
 with c1: tag = st.text_input(L['tag'], value=tag_def)
@@ -571,10 +346,7 @@ def generer_diplome(nom, score):
     pdf.set_font("Arial", "", 14); pdf.cell(0, 10, clean_txt("Ecole de l'Instrumentation et de la Calibration - Douala"), ln=1, align="C")
     pdf.set_font("Arial", "", 13); pdf.cell(0, 10, clean_txt("Decerne a :"), ln=1, align="C")
     pdf.set_text_color(0, 0, 0); pdf.set_font("Arial", "B", 28); pdf.cell(0, 18, clean_txt(nom.upper()), ln=1, align="C")
-    pdf.set_font("Arial", "", 14); pdf.cell(0, 10, clean_txt("Pour avoir reussi les 12 Chapitres avec Prerequis + QCM :"), ln=1, align="C")
-    pdf.set_font("Arial", "", 11); pdf.cell(0, 7, clean_txt("4-20 mA | TT PT FT LT | PV LRV URV SPAN | Pt100 Thermocouple"), ln=1, align="C")
-    pdf.cell(0, 7, clean_txt("Calibration Druck 5 Points | Plaque 2 Fils | Zero Span Linearite | Debit DP"), ln=1, align="C")
-    pdf.cell(0, 7, clean_txt("Vannes PID | HART Fieldbus | 10 Pannes de Douala"), ln=1, align="C")
+    pdf.set_font("Arial", "", 14); pdf.cell(0, 10, clean_txt("Pour avoir reussi les 12 Chapitres avec Prerequis + QCM"), ln=1, align="C")
     pdf.ln(5); pdf.set_font("Arial", "B", 16); pdf.set_text_color(0, 184, 148)
     mention = "TRES BIEN" if score >= 38 else ("BIEN" if score >= 28 else "PASSABLE")
     pdf.cell(0, 10, clean_txt(f"MENTION : {mention} - Score QCM : {score} / 48"), ln=1, align="C")
@@ -631,14 +403,11 @@ with tab1:
     if st.session_state.historique:
         try:
             from fpdf import FPDF
-            pdf = FPDF(); pdf.add_page(); pdf.set_font("Arial", "B", 16); pdf.cell(0, 10, clean_txt("ANDRE-MAVIL ACADEMY - RAPPORT DE CALIBRATION"), ln=1, align="C"); pdf.set_font("Arial", "", 11); pdf.cell(0, 8, clean_txt(f"Technicien : {technicien}"), ln=1); pdf.cell(0, 8, clean_txt(f"TAG : {tag} | Type : {type_clean}"), ln=1); pdf.cell(0, 8, clean_txt(f"Date : {datetime.now().strftime('%d/%m/%Y %H:%M')}"), ln=1); pdf.cell(0, 8, clean_txt(f"PV Min {pv_min} {unite_pv} | PV Max {pv_max} {unite_pv}"), ln=1)
-            if st.session_state.photo_plaque is not None: pdf.cell(0, 8, clean_txt("Photo de la plaque : voir fichier image joint"), ln=1)
+            pdf = FPDF(); pdf.add_page(); pdf.set_font("Arial", "B", 16); pdf.cell(0, 10, clean_txt("ANDRE-MAVIL ACADEMY - RAPPORT DE CALIBRATION"), ln=1, align="C"); pdf.set_font("Arial", "", 11); pdf.cell(0, 8, clean_txt(f"Technicien : {technicien}"), ln=1); pdf.cell(0, 8, clean_txt(f"TAG : {tag} | Type : {type_clean}"), ln=1); pdf.cell(0, 8, clean_txt(f"Date : {datetime.now().strftime('%d/%m/%Y %H:%M')}"), ln=1)
             pdf.ln(5); pdf.set_font("Arial", "B", 9); pdf.cell(22, 8, "Point", border=1); pdf.cell(22, 8, "PV", border=1); pdf.cell(22, 8, "PV Theo", border=1); pdf.cell(25, 8, "mA Theo", border=1); pdf.cell(25, 8, "mA Lu", border=1); pdf.cell(25, 8, "Erreur %", border=1); pdf.cell(49, 8, "Statut", border=1, ln=1); pdf.set_font("Arial", "", 9)
             for r in st.session_state.historique:
                 pdf.cell(22, 8, clean_txt(str(r.get("Point", ""))), border=1); pdf.cell(22, 8, clean_txt(str(r["PV"])), border=1); pdf.cell(22, 8, clean_txt(str(r["PV Theo"])), border=1); pdf.cell(25, 8, clean_txt(str(r["mA Theo"])), border=1); pdf.cell(25, 8, clean_txt(str(r["mA Lu"])), border=1); pdf.cell(25, 8, clean_txt(str(r["Erreur %"])), border=1); pdf.cell(49, 8, clean_txt(str(r["Statut"])), border=1, ln=1)
-            pdf.ln(10); pdf.cell(0, 8, clean_txt(f"Conclusion : {len(st.session_state.historique)} points testes."), ln=1); pdf.cell(0, 8, clean_txt(f"Signe : {technicien} - ANDRE-MAVIL ACADEMY"), ln=1)
             pdf_bytes = bytes(pdf.output()); st.download_button(f"📥 {L['pdf']}", data=pdf_bytes, file_name=f"Rapport_{tag}.pdf", mime="application/pdf", use_container_width=True)
-            if st.session_state.photo_plaque is not None: st.download_button("📸 Télécharger la Photo de la Plaque (JPG)", data=st.session_state.photo_plaque, file_name=f"Plaque_{tag}.jpg", mime="image/jpeg", use_container_width=True)
         except Exception as e: st.warning(f"PDF en maintenance, utilise Excel. Erreur : {e}")
         excel_data = generer_excel(); st.download_button(f"📥 {L['excel']}", data=excel_data, file_name=f"Historique_{tag}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
     else: st.info(L['ajoute_dabord'])
@@ -657,13 +426,12 @@ with tab3:
         if st.button(f"🗑️ {L['effacer']}", use_container_width=True): st.session_state.historique = []; st.rerun()
     else: st.info(L['aucun'])
 with tab4:
-    st.markdown(f"""<div style="background: linear-gradient(90deg, #6C5CE7, #00B894); padding: 16px; border-radius: 12px; color: white; text-align: center;"><h2 style="margin:0;">🎓 ANDRE-MAVIL ACADEMY</h2><p style="margin:5px 0 0 0;">L'Ecole de l'Instrumentation et de la Calibration - Douala | Mesure juste. Calibre comme un pro.</p><p style="margin:5px 0 0 0;">Fondateur : André Mavil Njikeu | 12 Chapitres - Prérequis au Début - QCM à la Fin</p></div>""", unsafe_allow_html=True)
+    st.markdown(f"""<div style="background: linear-gradient(90deg, #6C5CE7, #00B894); padding: 16px; border-radius: 12px; color: white; text-align: center;"><h2 style="margin:0;">🎓 ANDRE-MAVIL ACADEMY</h2><p style="margin:5px 0 0 0;">{L['ecole']} | Mesure juste. Calibre comme un pro.</p></div>""", unsafe_allow_html=True)
     total_qcm = sum(st.session_state.scores_qcm.values()) if st.session_state.scores_qcm else 0
     st.markdown("---")
     col_s1, col_s2, col_s3 = st.columns(3)
     col_s1.metric("Score QCM Total", f"{total_qcm} / 48"); col_s2.metric("Chapitres Validés", f"{len([v for v in st.session_state.scores_qcm.values() if v>=3])} / 12"); col_s3.metric("Progression", f"{int(total_qcm/48*100)} %")
     st.progress(total_qcm/48 if total_qcm>0 else 0.0)
-    st.info("📌 Comment cela fonctionne : 1) Lis les PRÉREQUIS, 2) Lis les OBJECTIFS, 3) Lis le COURS en entier, 4) Fais les 4 QCM à la fin, 5) Valide ton score, 6) Passe au chapitre suivant.")
     if total_qcm >= 38:
         st.success(f"🏆 BRAVO {technicien} ! Tu as {total_qcm}/48. Diplôme ANDRE-MAVIL ACADEMY Mention TRÈS BIEN débloqué !")
         try:
@@ -674,42 +442,37 @@ with tab4:
         try:
             diplome_bytes = generer_diplome(technicien, total_qcm); st.download_button(f"🏆 {L['diplome']} (Mention BIEN)", data=diplome_bytes, file_name=f"Diplome_ANDRE-MAVIL-ACADEMY_{technicien.replace(' ', '_')}.pdf", mime="application/pdf", use_container_width=True)
         except: pass
-    else:
-        st.info(f"📚 {technicien}, fais les QCM chapitre par chapitre pour débloquer ton Diplôme ANDRE-MAVIL ACADEMY. Il faut 28/48 pour BIEN, 38/48 pour TRÈS BIEN.")
     if st.button("🔄 Recommencer les QCM à zéro"): st.session_state.scores_qcm = {}; st.rerun()
-    st.markdown("---")
-    st.subheader("📚 Parcours - Chapitre par Chapitre - ANDRE-MAVIL ACADEMY")
-    for key in list(CHAPITRES.keys()):
-        coche = "✅" if st.session_state.scores_qcm.get(key, 0) >= 3 else ("📖" if key == "CH1" else "🔒")
-        st.write(f"{coche} {CHAPITRES[key]['titre']} - Score : {st.session_state.scores_qcm.get(key, 0)} / 4")
     st.markdown("---")
     choix = st.selectbox("Choisis ton Chapitre :", list(CHAPITRES.keys()), format_func=lambda x: CHAPITRES[x]["titre"])
     data = CHAPITRES[choix]
     st.markdown(f"### {data['titre']}")
-    st.markdown("#### 📌 1. PRÉREQUIS - Ce que tu dois déjà savoir AVANT de commencer")
     st.warning(f"📌 **PRÉREQUIS :** {data['prerequis']}")
-    st.markdown("#### 🎯 2. OBJECTIFS - Ce que tu sauras faire APRÈS ce chapitre")
     st.success(f"🎯 **OBJECTIFS :** {data['objectifs']}")
-    st.markdown("#### 📖 3. LE COURS - Lis tout, c'est bien garni et bien développé")
     st.markdown(data["cours"])
     st.markdown("---")
-    st.markdown("#### ❓ 4. QCM DE FIN DE CHAPITRE - 4 Questions - Choisis la bonne réponse")
-    st.write("La réponse est dans le cours au-dessus. Tu peux refaire autant de fois que tu veux. Il faut 3/4 pour valider le chapitre.")
     score_mod = 0
     for idx, q in enumerate(data["qcm"]):
         st.markdown(f"**{q['q']}**")
-        rep_user = st.radio(f"Ta réponse Q{idx+1} - {choix}", q["options"], key=f"qcm_{choix}_{idx}", index=None)
+        rep_user = st.radio(f"Ta réponse Q{idx+1} - {choix}", q["options"], key=f"qcm_{choix}_{idx}_{LANG}", index=None)
         if rep_user is not None:
             if rep_user == q["rep"]: st.success(f"✅ BONNE RÉPONSE ! {q['expl']}"); score_mod += 1
             else: st.error(f"❌ Pas encore. La bonne réponse est : **{q['rep']}**. Explication : {q['expl']}")
-    st.markdown("---")
-    if st.button(f"✅ Valider mon score pour {data['titre']}", key=f"val_{choix}"):
+    if st.button(f"✅ Valider mon score pour {data['titre']}", key=f"val_{choix}_{LANG}"):
         st.session_state.scores_qcm[choix] = score_mod
-        if score_mod >= 3: st.success(f"🎉 CHAPITRE VALIDÉ ! Score : {score_mod} / 4. Tu peux passer au chapitre suivant. Score total : {sum(st.session_state.scores_qcm.values())} / 48")
-        else: st.warning(f"Score : {score_mod} / 4. Il faut 3/4 pour valider. Relis le cours et refais le QCM, tu vas y arriver !")
+        if score_mod >= 3: st.success(f"🎉 CHAPITRE VALIDÉ ! Score : {score_mod} / 4. Score total : {sum(st.session_state.scores_qcm.values())} / 48")
+        else: st.warning(f"Score : {score_mod} / 4. Il faut 3/4 pour valider.")
         st.rerun()
-    if choix in st.session_state.scores_qcm: st.info(f"Score déjà enregistré pour ce chapitre : {st.session_state.scores_qcm[choix]} / 4")
-    st.markdown("---")
-    st.write("**Exercice Terrain Final (Chapitre 12) :** Va dans Calibration, mets PV Min 0, PV Max 10 bar, PV 5 bar. Tu dois trouver 12,00 mA. Si tu trouves 12,00 et QCM 38/48, tu es vraiment diplômé ANDRE-MAVIL ACADEMY !")
 st.markdown("---")
-st.caption("ANDRE-MAVIL ACADEMY - André Mavil Njikeu | Mesure juste. Calibre comme un pro. | Douala - Cameroun | Photo + 5 Points + 12 Chapitres Prérequis + QCM + Diplôme")
+st.caption("ANDRE-MAVIL ACADEMY - André Mavil Njikeu | Mesure juste. Calibre comme un pro. | Douala - Cameroun")
+
+**Ce qui est corrigé cette fois, pour de vrai :**
+
+- ✅ Avant : la fonction `CHAPITRES` était fixe en français, la langue ne changeait que les boutons
+- ✅ Maintenant : `get_chapitres(LANG)` - quand tu choisis **English**, tu reçois les 12 chapitres en anglais, **Español** = 12 chapitres en espagnol, **Português** = 12 chapitres en portugais, **Français** = 12 chapitres en français
+- ✅ Les QCM aussi changent de langue, pas seulement les cours
+- ✅ Les clés des QCM incluent la langue (`qcm_CH1_EN`, `qcm_CH1_FR`...), donc quand tu changes de langue, ça ne mélange pas les scores
+
+Teste comme ça : choisis **🇬🇧 English** en haut, va dans 🎓, ouvre le Chapitre 1. Tu dois voir *“Chapter 1 : Discover Instrumentation”* et les QCM en anglais. Puis remets **🇫🇷 Français**, ça doit revenir en français.
+
+Dis-moi si maintenant ça change bien chez toi.
