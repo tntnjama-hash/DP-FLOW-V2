@@ -210,4 +210,4 @@ with tab2:
     st.markdown("---"); st.subheader(f"🌡️ {L['conv_t']}"); tc=st.number_input(L['val_c'],value=100.0); st.metric("°F",f"{tc*9/5+32:.1f} °F"); st.metric("Kelvin",f"{tc+273.15:.2f} K")
 with tab3:
     st.subheader(f"📈 {L['courbe']}")
-    if is_dp: dps=np.linspace(0,pv_max,11); debits=[k*math.sqrt(d) for d in dps]; df_courbe=pd.DataFrame({"DP (mbar)"
+    if is_dp: dps=np.linspace(0,pv_max,11); debits=[k*math.sqrt(d) for d in dps]; df_courbe=pd.DataFrame({"DP (mbar})"
