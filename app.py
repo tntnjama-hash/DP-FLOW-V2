@@ -4,7 +4,6 @@ import pandas as pd
 import numpy as np
 from datetime import datetime
 import io
-import os
 st.set_page_config(page_title="ANDRE-MAVIL ACADEMY", page_icon="🎓", layout="centered")
 def clean_txt(t):
     t=str(t)
@@ -57,6 +56,8 @@ def get_chapitres(lang):
     "CH12": C("Chapitre 12 : Les 10 pannes de Douala - Dépannage rapide + Examen final","Tous chapitres 1 à 11. Tu dois connaître 4-20 mA, TAG, range, capteurs, calibration, zéro/span, débit DP, vannes PID, HART.","À la fin, tu sauras : 1) Dépanner en 10 minutes. 2) Appliquer méthode ALIM, CÂBLE, VANNES, PURGE. 3) Citer 10 pannes et symptômes. 4) Réussir examen final pour diplôme.","1. Méthode TOUJOURS : 1 ALIM 24V ? Fusible ? 2 CÂBLE fil coupé ? Humidité ? Polarité ? 3 VANNES ouvertes ? AUTO ? 4 PURGE ligne bouchée ? Air ? Membrane ? 2. 10 pannes : 1 FIL COUPÉ 0 mA. 2 24V MANQUANT 0 mA. 3 VANNE FERMÉE. 4 IMPULSION BOUCHÉE. 5 HUMIDITÉ mA qui saute. 6 MAUVAIS RANGE. 7 POLARITÉ INVERSÉE. 8 AIR DANS LIGNE. 9 ZÉRO QUI BOUGE. 10 OUBLI REMISE EN SERVICE. 3. Règle : ne change JAMAIS un transmetteur avant d'avoir vérifié alim, câble, vannes, purge.",[Q("Q1 - Tu lis 0 mA. Tu vérifies en premier ?", ["A) Tu changes transmetteur","B) Alim 24V, fusible et câble","C) Tu fais span","D) Tu changes vanne"],"B) Alim 24V, fusible et câble","0 mA = alim/câble 80%."),Q("Q2 - Mesure danse tout le temps à Douala. C'est souvent ?", ["A) Le range","B) Humidité, eau dans boîte","C) Le thermocouple","D) Le PID"],"B) Humidité, eau dans boîte","Douala = humidité."),Q("Q3 - Après calibration, tu dois TOUJOURS ?", ["A) Partir vite","B) Rouvrir vannes et remettre en AUTO","C) Couper 24V","D) Fermer vannes"],"B) Rouvrir vannes et remettre en AUTO","Oubli classique."),Q("Q4 - Ordre de dépannage ?", ["A) Changer transmetteur d'abord","B) ALIM, CÂBLE, VANNES, PURGE","C) PURGE, ALIM, CÂBLE, VANNES","D) Au hasard"],"B) ALIM, CÂBLE, VANNES, PURGE","Méthode.")])
     }
 CHAPITRES=get_chapitres(LANG)
+# --- LOGO 100% CODE, PAS DE FICHIER ---
+st.markdown("""<div style="background: linear-gradient(135deg, #6C5CE7, #00B894); padding: 22px 10px 18px 10px; border-radius: 18px; text-align: center; color: white;"><div style="background: white; width: 92px; height: 92px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 48px;">🎓</div><h1 style="margin: 10px 0 0 0; font-size: 26px; line-height: 1.1;">ANDRE-MAVIL<br>ACADEMY</h1><p style="margin: 8px 0 0 0; font-size: 13px; letter-spacing: 1px;">INSTRUMENTATION • CALIBRATION • DOUALA</p><p style="margin: 6px 0 0 0; font-size: 14px; font-weight: bold;">Mesure juste. Calibre comme un pro.</p></div>""", unsafe_allow_html=True)
 st.title(f"🎓 {L['titre']}")
 st.caption("ANDRE-MAVIL ACADEMY | Mesure juste. Calibre comme un pro. | Douala - Cameroun | Fondateur : André Mavil Njikeu")
 st.subheader(f"1️⃣ {L['choisis']}")
@@ -113,10 +114,8 @@ def generer_diplome(nom,score):
     pdf.cell(0,8,clean_txt(f"Signature : {nom}"),ln=1,align="C")
     return bytes(pdf.output())
 with tab0:
-    if os.path.exists("logo.png"):
-        col_logo1,col_logo2,col_logo3=st.columns([1,2,1])
-        with col_logo2: st.image("logo.png",use_container_width=True)
-    st.markdown(f"""<div style="background: linear-gradient(90deg, #6C5CE7, #00B894); padding: 20px; border-radius: 14px; color: white; text-align: center;"><h1 style="margin:0;">🎓 {L['acc_titre']}</h1><p style="font-size:17px; margin:10px 0;">{L['acc_sous']}</p><p style="margin:0;">{L['acc_fondateur']}</p></div>""",unsafe_allow_html=True)
+    st.markdown("""<div style="background: linear-gradient(135deg, #6C5CE7, #00B894); padding: 22px 10px 18px 10px; border-radius: 18px; text-align: center; color: white;"><div style="background: white; width: 92px; height: 92px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 48px;">🎓</div><h1 style="margin: 10px 0 0 0; font-size: 26px; line-height: 1.1;">ANDRE-MAVIL<br>ACADEMY</h1><p style="margin: 8px 0 0 0; font-size: 13px; letter-spacing: 1px;">INSTRUMENTATION • CALIBRATION • DOUALA</p><p style="margin: 6px 0 0 0; font-size: 14px; font-weight: bold;">Mesure juste. Calibre comme un pro.</p></div>""", unsafe_allow_html=True)
+    st.markdown(f"""<div style="background: white; padding: 16px; border-radius: 12px; text-align: center; border: 2px solid #6C5CE7; margin-top: 12px;"><h2 style="margin:0; color:#6C5CE7;">{L['acc_titre']}</h2><p style="font-size:16px;">{L['acc_sous']}</p><p style="margin:0;">{L['acc_fondateur']}</p></div>""",unsafe_allow_html=True)
     st.markdown("---")
     a1,a2,a3,a4=st.columns(4)
     a1.metric("Chapitres","12"); a2.metric("QCM","48 Questions"); a3.metric("Langues","FR + EN"); a4.metric("Diplôme","Inclus")
