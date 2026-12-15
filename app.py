@@ -4,6 +4,7 @@ import pandas as pd
 import numpy as np
 from datetime import datetime
 import io
+import glob
 st.set_page_config(page_title="ANDRE-MAVIL ACADEMY", page_icon="🎓", layout="centered")
 def clean_txt(t):
     t=str(t)
@@ -56,11 +57,19 @@ def get_chapitres(lang):
     "CH12": C("Chapitre 12 : Les 10 pannes de Douala - Dépannage rapide + Examen final","Tous chapitres 1 à 11. Tu dois connaître 4-20 mA, TAG, range, capteurs, calibration, zéro/span, débit DP, vannes PID, HART.","À la fin, tu sauras : 1) Dépanner en 10 minutes. 2) Appliquer méthode ALIM, CÂBLE, VANNES, PURGE. 3) Citer 10 pannes et symptômes. 4) Réussir examen final pour diplôme.","1. Méthode TOUJOURS : 1 ALIM 24V ? Fusible ? 2 CÂBLE fil coupé ? Humidité ? Polarité ? 3 VANNES ouvertes ? AUTO ? 4 PURGE ligne bouchée ? Air ? Membrane ? 2. 10 pannes : 1 FIL COUPÉ 0 mA. 2 24V MANQUANT 0 mA. 3 VANNE FERMÉE. 4 IMPULSION BOUCHÉE. 5 HUMIDITÉ mA qui saute. 6 MAUVAIS RANGE. 7 POLARITÉ INVERSÉE. 8 AIR DANS LIGNE. 9 ZÉRO QUI BOUGE. 10 OUBLI REMISE EN SERVICE. 3. Règle : ne change JAMAIS un transmetteur avant d'avoir vérifié alim, câble, vannes, purge.",[Q("Q1 - Tu lis 0 mA. Tu vérifies en premier ?", ["A) Tu changes transmetteur","B) Alim 24V, fusible et câble","C) Tu fais span","D) Tu changes vanne"],"B) Alim 24V, fusible et câble","0 mA = alim/câble 80%."),Q("Q2 - Mesure danse tout le temps à Douala. C'est souvent ?", ["A) Le range","B) Humidité, eau dans boîte","C) Le thermocouple","D) Le PID"],"B) Humidité, eau dans boîte","Douala = humidité."),Q("Q3 - Après calibration, tu dois TOUJOURS ?", ["A) Partir vite","B) Rouvrir vannes et remettre en AUTO","C) Couper 24V","D) Fermer vannes"],"B) Rouvrir vannes et remettre en AUTO","Oubli classique."),Q("Q4 - Ordre de dépannage ?", ["A) Changer transmetteur d'abord","B) ALIM, CÂBLE, VANNES, PURGE","C) PURGE, ALIM, CÂBLE, VANNES","D) Au hasard"],"B) ALIM, CÂBLE, VANNES, PURGE","Méthode.")])
     }
 CHAPITRES=get_chapitres(LANG)
-# --- VRAI LOGO IMAGE logo.jpg ---
-try:
-    st.image("logo.jpg", use_container_width=True)
-except:
+# --- LOGO AUTO : trouve n'importe quelle image .jpg / .png / .jpeg ---
+def afficher_logo():
+    fichiers = glob.glob("*.jpg") + glob.glob("*.jpeg") + glob.glob("*.png") + glob.glob("*.webp")
+    # On prefere logo.jpg, sinon WhatsApp, sinon premier fichier
+    fichiers_tries = sorted(fichiers, key=lambda x: (0 if "logo" in x.lower() else (1 if "whatsapp" in x.lower() else 2), x))
+    if fichiers_tries:
+        try:
+            st.image(fichiers_tries[0], use_container_width=True)
+            return
+        except:
+            pass
     st.markdown("<h1 style='text-align:center;'>🎓 ANDRE-MAVIL ACADEMY</h1>", unsafe_allow_html=True)
+afficher_logo()
 st.title(f"🎓 {L['titre']}")
 st.caption("ANDRE-MAVIL ACADEMY | Mesure juste. Calibre comme un pro. | Douala - Cameroun | Fondateur : André Mavil Njikeu")
 st.subheader(f"1️⃣ {L['choisis']}")
@@ -117,10 +126,7 @@ def generer_diplome(nom,score):
     pdf.cell(0,8,clean_txt(f"Signature : {nom}"),ln=1,align="C")
     return bytes(pdf.output())
 with tab0:
-    try:
-        st.image("logo.jpg", use_container_width=True)
-    except:
-        st.markdown("<h1 style='text-align:center;'>🎓 ANDRE-MAVIL ACADEMY</h1>", unsafe_allow_html=True)
+    afficher_logo()
     st.markdown(f"""<div style="background: white; padding: 16px; border-radius: 12px; text-align: center; border: 2px solid #6C5CE7; margin-top: 12px;"><h2 style="margin:0; color:#6C5CE7;">{L['acc_titre']}</h2><p style="font-size:16px;">{L['acc_sous']}</p><p style="margin:0;">{L['acc_fondateur']}</p></div>""",unsafe_allow_html=True)
     st.markdown("---")
     a1,a2,a3,a4=st.columns(4)
