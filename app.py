@@ -5,7 +5,7 @@ import numpy as np
 from datetime import datetime
 import io
 
-st.set_page_config(page_title="ECOLE INSTRUMENTATION", page_icon="🎓", layout="centered")
+st.set_page_config(page_title="ANDRE-MAVIL ACADEMY", page_icon="🎓", layout="centered")
 
 def clean_txt(t):
     t = str(t)
@@ -22,19 +22,19 @@ if "scores_qcm" not in st.session_state: st.session_state.scores_qcm = {}
 langue = st.selectbox("🌍 Langue / Language / Idioma / Lingua", ["🇫🇷 Français", "🇬🇧 English", "🇪🇸 Español", "🇵🇹 Português"])
 
 if "English" in langue:
-    L = {"titre": "CALIBRATOR + SCHOOL V7.5 V3 RELUE MOT A MOT", "choisis": "Choose your transmitter", "tech": "Technician", "tag": "TAG", "install": "Installation", "test": "Field Test", "applique": "Applied Value", "lu": "Current READ on Druck (mA)", "theo": "THEORETICAL mA", "lu2": "READ mA (Druck)", "ajouter": "Add this test to History", "rapport": "PDF + Excel Reports", "pdf": "Download PDF Report", "excel": "Download Excel File (.xlsx)", "hist": "History", "effacer": "Clear History", "aucun": "No test yet.", "ajoute_dabord": "Add 1 test first.", "form_lin": "Linear Formula : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Flow = K x sqrt(DP)", "croit": "With", "croit2": "mA read, transmitter thinks value is", "au_lieu": "instead of", "bon": "GOOD", "surv": "TO WATCH", "retal": "RE-CALIBRATE", "conv_p": "Pressure Converter", "conv_t": "Temperature Converter", "courbe": "Curve", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Max Flow", "val_mbar": "Value in mbar", "val_c": "Value in C", "kfact": "Auto K-Factor", "photo": "Photo of Transmitter Nameplate", "photo_btn": "Take / Choose a photo of the plate", "photo_ok": "Photo saved !", "photo_del": "Delete photo", "cinq": "5-Point Auto Calibration (0-25-50-75-100%)", "cinq_info": "Enter only the 5 mA READ.", "cinq_btn": "Add the 5 points to History", "point": "Point", "ecole": "SCHOOL - Instrumentation - Chapter by Chapter - Proofread", "diplome": "Download my Diploma (PDF)"}
+    L = {"titre": "ANDRE-MAVIL ACADEMY - Calibrator + School", "choisis": "Choose your transmitter", "tech": "Technician", "tag": "TAG", "install": "Installation", "test": "Field Test", "applique": "Applied Value", "lu": "Current READ on Druck (mA)", "theo": "THEORETICAL mA", "lu2": "READ mA (Druck)", "ajouter": "Add this test to History", "rapport": "PDF + Excel Reports", "pdf": "Download PDF Report", "excel": "Download Excel File (.xlsx)", "hist": "History", "effacer": "Clear History", "aucun": "No test yet.", "ajoute_dabord": "Add 1 test first.", "form_lin": "Linear Formula : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Flow = K x sqrt(DP)", "croit": "With", "croit2": "mA read, transmitter thinks value is", "au_lieu": "instead of", "bon": "GOOD", "surv": "TO WATCH", "retal": "RE-CALIBRATE", "conv_p": "Pressure Converter", "conv_t": "Temperature Converter", "courbe": "Curve", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Max Flow", "val_mbar": "Value in mbar", "val_c": "Value in C", "kfact": "Auto K-Factor", "photo": "Photo of Transmitter Nameplate", "photo_btn": "Take / Choose a photo of the plate", "photo_ok": "Photo saved !", "photo_del": "Delete photo", "cinq": "5-Point Auto Calibration (0-25-50-75-100%)", "cinq_info": "Enter only the 5 mA READ.", "cinq_btn": "Add the 5 points to History", "point": "Point", "ecole": "ANDRE-MAVIL ACADEMY - Instrumentation - Chapter by Chapter", "diplome": "Download my Diploma (PDF)"}
     jours = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]; mois = ["January","February","March","April","May","June","July","August","September","October","November","December"]; type_temp, type_press, type_debit, type_niv = "Temperature", "Pressure", "Flow by DP (Square Root)", "Level"; unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 elif "Español" in langue:
-    L = {"titre": "CALIBRADOR + ESCUELA V7.5 V3 RELUE MOT A MOT", "choisis": "Elige tu transmisor", "tech": "Técnico", "tag": "TAG", "install": "Instalación", "test": "Prueba en Campo", "applique": "Valor Aplicado", "lu": "Corriente LEIDA en Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LEIDO (Druck)", "ajouter": "Añadir esta prueba al Historial", "rapport": "Informes PDF + Excel", "pdf": "Descargar Informe PDF", "excel": "Descargar Archivo Excel (.xlsx)", "hist": "Historial", "effacer": "Borrar Historial", "aucun": "Sin prueba.", "ajoute_dabord": "Añade primero 1 prueba.", "form_lin": "Formula Lineal : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Caudal = K x raiz(DP)", "croit": "Con", "croit2": "mA leido, el transmisor cree que el valor es", "au_lieu": "en vez de", "bon": "BUENO", "surv": "A VIGILAR", "retal": "RE-CALIBRAR", "conv_p": "Convertidor de Presion", "conv_t": "Convertidor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Caudal Max", "val_mbar": "Valor en mbar", "val_c": "Valor en C", "kfact": "Factor K auto", "photo": "Foto de la Placa del Transmisor", "photo_btn": "Tomar / Elegir foto de la placa", "photo_ok": "Foto guardada !", "photo_del": "Borrar foto", "cinq": "Calibracion Auto 5 Puntos (0-25-50-75-100%)", "cinq_info": "Escribe solo los 5 mA LEIDOS.", "cinq_btn": "Añadir los 5 puntos al Historial", "point": "Punto", "ecole": "ESCUELA - Instrumentacion - Capitulo por Capitulo - Releida", "diplome": "Descargar mi Diploma (PDF)"}
+    L = {"titre": "ANDRE-MAVIL ACADEMY - Calibrador + Escuela", "choisis": "Elige tu transmisor", "tech": "Técnico", "tag": "TAG", "install": "Instalación", "test": "Prueba en Campo", "applique": "Valor Aplicado", "lu": "Corriente LEIDA en Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LEIDO (Druck)", "ajouter": "Añadir esta prueba al Historial", "rapport": "Informes PDF + Excel", "pdf": "Descargar Informe PDF", "excel": "Descargar Archivo Excel (.xlsx)", "hist": "Historial", "effacer": "Borrar Historial", "aucun": "Sin prueba.", "ajoute_dabord": "Añade primero 1 prueba.", "form_lin": "Formula Lineal : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Caudal = K x raiz(DP)", "croit": "Con", "croit2": "mA leido, el transmisor cree que el valor es", "au_lieu": "en vez de", "bon": "BUENO", "surv": "A VIGILAR", "retal": "RE-CALIBRAR", "conv_p": "Convertidor de Presion", "conv_t": "Convertidor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Caudal Max", "val_mbar": "Valor en mbar", "val_c": "Valor en C", "kfact": "Factor K auto", "photo": "Foto de la Placa del Transmisor", "photo_btn": "Tomar / Elegir foto de la placa", "photo_ok": "Foto guardada !", "photo_del": "Borrar foto", "cinq": "Calibracion Auto 5 Puntos (0-25-50-75-100%)", "cinq_info": "Escribe solo los 5 mA LEIDOS.", "cinq_btn": "Añadir los 5 puntos al Historial", "point": "Punto", "ecole": "ANDRE-MAVIL ACADEMY - Instrumentacion - Capitulo por Capitulo", "diplome": "Descargar mi Diploma (PDF)"}
     jours = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"]; mois = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]; type_temp, type_press, type_debit, type_niv = "Temperatura", "Presion", "Caudal por DP (Raiz Cuadrada)", "Nivel"; unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 elif "Português" in langue:
-    L = {"titre": "CALIBRADOR + ESCOLA V7.5 V3 RELUE MOT A MOT", "choisis": "Escolha seu transmissor", "tech": "Técnico", "tag": "TAG", "install": "Instalação", "test": "Teste em Campo", "applique": "Valor Aplicado", "lu": "Corrente LIDA no Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LIDO (Druck)", "ajouter": "Adicionar este teste ao Histórico", "rapport": "Relatórios PDF + Excel", "pdf": "Baixar Relatório PDF", "excel": "Baixar Arquivo Excel (.xlsx)", "hist": "Histórico", "effacer": "Limpar Histórico", "aucun": "Nenhum teste.", "ajoute_dabord": "Adicione primeiro 1 teste.", "form_lin": "Formula Linear : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Vazao = K x raiz(DP)", "croit": "Com", "croit2": "mA lido, o transmissor pensa que o valor e", "au_lieu": "em vez de", "bon": "BOM", "surv": "A OBSERVAR", "retal": "RE-CALIBRAR", "conv_p": "Conversor de Pressao", "conv_t": "Conversor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Vazao Max", "val_mbar": "Valor em mbar", "val_c": "Valor em C", "kfact": "Fator K auto", "photo": "Foto da Placa do Transmissor", "photo_btn": "Tirar / Escolher foto da placa", "photo_ok": "Foto salva !", "photo_del": "Apagar foto", "cinq": "Calibracao Auto 5 Pontos (0-25-50-75-100%)", "cinq_info": "Digite so os 5 mA LIDOS.", "cinq_btn": "Adicionar os 5 pontos ao Historico", "point": "Ponto", "ecole": "ESCOLA - Instrumentacao - Capitulo por Capitulo - Releida", "diplome": "Baixar meu Diploma (PDF)"}
+    L = {"titre": "ANDRE-MAVIL ACADEMY - Calibrador + Escola", "choisis": "Escolha seu transmissor", "tech": "Técnico", "tag": "TAG", "install": "Instalação", "test": "Teste em Campo", "applique": "Valor Aplicado", "lu": "Corrente LIDA no Druck (mA)", "theo": "mA TEORICO", "lu2": "mA LIDO (Druck)", "ajouter": "Adicionar este teste ao Histórico", "rapport": "Relatórios PDF + Excel", "pdf": "Baixar Relatório PDF", "excel": "Baixar Arquivo Excel (.xlsx)", "hist": "Histórico", "effacer": "Limpar Histórico", "aucun": "Nenhum teste.", "ajoute_dabord": "Adicione primeiro 1 teste.", "form_lin": "Formula Linear : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Vazao = K x raiz(DP)", "croit": "Com", "croit2": "mA lido, o transmissor pensa que o valor e", "au_lieu": "em vez de", "bon": "BOM", "surv": "A OBSERVAR", "retal": "RE-CALIBRAR", "conv_p": "Conversor de Pressao", "conv_t": "Conversor de Temperatura", "courbe": "Curva", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Vazao Max", "val_mbar": "Valor em mbar", "val_c": "Valor em C", "kfact": "Fator K auto", "photo": "Foto da Placa do Transmissor", "photo_btn": "Tirar / Escolher foto da placa", "photo_ok": "Foto salva !", "photo_del": "Apagar foto", "cinq": "Calibracao Auto 5 Pontos (0-25-50-75-100%)", "cinq_info": "Digite so os 5 mA LIDOS.", "cinq_btn": "Adicionar os 5 pontos ao Historico", "point": "Ponto", "ecole": "ANDRE-MAVIL ACADEMY - Instrumentacao - Capitulo por Capitulo", "diplome": "Baixar meu Diploma (PDF)"}
     jours = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"]; mois = ["Janeiro","Fevereiro","Marco","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"]; type_temp, type_press, type_debit, type_niv = "Temperatura", "Pressao", "Vazao por DP (Raiz Quadrada)", "Nivel"; unite_debit_list = ["m3/h", "L/s", "kg/h", "T/h"]
 else:
-    L = {"titre": "CALIBRATEUR + ECOLE V7.5 V3 RELUE MOT A MOT", "choisis": "Choisis ton transmetteur", "tech": "Technicien", "tag": "TAG", "install": "Installation", "test": "Test Terrain", "applique": "Valeur Appliquée", "lu": "Courant LU sur Druck (mA)", "theo": "mA THÉORIQUE", "lu2": "mA LU (Druck)", "ajouter": "Ajouter ce test à l'Historique", "rapport": "Rapports PDF + Excel", "pdf": "Télécharger le Rapport PDF", "excel": "Télécharger le Fichier Excel (.xlsx)", "hist": "Historique", "effacer": "Effacer Historique", "aucun": "Aucun test.", "ajoute_dabord": "Ajoute d'abord 1 test à l'historique.", "form_lin": "Formule Linéaire : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Débit = K x racine(DP)", "croit": "Avec", "croit2": "mA lu, le transmetteur croit que la valeur est", "au_lieu": "au lieu de", "bon": "BON", "surv": "A SURVEILLER", "retal": "A RE-ETALONNER", "conv_p": "Convertisseur Pression", "conv_t": "Convertisseur Température", "courbe": "Courbe", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Débit Max", "val_mbar": "Valeur en mbar", "val_c": "Valeur en °C", "kfact": "K-Facteur auto", "photo": "Photo de la Plaque du Transmetteur", "photo_btn": "Prendre / Choisir une photo de la plaque", "photo_ok": "Photo enregistrée !", "photo_del": "Supprimer la photo", "cinq": "Calibration Auto 5 Points (0-25-50-75-100%)", "cinq_info": "Tu rentres SEULEMENT les 5 mA LUS.", "cinq_btn": "Ajouter les 5 points à l'Historique", "point": "Point", "ecole": "ECOLE - Instrumentation - Chapitre par Chapitre - Relue mot à mot", "diplome": "Télécharger mon Diplôme (PDF)"}
+    L = {"titre": "ANDRE-MAVIL ACADEMY - Calibrateur + Ecole", "choisis": "Choisis ton transmetteur", "tech": "Technicien", "tag": "TAG", "install": "Installation", "test": "Test Terrain", "applique": "Valeur Appliquée", "lu": "Courant LU sur Druck (mA)", "theo": "mA THÉORIQUE", "lu2": "mA LU (Druck)", "ajouter": "Ajouter ce test à l'Historique", "rapport": "Rapports PDF + Excel", "pdf": "Télécharger le Rapport PDF", "excel": "Télécharger le Fichier Excel (.xlsx)", "hist": "Historique", "effacer": "Effacer Historique", "aucun": "Aucun test.", "ajoute_dabord": "Ajoute d'abord 1 test à l'historique.", "form_lin": "Formule Linéaire : mA = 4 + (PV - Min) / (Max - Min) x 16", "form_dp": "Débit = K x racine(DP)", "croit": "Avec", "croit2": "mA lu, le transmetteur croit que la valeur est", "au_lieu": "au lieu de", "bon": "BON", "surv": "A SURVEILLER", "retal": "A RE-ETALONNER", "conv_p": "Convertisseur Pression", "conv_t": "Convertisseur Température", "courbe": "Courbe", "pvmin": "PV Min", "pvmax": "PV Max", "debitmax": "Débit Max", "val_mbar": "Valeur en mbar", "val_c": "Valeur en °C", "kfact": "K-Facteur auto", "photo": "Photo de la Plaque du Transmetteur", "photo_btn": "Prendre / Choisir une photo de la plaque", "photo_ok": "Photo enregistrée !", "photo_del": "Supprimer la photo", "cinq": "Calibration Auto 5 Points (0-25-50-75-100%)", "cinq_info": "Tu rentres SEULEMENT les 5 mA LUS.", "cinq_btn": "Ajouter les 5 points à l'Historique", "point": "Point", "ecole": "ANDRE-MAVIL ACADEMY - Instrumentation - Chapitre par Chapitre", "diplome": "Télécharger mon Diplôme (PDF)"}
     jours = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]; mois = ["Janvier","Fevrier","Mars","Avril","Mai","Juin","Juillet","Aout","Septembre","Octobre","Novembre","Decembre"]; type_temp, type_press, type_debit, type_niv = "Température", "Pression", "Débit par DP (Racine Carrée)", "Niveau"; unite_debit_list = ["m³/h", "L/s", "kg/h", "T/h"]
 
-# ==================== 📚 ECOLE - RELUE MOT A MOT ====================
+# ==================== 📚 ANDRE-MAVIL ACADEMY - RELUE MOT A MOT ====================
 CHAPITRES = {
 "CH1": {"titre": "Chapitre 1 : Découvrir l'instrumentation - À quoi cela sert-il ?",
 "prerequis": "Aucun prérequis. Il suffit de savoir lire et compter, et d'avoir déjà vu une usine, un réservoir ou une chaudière. Si tu sais ce qu'est un thermomètre, tu peux commencer.",
@@ -525,8 +525,8 @@ Tu dois avoir au moins 38 sur 48 aux QCM, tous les chapitres, et savoir faire un
 ]},
 }
 
-st.title(f"🛠️ {L['titre']}")
-st.caption("André Mavil Njikeu - Calibrateur + Vraie Ecole | Température - Pression - Débit DP - Niveau")
+st.title(f"🎓 {L['titre']}")
+st.caption("ANDRE-MAVIL ACADEMY | Mesure juste. Calibre comme un pro. | Douala - Cameroun | Fondateur : André Mavil Njikeu")
 st.subheader(f"1️⃣ {L['choisis']}")
 type_tx = st.selectbox(L['choisis'], [f"🌡️ {type_temp}", f"🔵 {type_press}", f"💧 {type_debit}", f"📏 {type_niv}"], label_visibility="collapsed")
 if type_temp in type_tx:
@@ -540,7 +540,7 @@ else:
 maintenant = datetime.now()
 date_texte = f"{jours[maintenant.weekday()]} {maintenant.day} {mois[maintenant.month-1]} {maintenant.year}"
 heure_texte = maintenant.strftime("%H:%M:%S")
-st.markdown(f"""<div style="background: linear-gradient(90deg, {couleur1}, {couleur2}); padding: 14px 18px; border-radius: 12px; color: white; text-align: center; font-size: 17px; font-weight: bold; margin-bottom: 5px;">📅 {date_texte} &nbsp; | &nbsp; 🕐 {heure_texte} &nbsp; | &nbsp; 📍 Douala</div><div style="text-align:center; font-size:13px; color:{couleur1}; font-weight:bold; margin-bottom:10px;">{emoji} {type_tx}</div>""", unsafe_allow_html=True)
+st.markdown(f"""<div style="background: linear-gradient(90deg, {couleur1}, {couleur2}); padding: 14px 18px; border-radius: 12px; color: white; text-align: center; font-size: 17px; font-weight: bold; margin-bottom: 5px;">📅 {date_texte} &nbsp; | &nbsp; 🕐 {heure_texte} &nbsp; | &nbsp; 📍 Douala</div><div style="text-align:center; font-size:13px; color:{couleur1}; font-weight:bold; margin-bottom:10px;">{emoji} {type_tx} | ANDRE-MAVIL ACADEMY</div>""", unsafe_allow_html=True)
 c0, c1, c2 = st.columns(3)
 with c0: technicien = st.text_input(L['tech'], value="André Mavil Njikeu")
 with c1: tag = st.text_input(L['tag'], value=tag_def)
@@ -553,12 +553,12 @@ if photo is not None:
 elif st.session_state.photo_plaque is not None:
     st.image(st.session_state.photo_plaque, caption=f"Plaque - {tag}", width=300)
     if st.button(f"🗑️ {L['photo_del']}"): st.session_state.photo_plaque = None; st.rerun()
-tab1, tab2, tab3, tab4 = st.tabs(["📊 Calibration", "🔄 Convertisseur", "📈 Courbe & Historique", "🎓 Ecole - Chapitre par Chapitre"])
+tab1, tab2, tab3, tab4 = st.tabs(["📊 Calibration", "🔄 Convertisseur", "📈 Courbe & Historique", "🎓 ANDRE-MAVIL ACADEMY"])
 def generer_excel():
     df_h = pd.DataFrame(st.session_state.historique); buffer = io.BytesIO()
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
         df_h.to_excel(writer, index=False, sheet_name="Calibration")
-        infos = pd.DataFrame({"Info": ["Technicien", "TAG", "Type", "PV Min", "PV Max", "Date"], "Valeur": [technicien, tag, type_clean, pv_min, pv_max, datetime.now().strftime("%d/%m/%Y %H:%M")]})
+        infos = pd.DataFrame({"Info": ["Ecole", "Technicien", "TAG", "Type", "PV Min", "PV Max", "Date"], "Valeur": ["ANDRE-MAVIL ACADEMY", technicien, tag, type_clean, pv_min, pv_max, datetime.now().strftime("%d/%m/%Y %H:%M")]})
         infos.to_excel(writer, index=False, sheet_name="Infos")
     buffer.seek(0); return buffer.getvalue()
 def generer_diplome(nom, score):
@@ -566,8 +566,9 @@ def generer_diplome(nom, score):
     pdf = FPDF(orientation="L", unit="mm", format="A4"); pdf.add_page()
     pdf.set_fill_color(108, 92, 231); pdf.rect(0, 0, 297, 210, "F")
     pdf.set_fill_color(255, 255, 255); pdf.rect(8, 8, 281, 194, "F")
-    pdf.set_text_color(108, 92, 231); pdf.set_font("Arial", "B", 32); pdf.cell(0, 25, clean_txt("DIPLOME"), ln=1, align="C")
-    pdf.set_font("Arial", "", 16); pdf.cell(0, 10, clean_txt("ECOLE D'INSTRUMENTATION DE DOUALA - CHAPITRE PAR CHAPITRE"), ln=1, align="C")
+    pdf.set_text_color(108, 92, 231); pdf.set_font("Arial", "B", 32); pdf.cell(0, 22, clean_txt("ANDRE-MAVIL ACADEMY"), ln=1, align="C")
+    pdf.set_font("Arial", "B", 28); pdf.cell(0, 18, clean_txt("DIPLOME"), ln=1, align="C")
+    pdf.set_font("Arial", "", 14); pdf.cell(0, 10, clean_txt("Ecole de l'Instrumentation et de la Calibration - Douala"), ln=1, align="C")
     pdf.set_font("Arial", "", 13); pdf.cell(0, 10, clean_txt("Decerne a :"), ln=1, align="C")
     pdf.set_text_color(0, 0, 0); pdf.set_font("Arial", "B", 28); pdf.cell(0, 18, clean_txt(nom.upper()), ln=1, align="C")
     pdf.set_font("Arial", "", 14); pdf.cell(0, 10, clean_txt("Pour avoir reussi les 12 Chapitres avec Prerequis + QCM :"), ln=1, align="C")
@@ -579,7 +580,7 @@ def generer_diplome(nom, score):
     pdf.cell(0, 10, clean_txt(f"MENTION : {mention} - Score QCM : {score} / 48"), ln=1, align="C")
     pdf.set_text_color(0, 0, 0); pdf.set_font("Arial", "", 12)
     pdf.cell(0, 10, clean_txt(f"Douala, le {datetime.now().strftime('%d/%m/%Y')}"), ln=1, align="C")
-    pdf.cell(0, 8, clean_txt(f"Fondateur : Andre Mavil Njikeu"), ln=1, align="C")
+    pdf.cell(0, 8, clean_txt(f"Fondateur : Andre Mavil Njikeu - ANDRE-MAVIL ACADEMY"), ln=1, align="C")
     pdf.cell(0, 8, clean_txt(f"Signature : {nom}"), ln=1, align="C")
     return bytes(pdf.output())
 with tab1:
@@ -630,12 +631,12 @@ with tab1:
     if st.session_state.historique:
         try:
             from fpdf import FPDF
-            pdf = FPDF(); pdf.add_page(); pdf.set_font("Arial", "B", 16); pdf.cell(0, 10, clean_txt("RAPPORT DE CALIBRATION - UNIVERSEL"), ln=1, align="C"); pdf.set_font("Arial", "", 11); pdf.cell(0, 8, clean_txt(f"Technicien : {technicien}"), ln=1); pdf.cell(0, 8, clean_txt(f"TAG : {tag} | Type : {type_clean}"), ln=1); pdf.cell(0, 8, clean_txt(f"Date : {datetime.now().strftime('%d/%m/%Y %H:%M')}"), ln=1); pdf.cell(0, 8, clean_txt(f"PV Min {pv_min} {unite_pv} | PV Max {pv_max} {unite_pv}"), ln=1)
+            pdf = FPDF(); pdf.add_page(); pdf.set_font("Arial", "B", 16); pdf.cell(0, 10, clean_txt("ANDRE-MAVIL ACADEMY - RAPPORT DE CALIBRATION"), ln=1, align="C"); pdf.set_font("Arial", "", 11); pdf.cell(0, 8, clean_txt(f"Technicien : {technicien}"), ln=1); pdf.cell(0, 8, clean_txt(f"TAG : {tag} | Type : {type_clean}"), ln=1); pdf.cell(0, 8, clean_txt(f"Date : {datetime.now().strftime('%d/%m/%Y %H:%M')}"), ln=1); pdf.cell(0, 8, clean_txt(f"PV Min {pv_min} {unite_pv} | PV Max {pv_max} {unite_pv}"), ln=1)
             if st.session_state.photo_plaque is not None: pdf.cell(0, 8, clean_txt("Photo de la plaque : voir fichier image joint"), ln=1)
             pdf.ln(5); pdf.set_font("Arial", "B", 9); pdf.cell(22, 8, "Point", border=1); pdf.cell(22, 8, "PV", border=1); pdf.cell(22, 8, "PV Theo", border=1); pdf.cell(25, 8, "mA Theo", border=1); pdf.cell(25, 8, "mA Lu", border=1); pdf.cell(25, 8, "Erreur %", border=1); pdf.cell(49, 8, "Statut", border=1, ln=1); pdf.set_font("Arial", "", 9)
             for r in st.session_state.historique:
                 pdf.cell(22, 8, clean_txt(str(r.get("Point", ""))), border=1); pdf.cell(22, 8, clean_txt(str(r["PV"])), border=1); pdf.cell(22, 8, clean_txt(str(r["PV Theo"])), border=1); pdf.cell(25, 8, clean_txt(str(r["mA Theo"])), border=1); pdf.cell(25, 8, clean_txt(str(r["mA Lu"])), border=1); pdf.cell(25, 8, clean_txt(str(r["Erreur %"])), border=1); pdf.cell(49, 8, clean_txt(str(r["Statut"])), border=1, ln=1)
-            pdf.ln(10); pdf.cell(0, 8, clean_txt(f"Conclusion : {len(st.session_state.historique)} points testes."), ln=1); pdf.cell(0, 8, clean_txt(f"Signe : {technicien}"), ln=1)
+            pdf.ln(10); pdf.cell(0, 8, clean_txt(f"Conclusion : {len(st.session_state.historique)} points testes."), ln=1); pdf.cell(0, 8, clean_txt(f"Signe : {technicien} - ANDRE-MAVIL ACADEMY"), ln=1)
             pdf_bytes = bytes(pdf.output()); st.download_button(f"📥 {L['pdf']}", data=pdf_bytes, file_name=f"Rapport_{tag}.pdf", mime="application/pdf", use_container_width=True)
             if st.session_state.photo_plaque is not None: st.download_button("📸 Télécharger la Photo de la Plaque (JPG)", data=st.session_state.photo_plaque, file_name=f"Plaque_{tag}.jpg", mime="image/jpeg", use_container_width=True)
         except Exception as e: st.warning(f"PDF en maintenance, utilise Excel. Erreur : {e}")
@@ -656,7 +657,7 @@ with tab3:
         if st.button(f"🗑️ {L['effacer']}", use_container_width=True): st.session_state.historique = []; st.rerun()
     else: st.info(L['aucun'])
 with tab4:
-    st.markdown(f"""<div style="background: linear-gradient(90deg, #6C5CE7, #00B894); padding: 16px; border-radius: 12px; color: white; text-align: center;"><h2 style="margin:0;">🎓 {L['ecole']}</h2><p style="margin:5px 0 0 0;">12 Chapitres - Prérequis au Début - QCM à la Fin - Par André Mavil Njikeu - Douala</p></div>""", unsafe_allow_html=True)
+    st.markdown(f"""<div style="background: linear-gradient(90deg, #6C5CE7, #00B894); padding: 16px; border-radius: 12px; color: white; text-align: center;"><h2 style="margin:0;">🎓 ANDRE-MAVIL ACADEMY</h2><p style="margin:5px 0 0 0;">L'Ecole de l'Instrumentation et de la Calibration - Douala | Mesure juste. Calibre comme un pro.</p><p style="margin:5px 0 0 0;">Fondateur : André Mavil Njikeu | 12 Chapitres - Prérequis au Début - QCM à la Fin</p></div>""", unsafe_allow_html=True)
     total_qcm = sum(st.session_state.scores_qcm.values()) if st.session_state.scores_qcm else 0
     st.markdown("---")
     col_s1, col_s2, col_s3 = st.columns(3)
@@ -664,20 +665,20 @@ with tab4:
     st.progress(total_qcm/48 if total_qcm>0 else 0.0)
     st.info("📌 Comment cela fonctionne : 1) Lis les PRÉREQUIS, 2) Lis les OBJECTIFS, 3) Lis le COURS en entier, 4) Fais les 4 QCM à la fin, 5) Valide ton score, 6) Passe au chapitre suivant.")
     if total_qcm >= 38:
-        st.success(f"🏆 BRAVO {technicien} ! Tu as {total_qcm}/48. Diplôme Mention TRÈS BIEN débloqué !")
+        st.success(f"🏆 BRAVO {technicien} ! Tu as {total_qcm}/48. Diplôme ANDRE-MAVIL ACADEMY Mention TRÈS BIEN débloqué !")
         try:
-            diplome_bytes = generer_diplome(technicien, total_qcm); st.download_button(f"🏆 {L['diplome']}", data=diplome_bytes, file_name=f"Diplome_{technicien.replace(' ', '_')}.pdf", mime="application/pdf", use_container_width=True)
+            diplome_bytes = generer_diplome(technicien, total_qcm); st.download_button(f"🏆 {L['diplome']}", data=diplome_bytes, file_name=f"Diplome_ANDRE-MAVIL-ACADEMY_{technicien.replace(' ', '_')}.pdf", mime="application/pdf", use_container_width=True)
         except Exception as e: st.warning(f"Diplôme : {e}")
     elif total_qcm >= 28:
         st.warning(f"👏 Bien {technicien}, {total_qcm}/48. Encore un peu pour TRÈS BIEN (il faut 38/48).")
         try:
-            diplome_bytes = generer_diplome(technicien, total_qcm); st.download_button(f"🏆 {L['diplome']} (Mention BIEN)", data=diplome_bytes, file_name=f"Diplome_{technicien.replace(' ', '_')}.pdf", mime="application/pdf", use_container_width=True)
+            diplome_bytes = generer_diplome(technicien, total_qcm); st.download_button(f"🏆 {L['diplome']} (Mention BIEN)", data=diplome_bytes, file_name=f"Diplome_ANDRE-MAVIL-ACADEMY_{technicien.replace(' ', '_')}.pdf", mime="application/pdf", use_container_width=True)
         except: pass
     else:
-        st.info(f"📚 {technicien}, fais les QCM chapitre par chapitre pour débloquer ton Diplôme. Il faut 28/48 pour BIEN, 38/48 pour TRÈS BIEN.")
+        st.info(f"📚 {technicien}, fais les QCM chapitre par chapitre pour débloquer ton Diplôme ANDRE-MAVIL ACADEMY. Il faut 28/48 pour BIEN, 38/48 pour TRÈS BIEN.")
     if st.button("🔄 Recommencer les QCM à zéro"): st.session_state.scores_qcm = {}; st.rerun()
     st.markdown("---")
-    st.subheader("📚 Parcours - Chapitre par Chapitre")
+    st.subheader("📚 Parcours - Chapitre par Chapitre - ANDRE-MAVIL ACADEMY")
     for key in list(CHAPITRES.keys()):
         coche = "✅" if st.session_state.scores_qcm.get(key, 0) >= 3 else ("📖" if key == "CH1" else "🔒")
         st.write(f"{coche} {CHAPITRES[key]['titre']} - Score : {st.session_state.scores_qcm.get(key, 0)} / 4")
@@ -709,6 +710,6 @@ with tab4:
         st.rerun()
     if choix in st.session_state.scores_qcm: st.info(f"Score déjà enregistré pour ce chapitre : {st.session_state.scores_qcm[choix]} / 4")
     st.markdown("---")
-    st.write("**Exercice Terrain Final (Chapitre 12) :** Va dans Calibration, mets PV Min 0, PV Max 10 bar, PV 5 bar. Tu dois trouver 12,00 mA. Si tu trouves 12,00 et QCM 38/48, tu es vraiment diplômé !")
+    st.write("**Exercice Terrain Final (Chapitre 12) :** Va dans Calibration, mets PV Min 0, PV Max 10 bar, PV 5 bar. Tu dois trouver 12,00 mA. Si tu trouves 12,00 et QCM 38/48, tu es vraiment diplômé ANDRE-MAVIL ACADEMY !")
 st.markdown("---")
-st.caption("V7.5 V3 RELUE MOT A MOT - André Mavil Njikeu | Photo + 5 Points + Vraie Ecole 12 Chapitres Prérequis + QCM + Diplôme | Sans Signature")
+st.caption("ANDRE-MAVIL ACADEMY - André Mavil Njikeu | Mesure juste. Calibre comme un pro. | Douala - Cameroun | Photo + 5 Points + 12 Chapitres Prérequis + QCM + Diplôme")
