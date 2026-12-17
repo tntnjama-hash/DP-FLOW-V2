@@ -13,12 +13,11 @@ def clean_txt(t):
         t=t.replace(e,"")
     t=t.replace("°","deg ").replace("³","3").replace("²","2").replace("√","sqrt ")
     return t.encode("latin-1",errors="ignore").decode("latin-1").strip()
-def formateur_cours(texte):
+def formater_cours(texte):
     t = str(texte)
     t = re.sub(r'\s(\d+)\.\s', r'\n\n\1. ', t)
     return t
-
-def forte_de_formatage(texte):
+def formater_liste(texte):
     t = str(texte)
     t = re.sub(r'\s(\d+)\)\s', r'\n- \1) ', t)
     return t
