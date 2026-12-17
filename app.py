@@ -71,69 +71,7 @@ CHAPITRES=get_chapitres(LANG)
 # Exemple: photos/pt.jpg, photos/vanne.jpg
 # Si la photo n'existe pas encore, l'appli affiche "Photo à ajouter" au lieu d'une fausse photo
 
-PHOTOS_CHAPITRES = {
-    "CH1": [
-        ("🏭 Une vraie usine - Tuyaux, vannes, transmetteurs, manos, tout est là", "photos/USINE_INSTRUMENTATION.jpg"),
-        ("🏭 Le transmetteur - L'oeil de l'usine", "photos/CAPTEUR_PRESSION.jpg"),
-    ],
-    "CH2": [
-        ("📟 Le transmetteur 4-20 mA - Avec boutons S et Z", "photos/TRANSMETTEUR_PRESSION.jpg"),
-        ("📟 Le transmetteur de Pression", "photos/CAPTEUR_PRESSION.jpg"),
-    ],
-    "CH3": [
-        ("🔵 PT - Transmetteur de Pression", "photos/CAPTEUR_PRESSION.jpg"),
-        ("🔵 PT Différentiel - Avec boutons S (Span) et Z (Zéro)", "photos/TRANSMETTEUR_PRESSION.jpg"),
-        ("📏 LT - Transmetteur de Niveau à bride - Monté sur le réservoir", "photos/LT_BRIDE.jpg"),
-        ("💧 FT - Débitmètre Massique Honeywell - 179.6 kg/h", "photos/FT_HONEYWELL.jpg"),
-    ],
-    "CH4": [
-        ("🏷️ Lire une plaque en 30s - PT100 / 4WIRE, RANGE 0 à 100°C, HART - Rosemount 644", "photos/PLAQUE_TRANSMETTEUR.jpg"),
-        ("🏷️ La plaque - S et Z sur le transmetteur", "photos/TRANSMETTEUR_PRESSION.jpg"),
-    ],
-    "CH5": [
-        ("🌡️ Sonde Pt100 / TT - La longue tige en inox, on la plonge dans le tuyau", "photos/CAPTEUR_TEMPERATURE.jpg"),
-        ("🌡️ TT Complet - À gauche le transmetteur bleu, à droite la sonde Pt100 seule", "photos/SONDE_pt100.jpg"),
-        ("🌡️ TT à tête rouge - Même chose que le bleu, juste la couleur qui change", "photos/TT_ROUGE.jpg"),
-        ("🌡️ 2 TT neufs avec écran - Ils affichent 20.0°C, température ambiante", "photos/TT_TRANSMETTEUR_TEMPERATURE.jpg"),
-    ],
-    "CH6": [
-        ("🔧 Calibration 5 points - 0% 25% 50% 75% 100% - Le Fluke mesure les mA", "photos/calibration_fluke.jpg"),
-    ],
-    "CH7": [
-        ("🔌 Câblage 2 fils - Rouge = 24V, Vert = Signal 4-20mA", "photos/cablage_2fils.jpg"),
-    ],
-    "CH8": [
-        ("🎯 Zéro (Z) et Span (S) - Les 2 boutons sur le transmetteur", "photos/TRANSMETTEUR_PRESSION.jpg"),
-    ],
-    "CH9": [
-        ("💧 Débit par DP - Q = K x √ΔP - La plaque crée la différence de pression", "photos/DIAGRAMME.jpg"),
-        ("💧 Débit par DP - Transmetteur différentiel 4-20 mA", "photos/TRANSMETTEUR_PRESSION.jpg"),
-        ("💧 FT - Débitmètre Massique - Il mesure directement en kg/h", "photos/FT_HONEYWELL.jpg"),
-    ],
-    "CH10": [
-        ("⚙️ Vanne de réglage + Servomoteur pneumatique", "photos/VANNE_REGULATION_PLUS_ACTIONNEUR.jpg"),
-        ("🎛️ Positionneur seul - 2 manos : SUPPLY + OUTPUT, écran = position de la vanne", "photos/POSITIONNEUR.jpg"),
-    ],
-    "CH11": [
-        ("📱 Communicateur HART 475 - Le téléphone du technicien", "photos/HART475.jpg"),
-        ("📱 HART - On se branche sur la boucle 4-20 mA", "photos/cablage_2fils.jpg"),
-    ],
-    "CH12": [
-        ("🛠️ Dépannage - Calibration avec le Fluke", "photos/calibration_fluke.jpg"),
-    ],
-}
 
-def afficher_photos_chapitre(code_chapitre):
-    st.markdown("### 📸 PHOTOS - Regarde les vrais éléments")
-    st.info("Ce sont les VRAIS éléments que tu vas voir à l'école / en usine. Pas des photos d'internet.")
-    photos = PHOTOS_CHAPITRES.get(code_chapitre, [])
-    for titre_photo, chemin_photo in photos:
-        st.markdown(f"**{titre_photo}**")
-        try:
-            st.image(chemin_photo, use_container_width=True)
-        except:
-            st.warning(f"📷 Photo à ajouter : {chemin_photo}")
-        st.markdown("---")
 def afficher_logo():
     fichiers = glob.glob("*.jpg") + glob.glob("*.jpeg") + glob.glob("*.png") + glob.glob("*.webp")
     fichiers_tries = sorted(fichiers, key=lambda x: (0 if "logo" in x.lower() else (1 if "whatsapp" in x.lower() else 2), x))
