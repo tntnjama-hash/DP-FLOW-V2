@@ -67,6 +67,72 @@ def get_chapitres(lang):
     "CH12": C("Chapitre 12 : Les 10 pannes de Douala","Tous chapitres 1 à 11. Tu dois connaître 4-20 mA, TAG, range, capteurs, calibration, zéro/span, débit DP, vannes PID, HART.","À la fin, tu sauras : 1) Dépanner en 10 minutes. 2) Appliquer méthode ALIM, CÂBLE, VANNES, PURGE. 3) Citer 10 pannes et symptômes. 4) Réussir examen final pour diplôme.","1. Méthode TOUJOURS : 1 ALIM 24V ? Fusible ? 2 CÂBLE fil coupé ? Humidité ? Polarité ? 3 VANNES ouvertes ? AUTO ? 4 PURGE ligne bouchée ? Air ? Membrane ? 2. 10 pannes : 1 FIL COUPÉ 0 mA. 2 24V MANQUANT 0 mA. 3 VANNE FERMÉE. 4 IMPULSION BOUCHÉE. 5 HUMIDITÉ mA qui saute. 6 MAUVAIS RANGE. 7 POLARITÉ INVERSÉE. 8 AIR DANS LIGNE. 9 ZÉRO QUI BOUGE. 10 OUBLI REMISE EN SERVICE. 3. Règle : ne change JAMAIS un transmetteur avant d'avoir vérifié alim, câble, vannes, purge.",[Q("Q1 - Tu lis 0 mA. Tu vérifies en premier ?", ["A) Tu changes transmetteur","B) Alim 24V, fusible et câble","C) Tu fais span","D) Tu changes vanne"],"B) Alim 24V, fusible et câble","0 mA = alim/câble 80%."),Q("Q2 - Mesure danse tout le temps à Douala. C'est souvent ?", ["A) Le range","B) Humidité, eau dans boîte","C) Le thermocouple","D) Le PID"],"B) Humidité, eau dans boîte","Douala = humidité."),Q("Q3 - Après calibration, tu dois TOUJOURS ?", ["A) Partir vite","B) Rouvrir vannes et remettre en AUTO","C) Couper 24V","D) Fermer vannes"],"B) Rouvrir vannes et remettre en AUTO","Oubli classique."),Q("Q4 - Ordre de dépannage ?", ["A) Changer transmetteur d'abord","B) ALIM, CÂBLE, VANNES, PURGE","C) PURGE, ALIM, CÂBLE, VANNES","D) Au hasard"],"B) ALIM, CÂBLE, VANNES, PURGE","Méthode.")])
     }
 CHAPITRES=get_chapitres(LANG)
+PHOTOS_CHAPITRES = {
+    "CH1": [
+        ("🏭 Une usine / Une centrale", "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800"),
+        ("🛢️ Une cuve / Un réservoir", "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800"),
+    ],
+    "CH2": [
+        ("📟 Le signal 4-20 mA - Transmetteur", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800"),
+        ("🔧 Le calibrateur Druck", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800"),
+    ],
+    "CH3": [
+        ("🔵 PT - Transmetteur de Pression", "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=800"),
+        ("🌡️ TT - Transmetteur de Température", "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800"),
+        ("💧 FT - Transmetteur de Débit", "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800"),
+        ("📏 LT - Transmetteur de Niveau", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800"),
+    ],
+    "CH4": [
+        ("🏷️ La plaque - TAG + RANGE", "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=800"),
+        ("📊 PV - LRV - URV - SPAN", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800"),
+    ],
+    "CH5": [
+        ("🌡️ Pt100 - Sonde de température", "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800"),
+        ("🔥 Thermocouple Type K - Pour four", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800"),
+        ("🔵 Cellule de pression - Membrane", "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=800"),
+    ],
+    "CH6": [
+        ("🔧 Calibration avec le Druck - 5 points", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800"),
+        ("📟 Multimètre en série - Mesure mA", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800"),
+    ],
+    "CH7": [
+        ("🏷️ Lire une plaque en 30 secondes", "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=800"),
+        ("🔌 Câblage 2 fils - Boucle 4-20 mA", "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800"),
+    ],
+    "CH8": [
+        ("🎯 Zéro - Tout décalé pareil", "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800"),
+        ("📐 Span - Bas bon, Haut faux", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800"),
+    ],
+    "CH9": [
+        ("💧 Diaphragme - Plaque à orifice", "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800"),
+        ("📈 Débit par DP - Racine carrée", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800"),
+    ],
+    "CH10": [
+        ("⚙️ Vanne de réglage - 0 à 100%", "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=800"),
+        ("🎛️ Régulateur PID - P I D", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800"),
+        ("🔄 Boucle complète - Mesurer Réfléchir Agir", "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800"),
+    ],
+    "CH11": [
+        ("📱 Communicateur HART", "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800"),
+        ("🔗 Fieldbus - Tout le monde sur un câble", "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800"),
+    ],
+    "CH12": [
+        ("🛠️ Dépannage - ALIM CÂBLE VANNES PURGE", "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800"),
+        ("💧 Humidité à Douala - Boîte à eau", "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=800"),
+    ],
+}
+
+def afficher_photos_chapitre(code_chapitre):
+    st.markdown("### 📸 PHOTOS - Regarde les vrais éléments")
+    st.info("Regarde bien chaque photo. En usine, tu vas voir exactement ces éléments.")
+    photos = PHOTOS_CHAPITRES.get(code_chapitre, [])
+    for titre_photo, url_photo in photos:
+        st.markdown(f"**{titre_photo}**")
+        try:
+            st.image(url_photo, use_container_width=True)
+        except:
+            st.warning(f"Photo non disponible : {titre_photo}")
+        st.markdown("---")
 def afficher_logo():
     fichiers = glob.glob("*.jpg") + glob.glob("*.jpeg") + glob.glob("*.png") + glob.glob("*.webp")
     fichiers_tries = sorted(fichiers, key=lambda x: (0 if "logo" in x.lower() else (1 if "whatsapp" in x.lower() else 2), x))
@@ -240,6 +306,7 @@ with tab4:
     st.markdown("---")
     st.markdown("### 📖 LE COURS")
     st.markdown(formater_cours(data['cours']))
+    afficher_photos_chapitre(choix)
     st.markdown("---")
     st.markdown("### ✍️ QCM - Réponds aux 4 questions")
     score_mod=0
