@@ -73,64 +73,67 @@ CHAPITRES=get_chapitres(LANG)
 
 PHOTOS_CHAPITRES = {
     "CH1": [
-        ("🏭 Une vraie usine - Tuyaux, vannes, transmetteurs, manos, tout est là", "photos/usine_tuyauterie.jpg"),
-        ("🏭 Le transmetteur - L'oeil de l'usine", "photos/pt.jpg"),
+        ("🏭 Une vraie usine - Tuyaux, vannes, transmetteurs, manos, tout est là", "photos/USINE_INSTRUMENTATION.jpg"),
+        ("🏭 Le transmetteur - L'oeil de l'usine", "photos/CAPTEUR_PRESSION.jpg"),
     ],
     "CH2": [
-        ("📟 Le transmetteur 4-20 mA - Avec boutons S et Z", "photos/pt_dp.jpg"),
-        ("📟 Le transmetteur 4-20 mA - 2 fils, 24VDC", "photos/pt_dp2.jpg"),
+        ("📟 Le transmetteur 4-20 mA - Avec boutons S et Z", "photos/TRANSMETTEUR_PRESSION.jpg"),
+        ("📟 Le transmetteur de Pression", "photos/CAPTEUR_PRESSION.jpg"),
     ],
     "CH3": [
-        ("🔵 PT - Transmetteur de Pression - Affiche 0.000 KPa", "photos/pt.jpg"),
-        ("🔵 PT Compact - Sans écran, il se visse direct sur le tuyau", "photos/pt_compact.jpg"),
-        ("🔵 PT Différentiel - Avec boutons S (Span) et Z (Zéro)", "photos/pt_dp.jpg"),
-        ("🔵 PT Différentiel + Manifold 5 vannes - H = Haute, L = Basse - Affiche 248.5 mbar", "photos/pt_manifold.jpg"),
-        ("🔵 PT avec Séparateur - Membrane déportée par capillaire - Pour produit chaud / corrosif", "photos/pt_separateur.jpg"),
-        ("📏 LT - Transmetteur de Niveau à bride - Monté sur le réservoir", "photos/lt_bride.jpg"),
-        ("💧 FT - Débitmètre Massique Honeywell - 179.6 kg/h", "photos/ft_honeywell.jpg"),
+        ("🔵 PT - Transmetteur de Pression", "photos/CAPTEUR_PRESSION.jpg"),
+        ("🔵 PT Différentiel - Avec boutons S (Span) et Z (Zéro)", "photos/TRANSMETTEUR_PRESSION.jpg"),
+        ("📏 LT - Transmetteur de Niveau à bride - Monté sur le réservoir", "photos/LT_BRIDE.jpg"),
+        ("💧 FT - Débitmètre Massique Honeywell - 179.6 kg/h", "photos/FT_HONEYWELL.jpg"),
     ],
     "CH4": [
-        ("🏷️ Lire une plaque en 30s - PT100 / 4WIRE, RANGE 0 à 100°C, HART - Rosemount 644", "photos/plaque_tt.jpg"),
-        ("🏷️ La plaque - S et Z sur le transmetteur", "photos/pt_dp.jpg"),
+        ("🏷️ Lire une plaque en 30s - PT100 / 4WIRE, RANGE 0 à 100°C, HART - Rosemount 644", "photos/PLAQUE_TRANSMETTEUR.jpg"),
+        ("🏷️ La plaque - S et Z sur le transmetteur", "photos/TRANSMETTEUR_PRESSION.jpg"),
     ],
     "CH5": [
-        ("🌡️ Sonde Pt100 / TT - La longue tige en inox, on la plonge dans le tuyau", "photos/sonde_pt100.jpg"),
-        ("🌡️ TT Complet - À gauche le transmetteur bleu, à droite la sonde Pt100 seule", "photos/tt_complet.jpg"),
-        ("🌡️ TT à tête rouge - Même chose que le bleu, juste la couleur qui change", "photos/tt_rouge.jpg"),
-        ("🌡️ 2 TT neufs avec écran - Ils affichent 20.0°C, température ambiante", "photos/tt_double.jpg"),
+        ("🌡️ Sonde Pt100 / TT - La longue tige en inox, on la plonge dans le tuyau", "photos/CAPTEUR_TEMPERATURE.jpg"),
+        ("🌡️ TT Complet - À gauche le transmetteur bleu, à droite la sonde Pt100 seule", "photos/SONDE_pt100.jpg"),
+        ("🌡️ TT à tête rouge - Même chose que le bleu, juste la couleur qui change", "photos/TT_ROUGE.jpg"),
+        ("🌡️ 2 TT neufs avec écran - Ils affichent 20.0°C, température ambiante", "photos/TT_TRANSMETTEUR_TEMPERATURE.jpg"),
     ],
     "CH6": [
         ("🔧 Calibration 5 points - 0% 25% 50% 75% 100% - Le Fluke mesure les mA", "photos/calibration_fluke.jpg"),
-        ("🔧 Calibration avec la pompe - Le mano affiche 0.0 bar", "photos/pompe_calibration.jpg"),
     ],
     "CH7": [
-        ("🔌 Câblage - 24VDC + 4-20mA - Voir le schéma à droite", "photos/cablage.jpg"),
         ("🔌 Câblage 2 fils - Rouge = 24V, Vert = Signal 4-20mA", "photos/cablage_2fils.jpg"),
     ],
     "CH8": [
-        ("🎯 Zéro (Z) et Span (S) - Les 2 boutons sur le transmetteur", "photos/pt_dp.jpg"),
-        ("🎯 Manifold 5 vannes - Pour faire le zéro sans démonter", "photos/pt_manifold.jpg"),
+        ("🎯 Zéro (Z) et Span (S) - Les 2 boutons sur le transmetteur", "photos/TRANSMETTEUR_PRESSION.jpg"),
     ],
     "CH9": [
-        ("💧 Débit par DP - Q = K x √ΔP - La plaque crée la différence de pression", "photos/diaphragme.jpg"),
-        ("💧 Débit par DP - Transmetteur différentiel 4-20 mA", "photos/pt_dp2.jpg"),
-        ("💧 FT - Débitmètre Massique - Il mesure directement en kg/h", "photos/ft_honeywell.jpg"),
+        ("💧 Débit par DP - Q = K x √ΔP - La plaque crée la différence de pression", "photos/DIAGRAMME.jpg"),
+        ("💧 Débit par DP - Transmetteur différentiel 4-20 mA", "photos/TRANSMETTEUR_PRESSION.jpg"),
+        ("💧 FT - Débitmètre Massique - Il mesure directement en kg/h", "photos/FT_HONEYWELL.jpg"),
     ],
     "CH10": [
-        ("⚙️ Vanne de réglage + Servomoteur pneumatique", "photos/vanne.jpg"),
-        ("🎛️ Vanne + Positionneur - Le petit boîtier qui commande la vanne", "photos/vanne_positionneur.jpg"),
-        ("🎛️ Positionneur seul - 2 manos : SUPPLY + OUTPUT, écran = position de la vanne", "photos/positionneur.jpg"),
-        ("⚙️ Schéma Vanne de Régulation - Actionneur + Corps + Positionneur + I/P + Détendeur", "photos/vanne_schema.jpg"),
+        ("⚙️ Vanne de réglage + Servomoteur pneumatique", "photos/VANNE_REGULATION_PLUS_ACTIONNEUR.jpg"),
+        ("🎛️ Positionneur seul - 2 manos : SUPPLY + OUTPUT, écran = position de la vanne", "photos/POSITIONNEUR.jpg"),
     ],
     "CH11": [
-        ("📱 Communicateur HART 475 - Le téléphone du technicien", "photos/hart475.jpg"),
-        ("📱 HART - On se branche sur la boucle 4-20 mA", "photos/cablage.jpg"),
+        ("📱 Communicateur HART 475 - Le téléphone du technicien", "photos/HART475.jpg"),
+        ("📱 HART - On se branche sur la boucle 4-20 mA", "photos/cablage_2fils.jpg"),
     ],
     "CH12": [
-        ("🛠️ Dépannage - Pompe de calibration pour tester sur place", "photos/pompe_calibration.jpg"),
-        ("🛠️ Manifold 5 vannes - Pour isoler, purger et faire le zéro sans démonter", "photos/pt_manifold.jpg"),
+        ("🛠️ Dépannage - Calibration avec le Fluke", "photos/calibration_fluke.jpg"),
     ],
 }
+
+def afficher_photos_chapitre(code_chapitre):
+    st.markdown("### 📸 PHOTOS - Regarde les vrais éléments")
+    st.info("Ce sont les VRAIS éléments que tu vas voir à l'école / en usine. Pas des photos d'internet.")
+    photos = PHOTOS_CHAPITRES.get(code_chapitre, [])
+    for titre_photo, chemin_photo in photos:
+        st.markdown(f"**{titre_photo}**")
+        try:
+            st.image(chemin_photo, use_container_width=True)
+        except:
+            st.warning(f"📷 Photo à ajouter : {chemin_photo}")
+        st.markdown("---")
 
 def afficher_photos_chapitre(code_chapitre):
     st.markdown("### 📸 PHOTOS - Regarde les vrais éléments")
