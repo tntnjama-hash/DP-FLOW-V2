@@ -134,41 +134,6 @@ def afficher_photos_chapitre(code_chapitre):
         except:
             st.warning(f"📷 Photo à ajouter : {chemin_photo}")
         st.markdown("---")
-
-def afficher_photos_chapitre(code_chapitre):
-    st.markdown("### 📸 PHOTOS - Regarde les vrais éléments")
-    st.info("Ce sont les VRAIS éléments que tu vas voir à l'école / en usine. Pas des photos d'internet.")
-    photos = PHOTOS_CHAPITRES.get(code_chapitre, [])
-    for titre_photo, chemin_photo in photos:
-        st.markdown(f"**{titre_photo}**")
-        try:
-            st.image(chemin_photo, use_container_width=True)
-        except:
-            st.warning(f"📷 Photo à ajouter : {chemin_photo}")
-        st.markdown("---")
-def afficher_photos_chapitre(code_chapitre):
-    st.markdown("### 📸 PHOTOS - Regarde les vrais éléments")
-    photos = PHOTOS_CHAPITRES.get(code_chapitre, [])
-    for titre_photo, chemin_photo in photos:
-        st.markdown(f"**{titre_photo}**")
-        try:
-            st.image(chemin_photo, use_container_width=True)
-        except:
-            st.warning(f"📷 Photo à ajouter : {chemin_photo} - Prends une photo de cet élément à l'école et mets-la dans le dossier photos")
-        st.markdown("---")
-    
-
-def afficher_photos_chapitre(code_chapitre):
-    st.markdown("### 📸 PHOTOS - Regarde les vrais éléments")
-    st.info("Regarde bien chaque photo. En usine, tu vas voir exactement ces éléments.")
-    photos = PHOTOS_CHAPITRES.get(code_chapitre, [])
-    for titre_photo, url_photo in photos:
-        st.markdown(f"**{titre_photo}**")
-        try:
-            st.image(url_photo, use_container_width=True)
-        except:
-            st.warning(f"Photo non disponible : {titre_photo}")
-        st.markdown("---")
 def afficher_logo():
     fichiers = glob.glob("*.jpg") + glob.glob("*.jpeg") + glob.glob("*.png") + glob.glob("*.webp")
     fichiers_tries = sorted(fichiers, key=lambda x: (0 if "logo" in x.lower() else (1 if "whatsapp" in x.lower() else 2), x))
