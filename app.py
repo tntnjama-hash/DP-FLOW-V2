@@ -275,6 +275,7 @@ with tab4:
     st.markdown(formater_cours(data['cours']))
     st.markdown("---")
     afficher_photos_chapitre(choix)
+    afficher_video_chapitre(choix)
     st.markdown("---")
     st.markdown("### ✍️ QCM - Réponds aux 4 questions")
     score_mod=0
