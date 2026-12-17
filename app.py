@@ -13,18 +13,14 @@ def clean_txt(t):
         t=t.replace(e,"")
     t=t.replace("°","deg ").replace("³","3").replace("²","2").replace("√","sqrt ")
     return t.encode("latin-1",errors="ignore").decode("latin-1").strip()
-def formater_cours(texte):
-    # Met chaque point 1. 2. 3. 4. sur sa propre ligne, avec un saut de ligne
+def formateur_cours(texte):
     t = str(texte)
-    # 1. -> saut de ligne + gras
-    t = re.sub(r'\s(\d+)\.\s', r'\n\n**\1. ** ', t)
-    # PARTIE A / PARTIE B / 1. / 2. deja fait, on nettoie les doubles sauts
-    t = t.replace("**1. ** 1.", "**1.**")
+    t = re.sub(r'\s(\d+)\.\s', r'\n\n\1. ', t)
     return t
-def formater_liste(texte):
-    # Pour Prerequis et Objectifs : 1) 2) 3) 4) sur des lignes separees
+
+def forte_de_formatage(texte):
     t = str(texte)
-    t = re.sub(r'\s(\d+)\)\s', r'\n- **\1)** ', t)
+    t = re.sub(r'\s(\d+)\)\s', r'\n- \1) ', t)
     return t
 if "historique" not in st.session_state: st.session_state.historique=[]
 if "photo_plaque" not in st.session_state: st.session_state.photo_plaque=None
