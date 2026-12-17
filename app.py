@@ -243,7 +243,7 @@ with tab4:
     st.markdown("---")
     st.markdown("### 📖 LE COURS")
     st.markdown(formater_cours(data['cours']))
-   def afficher_photos_chapitre(code_chapitre):
+def afficher_photos_chapitre(code_chapitre):
     st.markdown("### 📸 PHOTOS - Regarde les vrais éléments")
     photos = PHOTOS_CHAPITRES.get(code_chapitre, [])
     for titre_photo, chemin_photo in photos:
