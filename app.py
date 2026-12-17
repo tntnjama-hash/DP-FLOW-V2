@@ -91,6 +91,16 @@ def afficher_photos_chapitre(code_chapitre):
         except:
             st.warning(f"Photo a ajouter : {chemin_photo}")
         st.markdown("---")
+
+VIDEOS_CHAPITRES = {
+    "CH6": "https://www.youtube.com/watch?v=L7T92J7wpzE",
+}
+
+def afficher_video_chapitre(code_chapitre):
+    if code_chapitre in VIDEOS_CHAPITRES:
+        st.markdown("### 🎥 VIDEO - Regarde en vrai la calibration")
+        st.video(VIDEOS_CHAPITRES[code_chapitre])
+        st.markdown("---")
 def afficher_logo():
     fichiers = glob.glob("*.jpg") + glob.glob("*.jpeg") + glob.glob("*.png") + glob.glob("*.webp")
     fichiers_tries = sorted(fichiers, key=lambda x: (0 if "logo" in x.lower() else (1 if "whatsapp" in x.lower() else 2), x))
