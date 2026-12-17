@@ -253,7 +253,7 @@ def afficher_photos_chapitre(code_chapitre):
         except:
             st.warning(f"📷 Photo à ajouter : {chemin_photo}")
         st.markdown("---")
- afficher_photos_chapitre(choix)
+def afficher_photos_chapitre...
     st.markdown("---")
     st.markdown("### ✍️ QCM - Réponds aux 4 questions")
     score_mod=0
