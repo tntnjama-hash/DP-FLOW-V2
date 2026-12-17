@@ -70,8 +70,6 @@ CHAPITRES=get_chapitres(LANG)
 # Tu mets tes photos dans GitHub dans un dossier "photos"
 # Exemple: photos/pt.jpg, photos/vanne.jpg
 # Si la photo n'existe pas encore, l'appli affiche "Photo à ajouter" au lieu d'une fausse photo
-
-
 def afficher_logo():
     fichiers = glob.glob("*.jpg") + glob.glob("*.jpeg") + glob.glob("*.png") + glob.glob("*.webp")
     fichiers_tries = sorted(fichiers, key=lambda x: (0 if "logo" in x.lower() else (1 if "whatsapp" in x.lower() else 2), x))
