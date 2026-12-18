@@ -141,7 +141,7 @@ tab0,tab1,tab2,tab3,tab4,tab5,tab6=st.tabs(["🏠 Accueil","📊 Calibration","�
 if "examen_fini" not in st.session_state: st.session_state.examen_fini=False
 if "compris" not in st.session_state: st.session_state.compris={}
 df_h=pd.DataFrame(st.session_state.historique); buffer=io.BytesIO()
-    with pd.ExcelWriter(buffer,engine="openpyxl") as writer:
+with pd.ExcelWriter(buffer,engine="openpyxl") as writer:
         df_h.to_excel(writer,index=False,sheet_name="Calibration")
         infos=pd.DataFrame({"Info":["Ecole","Technicien","TAG","Type","PV Min","PV Max","Date"],"Valeur":["ANDRE-MAVIL ACADEMY",technicien,tag,type_clean,pv_min,pv_max,datetime.now().strftime("%d/%m/%Y %H:%M")]})
         infos.to_excel(writer,index=False,sheet_name="Infos")
