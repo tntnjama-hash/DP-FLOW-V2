@@ -137,8 +137,9 @@ if photo is not None:
 elif st.session_state.photo_plaque is not None:
     st.image(st.session_state.photo_plaque,caption=f"Plaque - {tag}",width=300)
     if st.button(f"🗑️ {L['photo_del']}"): st.session_state.photo_plaque=None; st.rerun()
-tab0,tab1,tab2,tab3,tab4=st.tabs(["🏠 Accueil","📊 Calibration","🔄 Convertisseur","📈 Courbe & Historique","🎓 ANDRE-MAVIL ACADEMY"])
-def generer_excel():
+tab0,tab1,tab2,tab3,tab4,tab5,tab6=st.tabs(["🏠 Accueil","📊 Calibration","🔄 Convertisseur","📈 Courbe & Historique","🎓 ANDRE-MAVIL ACADEMY","🏆 Examen Final","🛠️ Trouve la Panne"])
+if "examen_fini" not in st.session_state: st.session_state.examen_fini=False
+if "compris" not in st.session_state: st.session_state.compris={}
     df_h=pd.DataFrame(st.session_state.historique); buffer=io.BytesIO()
     with pd.ExcelWriter(buffer,engine="openpyxl") as writer:
         df_h.to_excel(writer,index=False,sheet_name="Calibration")
@@ -292,4 +293,78 @@ with tab4:
         else: st.warning(f"Score : {score_mod} / 4. Il faut 3/4 pour valider.")
         st.rerun()
 st.markdown("---")
+# ============ 🏆 EXAMEN FINAL ============
+with tab5:
+    st.markdown("## 🏆 EXAMEN FINAL - 20 Questions / 20 Minutes")
+    st.warning("Tu dois avoir fini les 12 chapitres. Si tu as 16/20, tu as ton diplôme TRÈS BIEN.")
+    if st.button("▶️ Commencer l'Examen Final", use_container_width=True):
+        st.session_state.examen_fini=False
+        st.session_state.examen_reponses={}
+        st.rerun()
+    # On prend 20 questions de tous les chapitres
+    toutes_q=[]
+    for code, d in CHAPITRES.items():
+        for q in d["qcm"]:
+            toutes_q.append((code,q))
+    import random
+    random.seed(42)
+    questions_examen = toutes_q[:20]  # 20 premieres, melangees deja
+    score_ex=0
+    for i,(code,q) in enumerate(questions_examen):
+        st.markdown(f"**{i+1}. [{code}] {q['q']}**")
+        rep=st.radio(f"Examen Q{i+1}", q["options"], key=f"ex_{i}", index=None)
+        if rep is not None:
+            if rep==q["rep"]:
+                st.success("✅ Bon !")
+                score_ex+=1
+            else:
+                st.error(f"❌ Mauvaise. Bonne réponse : {q['rep']} - {q['expl']}")
+        st.markdown("---")
+    if st.button("✅ Terminer l'Examen - Voir mon score", use_container_width=True):
+        st.session_state.examen_fini=True
+        st.session_state.score_examen=score_ex
+    if st.session_state.examen_fini:
+        sc=st.session_state.get("score_examen", score_ex)
+        st.metric("Score Examen Final", f"{sc} / 20")
+        if sc>=16:
+            st.success(f"🏆 BRAVO {technicien} ! {sc}/20 - DIPLÔME TRÈS BIEN DÉBLOQUÉ !")
+            try:
+                diplome_bytes=generer_diplome(technicien, int(sc*2.4))
+                st.download_button("🏆 Télécharger mon Diplôme Examen", data=diplome_bytes, file_name=f"Diplome_Examen_{technicien.replace(' ','_')}.pdf", mime="application/pdf", use_container_width=True)
+            except Exception as e: st.warning(f"Diplôme : {e}")
+        elif sc>=12:
+            st.warning(f"👏 Pas loin {technicien}, {sc}/20. Il faut 16/20. Refais les chapitres CH6 et CH12.")
+        else:
+            st.error(f"📚 {sc}/20. Relis les chapitres et recommence. Tu peux le faire !")
+
+# ============ 🛠️ SIMULATEUR DE PANNE ============
+with tab6:
+    st.markdown("## 🛠️ SIMULATEUR - Trouve la Panne à Douala")
+    st.info("10 cas réels. Tu es le technicien. Tu choisis la bonne action.")
+    pannes=[
+        ("PT-1001 affiche 0.00 mA", ["A) Changer le transmetteur","B) Vérifier 24V, fusible et câble","C) Faire le zéro","D) Changer le range"], "B) Vérifier 24V, fusible et câble", "0 mA = 80% alim / câble. Ne change JAMAIS le transmetteur d'abord."),
+        ("La mesure danse, saute tout le temps", ["A) Changer le range","B) Vérifier humidité / eau dans la boîte","C) Faire le span","D) Changer le Druck"], "B) Vérifier humidité / eau dans la boîte", "Douala = humidité. Eau dans la boîte = mesure qui danse."),
+        ("Après calibration, la vanne ne bouge plus", ["A) Couper le 24V","B) Remettre en AUTO et rouvrir les vannes","C) Changer le transmetteur","D) Partir vite"], "B) Remettre en AUTO et rouvrir les vannes", "Oubli classique ! Tu es resté en MANUEL."),
+        ("Thermocouple : température BAISSE quand ça chauffe", ["A) Normal","B) Polarité inversée, inverser + et -","C) Membrane bouchée","D) Fusible grillé"], "B) Polarité inversée, inverser + et -", "Jaune = +, Rouge = -. Si inversé, ça baisse."),
+        ("Transmetteur 24V alimenté en 12V, bloque à 15 mA", ["A) Changer transmetteur","B) Mettre alim 24V","C) Faire le zéro","D) Changer le range"], "B) Mettre alim 24V", "12V ne peut pas pousser jusqu'à 20 mA."),
+        ("Pt100 affiche -50°C tout le temps", ["A) Normal","B) Fil coupé","C) Court-circuit","D) Vanne fermée"], "B) Fil coupé", "Fil coupé = résistance infinie = -50°C."),
+        ("DP à 50%, débit affiché à 50% - C'est faux ?", ["A) Non c'est bon","B) Oui, DP 50% = Débit 70.7%","C) Oui, DP 50% = Débit 25%","D) Je ne sais pas"], "B) Oui, DP 50% = Débit 70.7%", "Racine carrée ! Racine(0.5)=0.707."),
+        ("Transmetteur 0-10 bar, automate 0-16 bar. PV 5 bar, automate affiche ?", ["A) 5 bar","B) 8 bar","C) 10 bar","D) 12 bar"], "B) 8 bar", "12 mA = 50% de 16 = 8 bar. Les ranges doivent être identiques."),
+        ("Niveau ne monte pas, transmetteur BON", ["A) Changer transmetteur","B) Vérifier vanne en AUTO, air, blocage","C) Changer Druck","D) Faire le zéro"], "B) Vérifier vanne en AUTO, air, blocage", "Problème après le transmetteur, pas le transmetteur."),
+        ("4.50 mA à 0 bar et 20.50 mA à 10 bar", ["A) Span","B) Zéro décalé de +0.50","C) Linéarité","D) Câble"], "B) Zéro décalé de +0.50", "Tout décalé pareil = Zéro. On règle zéro d'abord."),
+    ]
+    score_panne=0
+    for i,(titre,opts,bonne,expl) in enumerate(pannes):
+        st.markdown(f"**Cas {i+1} : {titre}**")
+        rep=st.radio(f"Ta solution Cas {i+1}", opts, key=f"panne_{i}", index=None)
+        if rep is not None:
+            if rep==bonne:
+                st.success(f"✅ BRAVO ! {expl}")
+                score_panne+=1
+            else:
+                st.error(f"❌ Pas encore. Bonne réponse : {bonne}. {expl}")
+        st.markdown("---")
+    st.metric("Score Simulateur", f"{score_panne} / 10")
+    if score_panne>=8:
+        st.success("🏆 Tu es prêt pour le terrain à Douala !")
 st.caption("ANDRE-MAVIL ACADEMY - André Mavil Njikeu | Mesure juste. Calibre comme un pro. | Douala - Cameroun")
