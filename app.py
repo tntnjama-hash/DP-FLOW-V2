@@ -94,6 +94,7 @@ def afficher_photos_chapitre(code_chapitre):
 
 VIDEOS_CHAPITRES = {
     "CH6": "https://www.youtube.com/watch?v=L7T92J7wpzE",
+    "CH10": "https://www.youtube.com/watch?v=ALOPKxtwebk&t=11s",
 }
 
 def afficher_video_chapitre(code_chapitre):
