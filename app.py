@@ -140,12 +140,15 @@ elif st.session_state.photo_plaque is not None:
 tab0,tab1,tab2,tab3,tab4,tab5,tab6=st.tabs(["🏠 Accueil","📊 Calibration","🔄 Convertisseur","📈 Courbe & Historique","🎓 ANDRE-MAVIL ACADEMY","🏆 Examen Final","🛠️ Trouve la Panne"])
 if "examen_fini" not in st.session_state: st.session_state.examen_fini=False
 if "compris" not in st.session_state: st.session_state.compris={}
-df_h=pd.DataFrame(st.session_state.historique); buffer=io.BytesIO()
-with pd.ExcelWriter(buffer,engine="openpyxl") as writer:
+def generer_excel():
+    df_h=pd.DataFrame(st.session_state.historique)
+    buffer=io.BytesIO()
+    with pd.ExcelWriter(buffer,engine="openpyxl") as writer:
         df_h.to_excel(writer,index=False,sheet_name="Calibration")
         infos=pd.DataFrame({"Info":["Ecole","Technicien","TAG","Type","PV Min","PV Max","Date"],"Valeur":["ANDRE-MAVIL ACADEMY",technicien,tag,type_clean,pv_min,pv_max,datetime.now().strftime("%d/%m/%Y %H:%M")]})
         infos.to_excel(writer,index=False,sheet_name="Infos")
- buffer.seek(0); return buffer.getvalue()
+    buffer.seek(0)
+    return buffer.getvalue()
 def generer_diplome(nom,score):
     from fpdf import FPDF
     pdf=FPDF(orientation="L",unit="mm",format="A4"); pdf.add_page()
